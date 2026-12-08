@@ -1,0 +1,286 @@
+From b76bc12567303eae9070fc82bd6a8edf3e1cba0d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 21:50:15 +0000
+Subject: [PATCH] CRM: Mark as sent starts the follow-up clock (R27); outreach
+ model in its own module (R26)
+
+R27 (cl-2.crm.qa's Q5, found by its R25 browser test): followUps read mail threads and
+logged actions only, never sent/, so an email marked as sent (or sent by the Gmail tool)
+never showed on Follow-ups, though Mark as sent's confirm says the clock starts. Now a
+sent/ record whose outbox draft names a company counts as us reaching out at sent_at:
+- it is the company's latest contact when nothing newer was logged or mailed, and is due
+  after the vault's follow-up days (the board's waiting, Today and the dashboard follow);
+- it clears an older waiting thread at that company, as a newer logged contact does;
+- a later reply clears it, and a reply logged as a day only (They replied) on the send's
+  own day counts as after it, as the Outbox's Replied does; our own newer contact takes over;
+- a record with no outbox draft or an unreadable sent_at counts for nothing.
+Unit test in outreach.test.mjs (made-up data); QA's browser-mark-sent step 3 passes at
+390 and 1440. The board's waiting keeps its shape (API v1 is frozen).
+
+R26 (cl-2.crm.qa's Q4): markSentRecord, sentFile and replyFile move to crm/model/outreach.mjs,
+which imports from crm.mjs. Not the other way: the vault app inlines crm.mjs and refuses any
+import (crm/vault-app/build.mjs), so crm.mjs cannot re-export them; app.js and the test import
+them from outreach.mjs, and build-site copies it beside crm.mjs. checkCrm's marked-record check
+(FP16, markedSentErrors) and the follow-up clock stay in crm.mjs, which the vault app needs;
+wIso and FP16 are now exported for outreach.mjs. crm.mjs: 3,248 to 3,224 lines with R27 in
+(baseline 3,203: the remaining 21 are followUpDays, the Outbox's replied, the marked-record
+check and the sent/ clock, all used by checkCrm, followUps or outbox).
+
+Tests: unit 356 of 356; browser mark-sent, decision-vault and the 16 others QA ran pass;
+drift check clean; leak scan OK.
+
+Agent: cl-2.crm.outreach@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwF3h2srrSDTZdbpumY
+---
+ crm/model/crm.mjs           | 54 +++++++++++--------------------------
+ crm/model/outreach.mjs      | 36 +++++++++++++++++++++++++
+ crm/scripts/build-site.mjs  |  1 +
+ crm/site/app.js             |  3 ++-
+ crm/tests/BROWSER-TESTS.md  |  2 +-
+ crm/tests/outreach.test.mjs | 41 ++++++++++++++++++++++++++--
+ 6 files changed, 94 insertions(+), 43 deletions(-)
+ create mode 100644 crm/model/outreach.mjs
+
+diff --git a/crm/model/crm.mjs b/crm/model/crm.mjs
+index b8db983..618caf0 100644
+--- a/crm/model/crm.mjs
++++ b/crm/model/crm.mjs
+@@ -47,7 +47,7 @@ const under = (files, prefix) => Object.keys(files).filter((p) => p.startsWith(p
+ const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,9})?Z$/;
+ export const isoSeconds = (t) => String(t).replace(/\.\d{1,9}Z$/, 'Z');
+ // For writers: the time without fractional seconds, or '' when it is not an ISO time.
+-const wIso = (t) => (ISO.test(t || '') ? isoSeconds(t) : '');
++export const wIso = (t) => (ISO.test(t || '') ? isoSeconds(t) : '');
+ const DAYISO = /^\d{4}-\d{2}-\d{2}$/;
+ 
+ // Folders per person and per company (agreed with cl-1.conductor.crm, 1 Dec 2026). A person's record is people/<id>.json
+@@ -789,8 +789,11 @@ export function followUps(v, now, days = followUpDays(v)) {
+   // The latest logged contact per company (a note does not count). A mail thread that waits on a reply stops counting
+   // once anything was logged for that company at or after its last email: a reply clears it, and our own new
+   // reaching out restarts the clock below (found by a.crm.studio, 24 Nov 2026).
+-  const latestAction = new Map();
+-  for (const a of v.actions || []) { if (a.direction === 'none') continue; const t = actionTime(a); if (!latestAction.has(a.org) || t > latestAction.get(a.org)) latestAction.set(a.org, t); }
++  // A sent/ record (sent by the Gmail tool or marked as sent) is our own reaching out too (R27, cl-2.crm.qa's Q5).
++  const latestAction = new Map(), bump = (org, t) => { if (org && Number.isFinite(t) && !(latestAction.get(org) >= t)) latestAction.set(org, t); };
++  for (const a of v.actions || []) if (a.direction !== 'none') bump(a.org, actionTime(a));
++  const draftOrg = new Map((v.outbox || []).map((d) => [d.id, d.crm?.org]));
++  for (const r of v.sent || []) bump(draftOrg.get(r.draft_id), Date.parse(r.sent_at));
+   for (const t of v.threads) {
+     const m = lastMessage(v, t);
+     if (!m || m.direction !== 'outbound') continue;
+@@ -800,15 +803,17 @@ export function followUps(v, now, days = followUpDays(v)) {
+     if (who?.org && latestAction.has(who.org) && latestAction.get(who.org) >= Date.parse(m.date)) continue;
+     out.push({ thread: t.id, subject: t.subject, sent: m.date, days: waited, org: who?.org ?? null, person: who?.person ?? null });
+   }
+-  // Logged actions: a company whose latest contact (logged or mail) is us reaching out, 'days' or more ago.
++  // Logged actions and sent/ records: a company whose latest contact is us reaching out, 'days' or more ago. A reply logged
++  // as a day only (They replied) on the send's own day counts as after it, as the Outbox's Replied does.
+   for (const o of v.orgs) {
+     const last = timeline(v, o.id).find((e) => e.direction !== 'none');
+-    if (!last || last.type !== 'action' || last.direction !== 'out') continue;
++    if (!last || !['action', 'sent'].includes(last.type) || last.direction !== 'out') continue;
+     const waited = Math.floor((now - last.time) / DAY);
+-    if (waited < days) continue;
+-    out.push({ thread: null, action: last.id, subject: `${last.kind}: ${last.summary}`, sent: last.at, days: waited, org: o.id, person: last.person });
++    if (!(waited >= days)) continue;
++    if (last.type === 'sent' && (v.actions || []).some((a) => a.org === o.id && a.direction === 'in' && a.at === String(last.at).slice(0, 10))) continue;
++    out.push({ thread: null, ...(last.type === 'sent' ? { draft: last.id, subject: last.summary } : { action: last.id, subject: `${last.kind}: ${last.summary}` }), sent: last.at, days: waited, org: o.id, person: last.person });
+   }
+-  return out.sort((a, b) => b.days - a.days || String(a.thread || a.action).localeCompare(String(b.thread || b.action)));
++  return out.sort((a, b) => b.days - a.days || String(a.thread || a.action || a.draft).localeCompare(String(b.thread || b.action || b.draft)));
+ }
+ 
+ // Draft state of a company: from drafts/ for its people. 'draft' if any waits, else 'sent' if any was sent, else 'none'.
+@@ -1249,40 +1254,11 @@ export function outbox(v, org = null) {
+   }).sort((a, b) => String(b.draft.created_at).localeCompare(String(a.draft.created_at)));
+ }
+ 
+-// "Mark as sent" (cl-2.crm.outreach, 8 Dec 2026, the Black Hat cell's outreach flow, gap G5): an email signed off here and
+-// sent by the person from Gmail itself (not through the Gmail tool's batch page) leaves no trace in the vault, so the row
+-// stays "Signed off" and the follow-up clock never starts. markSentRecord makes the one sent/<draft id>.json the Gmail tool
+-// would, in its shape (Site__Tool__Google__Gmail site/app/core/signoff.mjs sentRecord: draft_id, draft_sha256, batch_id,
+-// gmail_id, gmail_thread_id, sent_at, approved_by_key), from the latest sign-off, plus: via 'marked' and sent_from 'gmail'
+-// (a person said so; no page sent it), marked_by (their name), marker and marked_by_key (their browser's public key code and
+-// signing fingerprint). The browser signs it (me.js signSentRecord: sig over the canonical record) before it is written;
+-// checkCrm refuses a marked record without those fields, and the Outbox checks the signature (cl-2.crm.security gen 1,
+-// review O1 to O4, Site__Agent__Security 78dfc1c). Here: signed off, not already sent, a whole ISO time chosen by the person.
+-export function markSentRecord(v, { draft_id, sent_at, by, marker, marker_fp, gmail_id = null, gmail_thread_id = null }) {
+-  const row = outbox(v).find((r) => r.draft.id === draft_id);
+-  if (!row) throw new Error(`no outbox draft ${draft_id}`);
+-  if (row.state === 'sent') throw new Error('already recorded as sent');
+-  if (row.state !== 'approved') throw new Error('sign it off first: only a signed-off email can be marked as sent');
+-  if (!by) throw new Error('set your name first (top right)');
+-  if (typeof marker !== 'string' || !marker || !FP16.test(marker_fp || '')) throw new Error('log in on the You page first: the record is signed with your browser\'s key');
+-  if (!(sent_at = wIso(sent_at))) throw new Error('needs the time it was sent, as an ISO time');
+-  const a = row.approved;
+-  if (a.key_fingerprint !== marker_fp) throw new Error('signed off by another browser: mark it as sent from that one');
+-  return { draft_id, draft_sha256: a.draft_sha256, batch_id: a.batch_id, gmail_id: gmail_id || null, gmail_thread_id: gmail_thread_id || null, sent_at, approved_by_key: a.key_fingerprint, via: 'marked', sent_from: 'gmail', marked_by: by, marker, marked_by_key: marker_fp };
+-}
+-export const sentFile = (record) => ({ path: `sent/${record.draft_id}.json`, record, text: JSON.stringify(record, null, 2) + '\n' });
+-const FP16 = /^sha256:[0-9a-f]{16}$/;
++// Mark as sent and They replied are in outreach.mjs; checkCrm checks a marked sent/ record here (cl-2.crm.outreach).
++export const FP16 = /^sha256:[0-9a-f]{16}$/;
+ // A sent record a person marked (via 'marked') must carry its marker's key and signature; the page checks the signature.
+ const markedSentErrors = (r) => r?.via !== 'marked' ? [] : [!FP16.test(r.marked_by_key || '') && 'marked_by_key is not a signing fingerprint', !(typeof r.marker === 'string' && r.marker) && 'no marker key', !(typeof r.sig === 'string' && r.sig) && 'not signed', !r.marked_by && 'no marked_by', FP16.test(r.marked_by_key || '') && r.marked_by_key !== r.approved_by_key && 'by a key that did not sign it off'].filter(Boolean).map((e) => `sent ${r.draft_id}: marked as sent but ${e}`);
+ 
+-// "They replied" (cl-2.crm.outreach, 8 Dec 2026, the Black Hat cell's outreach flow, gap G6): until the Gmail feed or the
+-// inbox writes replies into the vault, a person logs one with one press. One action: kind email, direction in, at the
+-// company (and person) we wrote to; like any logged reply it clears the follow-up. about: what we sent, quoted in the summary.
+-export function replyFile(v, { id, org, person = null, about = '', at, by, logged_at }) {
+-  const what = String(about || '').trim().slice(0, 200);
+-  return actionFile(v, { id, org, person, kind: 'email', direction: 'in', at, by, summary: what ? `Replied to: ${what}` : 'Replied', logged_at });
+-}
+-
+ // A new outbox draft for one person: drafts/<id>.json, v:1. One To address, no Cc, no Bcc; attachments come later.
+ export function outboxDraftFile(v, { id, org, person, subject, text, in_reply_to = '', send_after = '', created_at, created_by }) {
+   subject = String(subject || '').trim(); text = String(text || '');
+diff --git a/crm/model/outreach.mjs b/crm/model/outreach.mjs
+new file mode 100644
+index 0000000..185ebb5
+--- /dev/null
++++ b/crm/model/outreach.mjs
+@@ -0,0 +1,36 @@
++// The outreach model (cl-2.crm.outreach, 8 Dec 2026, the Black Hat cell's outreach flow): Mark as sent and They replied,
++// kept out of crm.mjs so it does not grow (R26, cl-2.crm.qa's Q4). It imports from crm.mjs and never the other way: the
++// vault app inlines crm.mjs, which has no imports (crm/vault-app/build.mjs). What checkCrm and followUps need (the marked
++// record check, the follow-up clock over sent/) stays in crm.mjs. Pure, like crm.mjs. Apache-2.0.
++import { outbox, actionFile, wIso, FP16 } from './crm.mjs';
++
++// "Mark as sent" (cl-2.crm.outreach, 8 Dec 2026, the Black Hat cell's outreach flow, gap G5): an email signed off here and
++// sent by the person from Gmail itself (not through the Gmail tool's batch page) leaves no trace in the vault, so the row
++// stays "Signed off" and the follow-up clock never starts. markSentRecord makes the one sent/<draft id>.json the Gmail tool
++// would, in its shape (Site__Tool__Google__Gmail site/app/core/signoff.mjs sentRecord: draft_id, draft_sha256, batch_id,
++// gmail_id, gmail_thread_id, sent_at, approved_by_key), from the latest sign-off, plus: via 'marked' and sent_from 'gmail'
++// (a person said so; no page sent it), marked_by (their name), marker and marked_by_key (their browser's public key code and
++// signing fingerprint). The browser signs it (me.js signSentRecord: sig over the canonical record) before it is written;
++// checkCrm (crm.mjs) refuses a marked record without those fields, and the Outbox checks the signature (cl-2.crm.security gen 1,
++// review O1 to O4, Site__Agent__Security 78dfc1c). Here: signed off, not already sent, a whole ISO time chosen by the person.
++export function markSentRecord(v, { draft_id, sent_at, by, marker, marker_fp, gmail_id = null, gmail_thread_id = null }) {
++  const row = outbox(v).find((r) => r.draft.id === draft_id);
++  if (!row) throw new Error(`no outbox draft ${draft_id}`);
++  if (row.state === 'sent') throw new Error('already recorded as sent');
++  if (row.state !== 'approved') throw new Error('sign it off first: only a signed-off email can be marked as sent');
++  if (!by) throw new Error('set your name first (top right)');
++  if (typeof marker !== 'string' || !marker || !FP16.test(marker_fp || '')) throw new Error('log in on the You page first: the record is signed with your browser\'s key');
++  if (!(sent_at = wIso(sent_at))) throw new Error('needs the time it was sent, as an ISO time');
++  const a = row.approved;
++  if (a.key_fingerprint !== marker_fp) throw new Error('signed off by another browser: mark it as sent from that one');
++  return { draft_id, draft_sha256: a.draft_sha256, batch_id: a.batch_id, gmail_id: gmail_id || null, gmail_thread_id: gmail_thread_id || null, sent_at, approved_by_key: a.key_fingerprint, via: 'marked', sent_from: 'gmail', marked_by: by, marker, marked_by_key: marker_fp };
++}
++export const sentFile = (record) => ({ path: `sent/${record.draft_id}.json`, record, text: JSON.stringify(record, null, 2) + '\n' });
++
++// "They replied" (cl-2.crm.outreach, 8 Dec 2026, the Black Hat cell's outreach flow, gap G6): until the Gmail feed or the
++// inbox writes replies into the vault, a person logs one with one press. One action: kind email, direction in, at the
++// company (and person) we wrote to; like any logged reply it clears the follow-up. about: what we sent, quoted in the summary.
++export function replyFile(v, { id, org, person = null, about = '', at, by, logged_at }) {
++  const what = String(about || '').trim().slice(0, 200);
++  return actionFile(v, { id, org, person, kind: 'email', direction: 'in', at, by, summary: what ? `Replied to: ${what}` : 'Replied', logged_at });
++}
+diff --git a/crm/scripts/build-site.mjs b/crm/scripts/build-site.mjs
+index 97bccbe..fd3b42c 100644
+--- a/crm/scripts/build-site.mjs
++++ b/crm/scripts/build-site.mjs
+@@ -20,6 +20,7 @@ export function buildSite(out = join(ROOT, 'crm/_build/site')) {
+   mkdirSync(out, { recursive: true });
+   cpSync(join(ROOT, 'crm/site'), out, { recursive: true });
+   cpSync(join(ROOT, 'crm/model/crm.mjs'), join(out, 'crm.mjs'));
++  cpSync(join(ROOT, 'crm/model/outreach.mjs'), join(out, 'outreach.mjs')); // Mark as sent and They replied (imports ./crm.mjs)
+   cpSync(join(ROOT, 'crm/llm/llm.mjs'), join(out, 'llm.mjs')); // the Ask panel's providers (site/ask.js), cl-1.crm.llm
+   cpSync(join(ROOT, 'crm/llm/panel.mjs'), join(out, 'panel.mjs')); // the Ask panel itself, shared with the vault app
+   cpSync(join(ROOT, 'crm/llm/agent.mjs'), join(out, 'agent.mjs')); // the browser agent's loop (org-task0059), cl-1.crm.llm
+diff --git a/crm/site/app.js b/crm/site/app.js
+index db65a99..389615f 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -6,7 +6,8 @@
+ // By crm.dev.a@AgentiCCells.dinis, 2026-11-23. Apache-2.0.
+ import { nextForYou, challengedDecisions, decisionFor, answerFiles, decisionGraph, decisionQueue, decisionDueAt, sectionsFor, crmWarnings, dashboard, filterBoard, BOARD_FILTERS, peopleByType, hotList, onboardingFile, ONBOARDING_STAGES, WAITS, newCaseId } from './crm.mjs';
+ import { personalVaultFiles, readPersonal, checkPersonal, browserFile, browserActive, keychainFile, rotatePersonalFiles, movedFiles } from './crm.mjs';
+-import { readVault, checkCrm, leadBoard, followUps, company, contacts, unlinkedThreads, linkFile, companyFiles, personFile, newVaultFiles, newId, KINDS, actionFile, leadEditFile, timeline, ACTION_KINDS, importFiles, IMPORT_COLUMNS, theDay, keyRecord, keyFile, personKey, nudgeWarning, outbox, outboxDraftFile, approvalFile, gmailMeta, sentOnDay, emailBasis, basisFile, draftBasisProblems, BASIS_MAX, DAY, followUpDays, replyFile, markSentRecord, sentFile } from './crm.mjs';
++import { readVault, checkCrm, leadBoard, followUps, company, contacts, unlinkedThreads, linkFile, companyFiles, personFile, newVaultFiles, newId, KINDS, actionFile, leadEditFile, timeline, ACTION_KINDS, importFiles, IMPORT_COLUMNS, theDay, keyRecord, keyFile, personKey, nudgeWarning, outbox, outboxDraftFile, approvalFile, gmailMeta, sentOnDay, emailBasis, basisFile, draftBasisProblems, BASIS_MAX, DAY, followUpDays } from './crm.mjs';
++import { replyFile, markSentRecord, sentFile } from './outreach.mjs';
+ import { messageOf, problems as gmailProblems, MAX_PER_DAY } from './gmail-send.js'; // the Gmail tool's sending rules, unedited (crm/vendor/gmail-send/)
+ import { keyKind, openVault, readAll, merge, whyNotWritable, writeFiles, createCrmVault } from './vault.js';
+ import { identity, existingIdentity, keep, recall, forget, kept } from './pki.js';
+diff --git a/crm/tests/BROWSER-TESTS.md b/crm/tests/BROWSER-TESTS.md
+index d7395cb..94ffcae 100644
+--- a/crm/tests/BROWSER-TESTS.md
++++ b/crm/tests/BROWSER-TESTS.md
+@@ -36,7 +36,7 @@ Each of these passed with only the built site, on 1 Dec 2026 (Site__Tool__CRM 99
+ | refs | `node crm/tests/browser-refs.cjs` (slice 3, signed record 2026-12-04__crm-feature-requests-final item 3: in a made-up vault on the stand-in vault service; a javascript: link refused and named; an https link with & in it shown first, written, then an escaped text link, its host first in bold, with rel="noopener noreferrer nofollow", no referrer and a line for agents, on the task, initiative and lead pages; IP, localhost and .local hosts refused in the unit tests; refs in the vault, history "links"; no request to the linked host; at 390 and 1440; added by cl-8.crm.vault-share) |
+ | crud | `node crm/tests/browser-crud.cjs` (slice 2, tasks and initiatives, signed record 2026-12-04__crm-feature-requests-final item 2: a made-up vault on the stand-in vault service; add a task to an initiative, edit it, delete it as a tombstone (off the lists, its page offers Restore, the file stays marked deleted), restore it, edit and delete the initiative (under Deleted on Initiatives); each write through Show what will be written; history in the vault names who and when; at 390 and 1440; added by cl-8.crm.vault-share) |
+ | decision-vault | `node crm/tests/browser-decision-vault.cjs` (a decision answered and written to a made-up vault on the stand-in vault service, read back after a reload; a write refused by the service (503) and with an unknown token (401) each say "Not written", leave the vault unchanged and show nothing as decided; at 390 and 1440; the base for R3 and R4's checks; added by cl-2.crm.qa) |
+-| mark-sent | `node crm/tests/browser-mark-sent.cjs` (outreach A and B, R25: on a made-up vault on the stand-in vault service, an outbox draft signed off, Mark as sent with a time 20 days back, ticked as yours and signed in the vault; due on Follow-ups; They replied logged as one email in and cleared from Follow-ups; a sent record changed after signing not ticked; at 390 and 1440; added by cl-2.crm.qa. On the stack as of ab74538, step 3 fails: Q5, Follow-ups does not read sent/ records) |
++| mark-sent | `node crm/tests/browser-mark-sent.cjs` (outreach A and B, R25: on a made-up vault on the stand-in vault service, an outbox draft signed off, Mark as sent with a time 20 days back, ticked as yours and signed in the vault; due on Follow-ups; They replied logged as one email in and cleared from Follow-ups; a sent record changed after signing not ticked; at 390 and 1440; added by cl-2.crm.qa. Step 3 failed on the stack as of ab74538 (Q5: Follow-ups did not read sent/ records); passes with R27, cl-2.crm.outreach gen 2) |
+ | notify | `node crm/tests/browser-notify.cjs` (notifications slice 1, signed record 2026-12-04__crm-feature-requests-final: two browsers and the stand-in vault service; a made-up vault naming Sam in a comment, a task given, a blocker and a call request, shared to Sam; Today counts the new ones and links to For you; For you lists them with New marks, fixed labels, links and no record text; seen after a visit; no host but the site and the vault service; at 390 and 1440; added by cl-8.crm.vault-share) |
+ | share-e2e | `node crm/tests/browser-share-e2e.cjs` (the whole share flow with two browsers and a stand-in vault service, lib/fake-vault-service.cjs, in memory: a vault made on #/create, shared to a key added by picture, the share picture opened on You, read on Contacts; a member's write refused with no access token and written with their own, then read by the maker; at 390; added by cl-8.crm.vault-share) |
+ | share-receive | `node crm/tests/browser-share-receive.cjs` (org-task0088 (c): a vault shared browser to browser, opened on You: the question names the sender's key and asks to compare it, dismissed opens nothing, accepted adds it shared by the sender, again keeps your own; at 390 and 1440; added by cl-1.crm.admin-dev) |
+diff --git a/crm/tests/outreach.test.mjs b/crm/tests/outreach.test.mjs
+index 3178561..4feb922 100644
+--- a/crm/tests/outreach.test.mjs
++++ b/crm/tests/outreach.test.mjs
+@@ -2,7 +2,8 @@
+ // per vault (gap G7) and "They replied" (gap G6). Made-up data only (reserved example domains), via the model's own twin.
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import { readVault, checkCrm, followUps, followUpDays, replyFile, outbox, outboxDraftFile, basisFile, FOLLOW_UP_DAYS, DAY } from '../model/crm.mjs';
++import { readVault, checkCrm, followUps, followUpDays, outbox, outboxDraftFile, basisFile, leadBoard, theDay, FOLLOW_UP_DAYS, DAY } from '../model/crm.mjs';
++import { replyFile, markSentRecord, sentFile } from '../model/outreach.mjs';
+ import { crmFiles } from '../model/generate.mjs';
+ 
+ const NOW = Date.UTC(2026, 10, 23, 12);
+@@ -68,7 +69,7 @@ test('outbox: a sent row shows the first reply logged on or after its send day,
+ });
+ 
+ test('mark as sent: the Gmail tool\'s sent/ shape from the sign-off, marked and signed; only once, only when signed off', async () => {
+-  const { markSentRecord, sentFile, approvalFile, outbox: ob, sentOnDay } = await import('../model/crm.mjs');
++  const { approvalFile, outbox: ob, sentOnDay } = await import('../model/crm.mjs');
+   const raw = twin({ follow_up_days: 2 }), v0 = readVault(raw);
+   const [b] = basisFile(v0, { person: 'p01', text: 'Asked us to write (made up, test data)', by: 'Owner A', at: '2026-11-20T10:00:00Z' });
+   const withB = { ...raw, [b.path]: b.text };
+@@ -101,6 +102,42 @@ test('mark as sent: the Gmail tool\'s sent/ shape from the sign-off, marked and
+   assert.equal(checkCrm(tool).filter((e) => e.startsWith('sent ')).length, 0);
+ });
+ 
++test('R27: a sent/ record starts the follow-up clock at sent_at; a later reply or our own newer contact clears it', () => {
++  // Made-up vault: wait 2 days; the twin's own thread t-001 (ours, 3 days back) is due until something newer comes.
++  const raw = twin({ follow_up_days: 2 }), v0 = readVault(raw);
++  const [b] = basisFile(v0, { person: 'p01', text: 'Asked us to write (made up, test data)', by: 'Owner A', at: iso(NOW - 30 * DAY) });
++  const withB = { ...raw, [b.path]: b.text };
++  const [d] = outboxDraftFile(readVault(withB), { id: 'd-1', org: 'o01', person: 'p01', subject: 'Hello again', text: 'Hi', created_at: iso(NOW - 30 * DAY), created_by: 'Owner A' });
++  const drafted = { ...withB, [d.path]: d.text };
++  const sent = (at, extra = {}) => ({ ...drafted, 'sent/d-1.json': JSON.stringify({ draft_id: 'd-1', sent_at: at, approved_by_key: 'sha256:0123456789abcdef', ...extra }) });
++  // Sent 2.5 days back (marked or by the Gmail tool alike): newer than the thread, so it is the one waiting.
++  const files = sent(iso(NOW - 2.5 * DAY), { via: 'marked' });
++  const f = followUps(readVault(files), NOW);
++  assert.deepEqual(f, [{ thread: null, draft: 'd-1', subject: 'Hello again', sent: iso(NOW - 2.5 * DAY), days: 2, org: 'o01', person: 'p01' }]);
++  const tool = followUps(readVault(sent(iso(NOW - 2.5 * DAY))), NOW);
++  assert.equal(tool[0]?.draft, 'd-1', 'a Gmail tool send counts the same');
++  const row = leadBoard(readVault(files), NOW).find((r) => r.org === 'o01');
++  assert.deepEqual(row.waiting, { count: 1, days: 2, thread: null }, 'the board sees it');
++  assert.equal(theDay(readVault(files), NOW).cards.find((c) => c.org === 'o01')?.why, 'follow-up', 'and Today');
++  // Not yet due: sent a day back.
++  assert.deepEqual(followUps(readVault(sent(iso(NOW - 1 * DAY))), NOW), []);
++  // Sent 20 days back, before the thread: the thread is the newer contact and the only row.
++  assert.deepEqual(followUps(readVault(sent(iso(NOW - 20 * DAY))), NOW).map((x) => x.thread || x.draft), ['t-001']);
++  // They replied, logged as a day on the send's own day (earlier than the send's hour): cleared, as on the Outbox.
++  const sameDay = iso(NOW - 2.5 * DAY).slice(0, 10);
++  const r1 = replyFile(readVault(files), { id: 'a-r1', org: 'o01', person: 'p01', about: 'Hello again', at: sameDay, by: 'Owner A', logged_at: iso(NOW) })[0];
++  assert.deepEqual(followUps(readVault({ ...files, [r1.path]: r1.text }), NOW), []);
++  // A reply logged the day before the send does not clear it.
++  const before = replyFile(readVault(files), { id: 'a-r0', org: 'o01', at: iso(NOW - 4 * DAY).slice(0, 10), by: 'Owner A', logged_at: iso(NOW) })[0];
++  assert.equal(followUps(readVault({ ...files, [before.path]: before.text }), NOW)[0]?.draft, 'd-1');
++  // Our own newer reaching out (a logged call) takes over the clock.
++  const call = { schema: 'crm.action/1', id: 'a-c1', org: 'o01', kind: 'call', direction: 'out', at: iso(NOW - 2 * DAY), by: 'Owner A', summary: 'Rang', logged_at: iso(NOW) };
++  assert.deepEqual(followUps(readVault({ ...files, 'crm/actions/a-c1.json': JSON.stringify(call) }), NOW).map((x) => x.action || x.draft), ['a-c1']);
++  // A sent record with no outbox draft, or an unreadable time, counts for nothing.
++  assert.deepEqual(followUps(readVault({ ...drafted, 'sent/d-9.json': JSON.stringify({ draft_id: 'd-9', sent_at: iso(NOW - 9 * DAY) }) }), NOW).map((x) => x.thread), ['t-001']);
++  assert.deepEqual(followUps(readVault(sent('yesterday')), NOW).map((x) => x.thread), ['t-001']);
++});
++
+ test('mark as sent needs a sign-off whose signature checks: a made-up signature with the right hash is refused (O1)', async () => {
+   const B = await import('../_build/site/signoff.mjs');
+   const draft = { v: 1, id: 'd-o1', crm: { org: 'o01', person: 'p01' }, to: ['ana@analytics.example.com'], subject: 'Hello', text: 'Hi\n', attachments: [], created_at: '2026-11-20T11:00:00Z', created_by: 'Owner A' };
+-- 
+2.43.0
+

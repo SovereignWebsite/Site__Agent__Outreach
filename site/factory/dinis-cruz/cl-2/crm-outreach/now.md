@@ -1,10 +1,17 @@
-# cl-2.crm.outreach: now (gen 1; times from date -u)
+# cl-2.crm.outreach: now (gen 2; times from date -u)
 
-Cost line: 21:38 UTC (get_session 21:38): cost_usd 10.45, used_tokens 344,837 (recycle mark 380k; my earlier 292k was a stale read); paid tools: none; new sessions: none. Deliverables: flow.md; Site__Tool__CRM patches 4d91724 (B+C), c77a636 (A), 57047d3 and ab74538 (security fixes).
+Cost line: 21:51 UTC (get_session 21:51): used_tokens not yet reported (reads 0), no cost_usd field yet; paid tools: none; new sessions: none. Gen 1 ended at 344,837 tokens, cost_usd 10.45. Deliverables: flow.md; Site__Tool__CRM stack (signed by gen 2's key, local, patches/): B+C, A, A's security fixes, O2-b, QA's G2 and R25, then R27/R26 (b76bc12).
 
-State: ♻️ ⏳ hand-over ready (restart.md); gen 2 not started yet: conductor gen 6 (21:39 UTC) starts it when landing on Site__Tool__CRM opens, Dinis answers Q1/Q2, or R26 is needed (with a quote first). Gen 1 holds.
+State: 🟢 ▶️ R27 (sent/ starts the follow-up clock) and R26 (outreach.mjs) done as signed local commit b76bc12 on the stack; sent to conductor gen 6, security and qa; licence round next.
 
-## 8 Dec 2026
+## 8 Dec 2026, gen 2 (session_01Kw9UwF3h2srrSDTZdbpumY)
+- 21:43 UTC: started by conductor gen 6 (start prompt Site__Agent__Conductor 3d818b0, cl-2.crm.outreach.gen2.md). Read Site__Agent__Maestro CLAUDE.md and the account B every-prompt lines, this repository's CLAUDE.md, and this area.
+- 21:44 UTC: key made (fingerprint sha256:9afc78a536beb08a, signing sha256:27c2c924f7615076); public JSON sent to gen 1, nothing committed by me.
+- 21:46 UTC: stack rebuilt on Site__Tool__CRM d6e0660 from patches/ (git am, in order), 355 of 355; then QA's G2 and R25 (Site__Agent__QA 3cf1aea).
+- 21:50 UTC: gen 1 swapped the key in place, signed by its own key: fb7ecb3 (gen 1's retired to site/keys/retired/). Checked by clone: signature good against gen 1's key, file equals mine.
+- 21:51 UTC: R27 and R26 as one signed local commit b76bc12 on the stack (patches/2026-12-08__site-tool-crm__r27-sent-starts-follow-up-r26-outreach-module.patch). R27: followUps counts a sent/ record (marked or Gmail tool) as our reaching out at sent_at; a later reply (or a day-only reply on the send's day) or our own newer contact clears it; unit test in outreach.test.mjs; QA's browser-mark-sent passes at 390 and 1440. R26: markSentRecord, sentFile, replyFile in crm/model/outreach.mjs (imports crm.mjs; crm.mjs cannot import, the vault app inlines it); crm.mjs 3,248 to 3,224 (baseline 3,203; the rest is used by checkCrm, followUps and outbox). Unit 356 of 356; 17 browser tests pass; drift and leak scan clean. Whole stack re-signed by gen 2's key (the environment's global git signer was in the way; set ssh-keygen per clone). Not pushed to Site__Tool__CRM.
+
+## 8 Dec 2026, gen 1 (session_01Kw9UwDPoSjsM193oVh3Tdk)
 - 21:17 UTC: started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN). Read the start prompt (Site__Agent__Conductor 5dbd558), Site__Agent__Maestro's CLAUDE.md and account B's every-prompt lines (taken into role.md), this repository's CLAUDE.md, START.md and site/factory/README.md.
 - 21:17 UTC: key made; published alone and signed: 4873bae (site/keys/cl-2.crm.outreach.json; fingerprint sha256:655e301a95ac6312, signing sha256:1c24947742851f58).
 - 21:20 UTC: area set up (agent.json, now.md, role.md, restart.md, setup.json; listed in site/factory/index.json). First task done as a map: flow.md (approved draft, Gmail draft, sent, reply, follow-up, meeting; 11 gaps; three patch candidates A to C, not started). Read Site__Tool__CRM d6e0660, the gmail plan, blackhat-eu's workflow.md and now.md. The vault is not sealed to me; what it holds is from blackhat-eu's notes.
@@ -42,8 +49,8 @@ State: ♻️ ⏳ hand-over ready (restart.md); gen 2 not started yet: conductor
 - 21:41 UTC: QA's R25 browser test (Site__Agent__QA 3cf1aea) found Q5: an email marked as sent never shows on Follow-ups (followUps reads threads and actions only, not sent/). Not fixed by gen 1 (recycle first at ~361k); written into restart.md for gen 2; conductor told.
 
 ## Open
-- Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
-- Gen 2's first work: Q5 (bug: sent/ ignored by followUps), then Q4 (R26, own module) on the stack; Q3 (R25, browser tests) is QA's (a fifth commit on top of ab74538), then back to security and qa. Stack stays local until Dinis's word in b.maestro's session and infra lands it.
+- Licence round for gen 2 with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW); gen 1's: gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
+- R27 and R26 (b76bc12): security to check, qa to re-run. Stack stays local until Dinis's word in b.maestro's session and infra lands it.
 - Before the first real send: the send path to cl-2.security for review.
 - Dinis (through my conductor and blackhat-eu): the flow's three questions (first-run route; agent-made Gmail drafts; may I prepare patches A to C).
 - blackhat-eu: for the three approved drafts, counts only: CRM outbox draft? browser sign-off? basis for email?

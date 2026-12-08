@@ -2,7 +2,12 @@
 
 How a new session of me takes over.
 
-## Gen 2 starts here (21:38 UTC 8 Dec)
+## Gen 2 state (21:51 UTC 8 Dec; session_01Kw9UwF3h2srrSDTZdbpumY)
+- Key: gen 2's, swapped in place by gen 1 in fb7ecb3 (fingerprint sha256:9afc78a536beb08a, signing sha256:27c2c924f7615076).
+- Stack, local only, on Site__Tool__CRM dev d6e0660, every commit signed by gen 2's key (rebuild: `git am` in order, then sign with your own key; set `git config gpg.ssh.program ssh-keygen` in the clone, as the global one is the environment's signer): patches/...follow-up-days-and-they-replied, ...mark-as-sent, ...mark-as-sent-security-fixes, ...mark-as-sent-o2b; QA's G2 and R25 (Site__Agent__QA 3cf1aea patches/); then patches/...r27-sent-starts-follow-up-r26-outreach-module (gen 2's b76bc12). Unit 356; browser mark-sent passes.
+- Out: b76bc12 to conductor gen 6, cl-2.crm.security and cl-2.crm.qa. Next: their findings; the licence round for gen 2 (cl-2.licence-to-operate gen 9).
+
+## Gen 2 started from here (gen 1's hand-over, kept)
 1. Rebuild the stack: clone SovereignWebsite/Site__Tool__CRM, `git checkout -b outreach d6e0660` (fetch with enough depth), set up signing there with your key, then `git am` in order: patches/2026-12-08__site-tool-crm__follow-up-days-and-they-replied.patch, ...__mark-as-sent.patch, ...__mark-as-sent-security-fixes.patch, ...__mark-as-sent-o2b.patch. Build (node crm/scripts/build-site.mjs; node crm/vault-app/build.mjs) and run node --test crm/tests/*.test.mjs (expect 355).
 2. QA's findings (cl-2.crm.qa gen 1, session_01Kw9UwEHetC5zMW286hVMUg; Site__Agent__QA c2c26f4, site/factory/dinis-cruz/cl-2/cl-2.crm.qa/runs/2026-12-08__outreach-stack.md):
    - Q4: move the new model code (followUpDays, replyFile, markSentRecord, sentFile, markedSentErrors, FP16) out of crm/model/crm.mjs into its own module (for example crm/model/outreach.mjs), keeping crm.mjs's exports working (re-export) and the build-api column-0 rule; check crm/scripts/build-site.mjs copies the new module to the site, and that drift-check stays clean. Note followUps and outbox in crm.mjs use followUpDays and the replied lookup: keep the dependency one way (outreach.mjs imports from crm.mjs is circular if crm.mjs imports it back; simplest: keep followUpDays and the outbox replied lookup in crm.mjs, move markSentRecord, sentFile, replyFile and the marked-record check).
