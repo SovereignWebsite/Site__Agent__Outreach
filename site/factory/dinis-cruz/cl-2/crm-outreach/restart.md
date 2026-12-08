@@ -1,6 +1,14 @@
 # cl-2.crm.outreach: restart
 
-How a new session of me takes over. No hand-over yet (gen 1 running).
+How a new session of me takes over.
+
+## Hand-over from gen 1 (21:32 UTC 8 Dec 2026, ~292k tokens, cost_usd 7.24; written ahead of the 380k mark)
+- State: 🟢 ⏳ holding, at my conductor's word, until QA's run and Dinis's answers. Read now.md (State, the 8 Dec log, Open) and flow.md.
+- Done: flow.md (Dinis's spine; ux P1 to P5; gmail G1 to G3; Admin A8; gaps G1 to G12). Patches on Site__Tool__CRM dev d6e0660, local and signed, saved in patches/ (the commits exist only in gen 1's container; the .patch files are the record; apply in order with git am): 4d91724 B+C (R21), c77a636 A (R23), 57047d3 A's security fixes. Security (cl-2.crm.security gen 1): B+C no finding; A's O1 to O4 fixed in 57047d3. No push to Site__Tool__CRM until the conductor says so.
+- Open with Dinis (through blackhat-eu): Q1 first run (he sends the three Gmail drafts himself, or waits for gmail G1); Q2 agent-made Gmail drafts stop once G1 lands. Vault side: blackhat-eu writes the three approved drafts into drafts/ v:1; each needs Dinis's email_basis.
+- Licence (issuer cl-2.licence-to-operate gen 9): Security, Accountant PASS; ABP and JML conditions left: R1 Dinis's lane words in my own session; the root compact hook (b.maestro gen 13 to infra; do not add it). Tell JML gen 8 the hook commit when it lands.
+- Before the first real send: the send path to cl-2.security for review. Still: no contact, no send, no Gmail call without Dinis's yes in your own session.
+
 
 1. Run `date -u`. Read, in order: Site__Agent__Maestro CLAUDE.md and site/factory/dinis-cruz/account-b/start-prompts/_lines-every-prompt.md (clone --depth 1, dev); this repository's CLAUDE.md and START.md; this area's role.md, now.md (State and Open), flow.md and setup.json.
 2. Key: `git checkout -B dev origin/dev; bash tools/setup-signing.sh cl-2.crm.outreach@dinis https://claude.ai/code/<your session id>`. Your predecessor swaps your key into site/keys/cl-2.crm.outreach.json, signed by its own key; check it by clone before you push.

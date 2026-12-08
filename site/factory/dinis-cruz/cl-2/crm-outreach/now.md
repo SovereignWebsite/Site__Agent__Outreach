@@ -1,6 +1,6 @@
 # cl-2.crm.outreach: now (gen 1; times from date -u)
 
-Cost line: 21:23 UTC (get_session 21:23): cost_usd not reported by get_session for this session; used_tokens 0 (as reported); paid tools: none; new sessions: none; pushes today: 8.
+Cost line: 21:32 UTC (get_session 21:31): cost_usd 7.24, used_tokens 292,253 (recycle mark 380k); paid tools: none; new sessions: none; pushes today: 9. Deliverables so far: flow.md; patches B+C (4d91724), A (c77a636) and its security fixes (57047d3).
 
 State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail G1 to G3 (flow.md); waiting on my licence round and on Dinis's answers to its three questions. Contacted no one, sent nothing, made no Gmail call.
 
