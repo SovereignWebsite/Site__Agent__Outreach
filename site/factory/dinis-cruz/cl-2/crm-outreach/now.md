@@ -24,9 +24,11 @@ State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail 
 - 21:29 UTC: conductor: A logged as R23; security and qa on the stack; hold until their findings or Dinis's answers. ABP: R14 met (Site__Agent__ABP 990b704). cl-2.crm.security gen 1 (Site__Agent__Security 78dfc1c): B+C no finding; A: O1 and O2 medium, O3 low, O4 note.
 - 21:31 UTC: A fixed for O1 to O4 in signed commit 57047d3 on top of c77a636 (355 tests pass, no drift, leak scan OK); patch saved; sent to security and my conductor.
 
+- 21:33 UTC: security on 57047d3: O1, O3, O4 met; O2 in part (O2-b low: the tick trusted the record's own key). Fixed in signed commit on top (see patches/2026-12-08__site-tool-crm__mark-as-sent-o2b.patch): marker key must be the sign-off key and verify the sign-off. 355 tests pass. Conductor gen 5 recycling; gen 6 next.
+
 ## Open
 - Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
-- Patches A (c77a636 + 57047d3), B and C (4d91724) with my conductor, security and qa; no push to Site__Tool__CRM until my conductor says so.
+- Patches A (c77a636 + 57047d3 + the O2-b commit), B and C (4d91724) with my conductor, security and qa; no push to Site__Tool__CRM until my conductor says so.
 - Before the first real send: the send path to cl-2.security for review.
 - Dinis (through my conductor and blackhat-eu): the flow's three questions (first-run route; agent-made Gmail drafts; may I prepare patches A to C).
 - blackhat-eu: for the three approved drafts, counts only: CRM outbox draft? browser sign-off? basis for email?

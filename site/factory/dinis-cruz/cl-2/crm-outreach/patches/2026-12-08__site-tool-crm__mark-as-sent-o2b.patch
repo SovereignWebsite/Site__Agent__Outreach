@@ -1,0 +1,113 @@
+From ab745387eab10b1010f1be1f59cf76c2f38fc74a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 21:33:04 +0000
+Subject: [PATCH] CRM: Mark as sent, O2-b: the marker must be the key that
+ signed it off
+
+cl-2.crm.security gen 1 on 57047d3: checkSentRecord verified against the key
+the record carries, so anyone who can write the vault could make a key and show
+"Marked as sent by <any name>". Now the tick needs marked_by_key ===
+approved_by_key === the sign-off's key, and the sign-off's signature to verify
+with the marker's key; otherwise "marked by a key that did not sign it off".
+markSentRecord refuses a marker key that is not the sign-off's; checkCrm flags
+one. 355 tests pass; no drift; leak scan OK.
+
+Agent: cl-2.crm.outreach@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDPoSjsM193oVh3Tdk
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/model/crm.mjs           |  3 ++-
+ crm/site/app.js             |  2 +-
+ crm/site/me.js              | 10 ++++++++--
+ crm/tests/outreach.test.mjs |  5 ++++-
+ 4 files changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/crm/model/crm.mjs b/crm/model/crm.mjs
+index cb907ff..b8db983 100644
+--- a/crm/model/crm.mjs
++++ b/crm/model/crm.mjs
+@@ -1267,12 +1267,13 @@ export function markSentRecord(v, { draft_id, sent_at, by, marker, marker_fp, gm
+   if (typeof marker !== 'string' || !marker || !FP16.test(marker_fp || '')) throw new Error('log in on the You page first: the record is signed with your browser\'s key');
+   if (!(sent_at = wIso(sent_at))) throw new Error('needs the time it was sent, as an ISO time');
+   const a = row.approved;
++  if (a.key_fingerprint !== marker_fp) throw new Error('signed off by another browser: mark it as sent from that one');
+   return { draft_id, draft_sha256: a.draft_sha256, batch_id: a.batch_id, gmail_id: gmail_id || null, gmail_thread_id: gmail_thread_id || null, sent_at, approved_by_key: a.key_fingerprint, via: 'marked', sent_from: 'gmail', marked_by: by, marker, marked_by_key: marker_fp };
+ }
+ export const sentFile = (record) => ({ path: `sent/${record.draft_id}.json`, record, text: JSON.stringify(record, null, 2) + '\n' });
+ const FP16 = /^sha256:[0-9a-f]{16}$/;
+ // A sent record a person marked (via 'marked') must carry its marker's key and signature; the page checks the signature.
+-const markedSentErrors = (r) => r?.via !== 'marked' ? [] : [!FP16.test(r.marked_by_key || '') && 'marked_by_key is not a signing fingerprint', !(typeof r.marker === 'string' && r.marker) && 'no marker key', !(typeof r.sig === 'string' && r.sig) && 'not signed', !r.marked_by && 'no marked_by'].filter(Boolean).map((e) => `sent ${r.draft_id}: marked as sent but ${e}`);
++const markedSentErrors = (r) => r?.via !== 'marked' ? [] : [!FP16.test(r.marked_by_key || '') && 'marked_by_key is not a signing fingerprint', !(typeof r.marker === 'string' && r.marker) && 'no marker key', !(typeof r.sig === 'string' && r.sig) && 'not signed', !r.marked_by && 'no marked_by', FP16.test(r.marked_by_key || '') && r.marked_by_key !== r.approved_by_key && 'by a key that did not sign it off'].filter(Boolean).map((e) => `sent ${r.draft_id}: marked as sent but ${e}`);
+ 
+ // "They replied" (cl-2.crm.outreach, 8 Dec 2026, the Black Hat cell's outreach flow, gap G6): until the Gmail feed or the
+ // inbox writes replies into the vault, a person logs one with one press. One action: kind email, direction in, at the
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 7088525..db65a99 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -1659,7 +1659,7 @@ function wireActions() {
+       const signed = await ME.signSentRecord(rec);
+       ask(`Record "${r.draft.subject}" as sent from Gmail?`, () => ({ files: [sentFile(signed)], note: 'Only if you have sent it yourself, from Gmail. Nothing is sent from here: this records that you did, signed with your browser\'s key, so the follow-up clock starts.' })); }
+     catch (e) { st.className = 'warn'; st.textContent = 'Not recorded: ' + e.message; } });
+-  for (const el of document.querySelectorAll('[data-sentcheck]')) { const r = outbox(V).find((x) => x.draft.id === el.dataset.sentcheck); if (r?.sent?.via === 'marked') ME.checkSentRecord(r.sent).then((c) => { el.textContent = c.ok ? `Marked as sent by ${r.sent.marked_by}${c.mine ? ' (you)' : ''} ✓` : `Marked as sent, but ${c.why}`; el.className = c.ok ? 'badge key-ok' : 'badge key-bad'; }); }
++  for (const el of document.querySelectorAll('[data-sentcheck]')) { const r = outbox(V).find((x) => x.draft.id === el.dataset.sentcheck); if (r?.sent?.via === 'marked') ME.checkSentRecord(r.sent, r.draft, r.approved).then((c) => { el.textContent = c.ok ? `Marked as sent by ${r.sent.marked_by}${c.mine ? ' (you)' : ''} ✓` : `Marked as sent, but ${c.why}`; el.className = c.ok ? 'badge key-ok' : 'badge key-bad'; }); }
+   for (const b of document.querySelectorAll('[data-replied-org]')) b.addEventListener('click', () => { if (!me()) return askName(); const org = b.dataset.repliedOrg, person = b.dataset.repliedPerson || null;
+     ask('Log their reply?', () => replyFile(V, { id: newId('a'), org, person, about: b.dataset.repliedAbout, at: nowIso().slice(0, 10), by: me(), logged_at: nowIso() })); });
+   for (const b of document.querySelectorAll('[data-approve]')) b.addEventListener('click', async () => { const st = $('#ob-status'); const d = V.outbox.find((x) => x.id === b.dataset.approve);
+diff --git a/crm/site/me.js b/crm/site/me.js
+index 93354d2..0fc2e40 100644
+--- a/crm/site/me.js
++++ b/crm/site/me.js
+@@ -511,11 +511,17 @@ export async function signSentRecord(record) {
+   const sig = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, id.sign, canonicalBytes(record)));
+   return { ...record, sig: b64(sig) };
+ }
+-// Is this marked sent/ record signed by the key it names? { ok, mine, why }.
+-export async function checkSentRecord(rec) {
++// Is this marked sent/ record signed by the key it names, and is that the key that signed the email off? { ok, mine, why }.
++// (cl-2.crm.security gen 1, O2-b: a key the record carries proves nothing alone; the tick means the browser that signed the
++// email off says it was sent.)
++export async function checkSentRecord(rec, draft, approved) {
+   try {
+     const kb = await parseKeyCode(rec.marker); if (!kb || kb.signing_fingerprint !== rec.marked_by_key) return { ok: false, why: 'the marker\'s key does not match its fingerprint' };
+     if (!(await verifyStatement(rec, kb.sign))) return { ok: false, why: 'the signature does not check' };
++    if (!approved || rec.marked_by_key !== rec.approved_by_key || approved.key_fingerprint !== rec.marked_by_key) return { ok: false, why: 'marked by a key that did not sign it off' };
++    const spki = Uint8Array.from(atob(String(kb.sign).replace(/-----[^-]+-----|\s/g, '')), (c) => c.charCodeAt(0));
++    const r = await BATCH.verifyApproval(draft, approved, [{ fingerprint: kb.signing_fingerprint, spki, name: 'marker' }], approved.batch_id);
++    if (!r.ok) return { ok: false, why: 'marked by a key that did not sign it off (' + r.reason + ')' };
+     const id = await existingIdentity().catch(() => null);
+     return { ok: true, mine: id?.bundle.signing_fingerprint === rec.marked_by_key };
+   } catch (e) { return { ok: false, why: e.message }; }
+diff --git a/crm/tests/outreach.test.mjs b/crm/tests/outreach.test.mjs
+index 11eb6ad..3178561 100644
+--- a/crm/tests/outreach.test.mjs
++++ b/crm/tests/outreach.test.mjs
+@@ -74,7 +74,7 @@ test('mark as sent: the Gmail tool\'s sent/ shape from the sign-off, marked and
+   const withB = { ...raw, [b.path]: b.text };
+   const [d] = outboxDraftFile(readVault(withB), { id: 'd-1', org: 'o01', person: 'p01', subject: 'Hello', text: 'Hi', created_at: '2026-11-20T11:00:00Z', created_by: 'Owner A' });
+   const drafted = { ...withB, [d.path]: d.text };
+-  const who = { by: 'Owner A', marker: 'k1.made-up-public-key-code', marker_fp: 'sha256:fedcba9876543210' };
++  const who = { by: 'Owner A', marker: 'k1.made-up-public-key-code', marker_fp: 'sha256:0123456789abcdef' };
+   assert.throws(() => markSentRecord(readVault(drafted), { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', ...who }), /sign it off first/);
+   assert.throws(() => markSentRecord(readVault(drafted), { draft_id: 'nope', sent_at: '2026-11-21T15:00:00Z', ...who }), /no outbox draft/);
+   const ap = approvalFile({ draft_id: 'd-1', draft_sha256: 'ab'.repeat(8), key_fingerprint: 'sha256:0123456789abcdef', signed_at: '2026-11-20T12:00:00Z', batch_id: 'b-test', sig: 'made-up' });
+@@ -82,6 +82,7 @@ test('mark as sent: the Gmail tool\'s sent/ shape from the sign-off, marked and
+   assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', ...who, by: '' }), /name/);
+   assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', ...who, marker_fp: 'nope' }), /You page/);
+   assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: 'yesterday', ...who }), /ISO time/);
++  assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', ...who, marker_fp: 'sha256:1111111111111111' }), /another browser/);
+   const rec = markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00.123Z', ...who });
+   assert.deepEqual({ ...rec }, { draft_id: 'd-1', draft_sha256: 'ab'.repeat(8), batch_id: 'b-test', gmail_id: null, gmail_thread_id: null, sent_at: '2026-11-21T15:00:00Z', approved_by_key: 'sha256:0123456789abcdef', via: 'marked', sent_from: 'gmail', marked_by: 'Owner A', marker: who.marker, marked_by_key: who.marker_fp });
+   // Unsigned, it is refused by the vault checks; signed (the browser adds sig), it passes and the row turns Sent.
+@@ -93,6 +94,8 @@ test('mark as sent: the Gmail tool\'s sent/ shape from the sign-off, marked and
+   assert.equal(ob(v2)[0].state, 'sent');
+   assert.equal(sentOnDay(v2, '2026-11-21'), 1, 'it counts towards the day');
+   assert.throws(() => markSentRecord(v2, { draft_id: 'd-1', sent_at: '2026-11-21T16:00:00Z', ...who }), /already/);
++  const other = sentFile({ ...rec, marked_by_key: 'sha256:1111111111111111', sig: 'made-up' });
++  assert.ok(checkCrm(readVault({ ...signed, [other.path]: other.text })).some((e) => e === 'sent d-1: marked as sent but by a key that did not sign it off'), 'O2-b: a marker key other than the sign-off key is refused');
+   // The Gmail tool's own sent records (no via) are not touched by the marked-record check.
+   const tool = readVault({ ...signed, 'sent/d-1.json': JSON.stringify({ draft_id: 'd-1', draft_sha256: 'ab'.repeat(8), batch_id: 'b-test', gmail_id: 'g1', gmail_thread_id: 't1', sent_at: '2026-11-21T15:00:00Z', approved_by_key: 'sha256:0123456789abcdef' }) });
+   assert.equal(checkCrm(tool).filter((e) => e.startsWith('sent ')).length, 0);
+-- 
+2.43.0
+
