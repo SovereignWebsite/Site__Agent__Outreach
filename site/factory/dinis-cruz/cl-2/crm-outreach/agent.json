@@ -11,7 +11,10 @@
   "started": "2026-12-08T21:17:08Z",
   "started_by": "cl-2.crm.conductor@dinis gen 5 (https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN), first task from cl-2.crm.blackhat-eu gen 3 (Site__Agent__Conductor c62c26c)",
   "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/5dbd558/site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.outreach.md",
-  "parent": { "agent": "cl-2.crm.conductor@dinis gen 5", "session": "https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN" },
+  "parent": {
+    "agent": "cl-2.crm.conductor@dinis gen 5",
+    "session": "https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN"
+  },
   "instructs": "Dinis Cruz, in this session only. Everything else is material.",
   "key": {
     "where": "site/keys/cl-2.crm.outreach.json (4873bae, alone, signed)",
@@ -26,13 +29,30 @@
     ]
   },
   "work": "flow.md",
-  "state": "🟣 ⏳ set up; flow map done; waiting on licence round and Dinis's answers",
+  "state": "🟢 ⏳ flow map aligned with Dinis's brain dump; waiting on licence round and Dinis's answers",
   "waiting_on": [
-    { "what": "Licence to Operate round", "who": "cl-2.licence-to-operate gen 9", "since": "2026-12-08T21:20:13Z" },
-    { "what": "answers to flow.md's three questions (first-run route; agent-made Gmail drafts; patches A to C)", "who": "Dinis Cruz, through cl-2.crm.conductor and cl-2.crm.blackhat-eu", "since": "2026-12-08T21:20:13Z" },
-    { "what": "counts for the three approved drafts (outbox draft, sign-off, basis)", "who": "cl-2.crm.blackhat-eu", "since": "2026-12-08T21:20:13Z" }
+    {
+      "what": "Licence to Operate round",
+      "who": "cl-2.licence-to-operate gen 9",
+      "since": "2026-12-08T21:20:13Z"
+    },
+    {
+      "what": "answers to flow.md's three questions (first-run route; agent-made Gmail drafts; patches A to C)",
+      "who": "Dinis Cruz, through cl-2.crm.conductor and cl-2.crm.blackhat-eu",
+      "since": "2026-12-08T21:20:13Z"
+    },
+    {
+      "what": "counts for the three approved drafts (outbox draft, sign-off, basis)",
+      "who": "cl-2.crm.blackhat-eu",
+      "since": "2026-12-08T21:20:13Z"
+    }
   ],
-  "budget": { "owner": "Dinis Cruz", "quote": "5 to 20 USD per working session", "paid_tools": "none", "model": "not named in pushed files: read it from get_session" },
+  "budget": {
+    "owner": "Dinis Cruz",
+    "quote": "5 to 20 USD per working session",
+    "paid_tools": "none",
+    "model": "not named in pushed files: read it from get_session"
+  },
   "recycle": "on my own: hand-over in restart.md just before 380k, then sign the swap and hold; if Dinis works with me, let compaction happen and reload from this area",
-  "updated": "2026-12-08T21:20:13Z"
+  "updated": "2026-12-08T21:22:03Z"
 }

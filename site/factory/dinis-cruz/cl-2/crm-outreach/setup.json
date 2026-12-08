@@ -26,8 +26,20 @@
     "access": "push"
   },
   "working_repositories": [
-    { "repo": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026", "branch": "dev", "role": "the Black Hat cell", "access": "read (clone --depth 1)", "checked": "e0ae229" },
-    { "repo": "SovereignWebsite/Site__Tool__CRM", "branch": "dev", "role": "the CRM tool; signed patches to my conductor; no push until it says so", "access": "read (clone --depth 1)", "checked": "d6e0660" }
+    {
+      "repo": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026",
+      "branch": "dev",
+      "role": "the Black Hat cell",
+      "access": "read (clone --depth 1)",
+      "checked": "e0ae229"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Tool__CRM",
+      "branch": "dev",
+      "role": "the CRM tool; signed patches to my conductor; no push until it says so",
+      "access": "read (clone --depth 1)",
+      "checked": "d6e0660"
+    }
   ],
   "material": [
     "Site__Agent__Conductor 5dbd558: site/factory/dinis-cruz/cl-2/crm/gmail/plan.md (cl-2.crm.gmail gen 1)",
@@ -57,5 +69,5 @@
     "cost_line": "now.md"
   },
   "licence": "not yet: round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW)",
-  "updated_at": "2026-12-08T21:18:25Z"
+  "updated_at": "2026-12-08T21:22:03Z"
 }
