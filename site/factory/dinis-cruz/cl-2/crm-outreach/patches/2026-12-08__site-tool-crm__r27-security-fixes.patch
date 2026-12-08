@@ -1,0 +1,97 @@
+From 5c0f44e7cdd1940d02c10aff9ff169f236ec93dc Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 21:55:13 +0000
+Subject: [PATCH] CRM: follow-up clock ignores simulated and future sends
+ (R27-1, R27-2)
+
+cl-2.crm.security gen 2's check of b76bc12 (Site__Agent__Security 53985de):
+- R27-1 medium: a simulated send (sent/ with simulation: true) counted as real: it was
+  due on Follow-ups and hid an older real thread. followUps now neither bumps the clock
+  for it nor takes it as the company's latest contact (timeline keeps showing it).
+- R27-2 low: a sent_at in the future silenced the company. followUps ignores sent/
+  records dated after now, and markSentRecord refuses a time more than 5 minutes ahead
+  (clock drift), with now as an optional last argument (default Date.now()).
+Tests in outreach.test.mjs for both. Unit 356 of 356; browser mark-sent, outbox, send,
+followup and board pass; drift check clean; leak scan OK. crm.mjs 3,226 lines.
+
+Agent: cl-2.crm.outreach@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwF3h2srrSDTZdbpumY
+---
+ crm/model/crm.mjs           | 6 ++++--
+ crm/model/outreach.mjs      | 5 +++--
+ crm/tests/outreach.test.mjs | 5 +++++
+ 3 files changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/crm/model/crm.mjs b/crm/model/crm.mjs
+index 618caf0..5e92187 100644
+--- a/crm/model/crm.mjs
++++ b/crm/model/crm.mjs
+@@ -793,7 +793,9 @@ export function followUps(v, now, days = followUpDays(v)) {
+   const latestAction = new Map(), bump = (org, t) => { if (org && Number.isFinite(t) && !(latestAction.get(org) >= t)) latestAction.set(org, t); };
+   for (const a of v.actions || []) if (a.direction !== 'none') bump(a.org, actionTime(a));
+   const draftOrg = new Map((v.outbox || []).map((d) => [d.id, d.crm?.org]));
+-  for (const r of v.sent || []) bump(draftOrg.get(r.draft_id), Date.parse(r.sent_at));
++  // A simulated send, or one dated after now, starts no clock and clears nothing (cl-2.crm.security gen 2, R27-1, R27-2).
++  const realSent = (r) => r && !r.simulation && Date.parse(r.sent_at) <= now, skip = new Set((v.sent || []).filter((r) => !realSent(r)).map((r) => r?.draft_id));
++  for (const r of v.sent || []) if (realSent(r)) bump(draftOrg.get(r.draft_id), Date.parse(r.sent_at));
+   for (const t of v.threads) {
+     const m = lastMessage(v, t);
+     if (!m || m.direction !== 'outbound') continue;
+@@ -806,7 +808,7 @@ export function followUps(v, now, days = followUpDays(v)) {
+   // Logged actions and sent/ records: a company whose latest contact is us reaching out, 'days' or more ago. A reply logged
+   // as a day only (They replied) on the send's own day counts as after it, as the Outbox's Replied does.
+   for (const o of v.orgs) {
+-    const last = timeline(v, o.id).find((e) => e.direction !== 'none');
++    const last = timeline(v, o.id).find((e) => e.direction !== 'none' && !(e.type === 'sent' && skip.has(e.id)));
+     if (!last || !['action', 'sent'].includes(last.type) || last.direction !== 'out') continue;
+     const waited = Math.floor((now - last.time) / DAY);
+     if (!(waited >= days)) continue;
+diff --git a/crm/model/outreach.mjs b/crm/model/outreach.mjs
+index 185ebb5..8c7c8e3 100644
+--- a/crm/model/outreach.mjs
++++ b/crm/model/outreach.mjs
+@@ -12,8 +12,8 @@ import { outbox, actionFile, wIso, FP16 } from './crm.mjs';
+ // (a person said so; no page sent it), marked_by (their name), marker and marked_by_key (their browser's public key code and
+ // signing fingerprint). The browser signs it (me.js signSentRecord: sig over the canonical record) before it is written;
+ // checkCrm (crm.mjs) refuses a marked record without those fields, and the Outbox checks the signature (cl-2.crm.security gen 1,
+-// review O1 to O4, Site__Agent__Security 78dfc1c). Here: signed off, not already sent, a whole ISO time chosen by the person.
+-export function markSentRecord(v, { draft_id, sent_at, by, marker, marker_fp, gmail_id = null, gmail_thread_id = null }) {
++// review O1 to O4, Site__Agent__Security 78dfc1c). Here: signed off, not already sent, a whole ISO time chosen by the person, not after now (5 minutes' leeway; R27-2).
++export function markSentRecord(v, { draft_id, sent_at, by, marker, marker_fp, gmail_id = null, gmail_thread_id = null }, now = Date.now()) {
+   const row = outbox(v).find((r) => r.draft.id === draft_id);
+   if (!row) throw new Error(`no outbox draft ${draft_id}`);
+   if (row.state === 'sent') throw new Error('already recorded as sent');
+@@ -21,6 +21,7 @@ export function markSentRecord(v, { draft_id, sent_at, by, marker, marker_fp, gm
+   if (!by) throw new Error('set your name first (top right)');
+   if (typeof marker !== 'string' || !marker || !FP16.test(marker_fp || '')) throw new Error('log in on the You page first: the record is signed with your browser\'s key');
+   if (!(sent_at = wIso(sent_at))) throw new Error('needs the time it was sent, as an ISO time');
++  if (Date.parse(sent_at) > now + 5 * 60e3) throw new Error('the time it was sent cannot be in the future');
+   const a = row.approved;
+   if (a.key_fingerprint !== marker_fp) throw new Error('signed off by another browser: mark it as sent from that one');
+   return { draft_id, draft_sha256: a.draft_sha256, batch_id: a.batch_id, gmail_id: gmail_id || null, gmail_thread_id: gmail_thread_id || null, sent_at, approved_by_key: a.key_fingerprint, via: 'marked', sent_from: 'gmail', marked_by: by, marker, marked_by_key: marker_fp };
+diff --git a/crm/tests/outreach.test.mjs b/crm/tests/outreach.test.mjs
+index 4feb922..82d55e3 100644
+--- a/crm/tests/outreach.test.mjs
++++ b/crm/tests/outreach.test.mjs
+@@ -84,6 +84,8 @@ test('mark as sent: the Gmail tool\'s sent/ shape from the sign-off, marked and
+   assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', ...who, marker_fp: 'nope' }), /You page/);
+   assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: 'yesterday', ...who }), /ISO time/);
+   assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', ...who, marker_fp: 'sha256:1111111111111111' }), /another browser/);
++  assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:06:00Z', ...who }, Date.parse('2026-11-21T15:00:00Z')), /future/, 'R27-2: not after now');
++  assert.equal(markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:04:00Z', ...who }, Date.parse('2026-11-21T15:00:00Z')).sent_at, '2026-11-21T15:04:00Z', 'a few minutes ahead is clock drift');
+   const rec = markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00.123Z', ...who });
+   assert.deepEqual({ ...rec }, { draft_id: 'd-1', draft_sha256: 'ab'.repeat(8), batch_id: 'b-test', gmail_id: null, gmail_thread_id: null, sent_at: '2026-11-21T15:00:00Z', approved_by_key: 'sha256:0123456789abcdef', via: 'marked', sent_from: 'gmail', marked_by: 'Owner A', marker: who.marker, marked_by_key: who.marker_fp });
+   // Unsigned, it is refused by the vault checks; signed (the browser adds sig), it passes and the row turns Sent.
+@@ -133,6 +135,9 @@ test('R27: a sent/ record starts the follow-up clock at sent_at; a later reply o
+   // Our own newer reaching out (a logged call) takes over the clock.
+   const call = { schema: 'crm.action/1', id: 'a-c1', org: 'o01', kind: 'call', direction: 'out', at: iso(NOW - 2 * DAY), by: 'Owner A', summary: 'Rang', logged_at: iso(NOW) };
+   assert.deepEqual(followUps(readVault({ ...files, 'crm/actions/a-c1.json': JSON.stringify(call) }), NOW).map((x) => x.action || x.draft), ['a-c1']);
++  // A simulated send starts no clock and does not hide the real thread (R27-1); nor does one dated after now (R27-2).
++  assert.deepEqual(followUps(readVault(sent(iso(NOW - 2.5 * DAY), { simulation: true })), NOW).map((x) => x.thread || x.draft), ['t-001']);
++  assert.deepEqual(followUps(readVault(sent(iso(NOW + 365 * DAY), { via: 'marked' })), NOW).map((x) => x.thread || x.draft), ['t-001']);
+   // A sent record with no outbox draft, or an unreadable time, counts for nothing.
+   assert.deepEqual(followUps(readVault({ ...drafted, 'sent/d-9.json': JSON.stringify({ draft_id: 'd-9', sent_at: iso(NOW - 9 * DAY) }) }), NOW).map((x) => x.thread), ['t-001']);
+   assert.deepEqual(followUps(readVault(sent('yesterday')), NOW).map((x) => x.thread), ['t-001']);
+-- 
+2.43.0
+
