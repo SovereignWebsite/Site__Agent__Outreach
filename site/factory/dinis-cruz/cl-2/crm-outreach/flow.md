@@ -69,7 +69,9 @@ A8 reads each step's "not yet" or "first on <date>" from data. What it would rea
 2. Should agent-made Gmail drafts stop once gmail G1 lands?
 3. May I prepare patches A, B and C as signed patches for my conductor?
 
-## Patch candidates for Site__Tool__CRM (not started; each small, signed, tests on made-up data only)
+## Patches for Site__Tool__CRM (signed, tests on made-up data only; not pushed there)
+
+B and C: one commit 4d91724 on Site__Tool__CRM dev d6e0660 (local, signed), saved as `patches/2026-12-08__site-tool-crm__follow-up-days-and-they-replied.patch`; 353 tests pass, no drift, leak scan OK. Sent to my conductor. A: waits on the Gmail tool's `sent/` shape (the vendored `signoff.mjs` `sentRecord` is the likely one) and gmail G1.
 
 | Patch | What | Depends on |
 |---|---|---|

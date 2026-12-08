@@ -1,0 +1,223 @@
+From 4d91724e943fe2603b036bd90ebd973b77bfe5a4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 21:25:25 +0000
+Subject: [PATCH] CRM: follow-up days per vault, and "They replied" (outreach
+ gaps G7, G6)
+
+C (G7): manifest.follow_up_days (whole days, 1 to 60) sets how long to wait for
+a reply before a follow-up is due; absent or out of range keeps 5 (unchanged for
+every vault today). followUpDays(v) in the model; followUps defaults to it;
+checkCrm reports a bad value; crm.vault/1 schema documents the field. The
+frozen /api/v1/ copy is untouched (a vault without the field reads the same).
+
+B (G6): replyFile writes one action (kind email, direction in, "Replied to:
+<subject>"), which clears the follow-up like any logged reply. A "They replied"
+button on Follow-ups rows and on sent Outbox rows (shown then written, as every
+write); outbox() rows gain replied: the first reply logged on or after the send
+day, shown as "Replied <date>".
+
+Why: the Black Hat cell's outreach flow map (Site__Agent__Outreach 6c236b8,
+site/factory/dinis-cruz/cl-2/crm-outreach/flow.md). Tests: crm/tests/
+outreach.test.mjs, made-up data only; 353 pass; no drift; leak scan OK.
+
+Agent: cl-2.crm.outreach@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDPoSjsM193oVh3Tdk
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/model/crm.mjs                  | 25 +++++++++--
+ crm/model/schemas/crm.vault-1.json |  6 +++
+ crm/site/app.js                    | 10 +++--
+ crm/tests/outreach.test.mjs        | 68 ++++++++++++++++++++++++++++++
+ 4 files changed, 102 insertions(+), 7 deletions(-)
+ create mode 100644 crm/tests/outreach.test.mjs
+
+diff --git a/crm/model/crm.mjs b/crm/model/crm.mjs
+index 2d6111d..7702e99 100644
+--- a/crm/model/crm.mjs
++++ b/crm/model/crm.mjs
+@@ -255,6 +255,7 @@ function manifestErrors(m) {
+   if (m.about != null && typeof m.about !== 'string') e.push('manifest: about is not text');
+   if (m.owner_fp != null && !/^sha256:[0-9a-f]{16}$/.test(m.owner_fp)) e.push('manifest: owner_fp is not a signing fingerprint');
+   if (m.access != null && !['people', 'people-and-agents'].includes(m.access)) e.push('manifest: access is not people or people-and-agents');
++  if (m.follow_up_days != null && !(Number.isInteger(m.follow_up_days) && m.follow_up_days >= 1 && m.follow_up_days <= 60)) e.push('manifest: follow_up_days is not a whole number of days from 1 to 60');
+   if (m.sections != null) {
+     if (!Array.isArray(m.sections)) e.push('manifest: sections is not a list');
+     else m.sections.forEach((x, i) => {
+@@ -775,8 +776,14 @@ export function lastMessage(v, t) {
+   return list.sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).at(-1) || null;
+ }
+ 
+-// Threads whose last message is ours and has had no reply for `days` or more, oldest wait first.
+-export function followUps(v, now, days = FOLLOW_UP_DAYS) {
++// How long to wait for a reply before a follow-up is due, for this vault: manifest.follow_up_days (a whole number of days,
++// 1 to 60), else FOLLOW_UP_DAYS. An event week wants a shorter wait than a sales pipeline (cl-2.crm.outreach, 8 Dec 2026,
++// the Black Hat cell's outreach flow, gap G7).
++export const followUpDays = (v) => { const d = v?.manifest?.follow_up_days; return Number.isInteger(d) && d >= 1 && d <= 60 ? d : FOLLOW_UP_DAYS; };
++
++// Threads whose last message is ours and has had no reply for `days` or more, oldest wait first. `days` defaults to the
++// vault's own wait (followUpDays).
++export function followUps(v, now, days = followUpDays(v)) {
+   const idx = index(v), out = [];
+   // The latest logged contact per company (a note does not count). A mail thread that waits on a reply stops counting
+   // once anything was logged for that company at or after its last email: a reply clears it, and our own new
+@@ -1233,10 +1240,22 @@ export function outbox(v, org = null) {
+   return (v.outbox || []).filter((d) => !org || d.crm?.org === org).map((d) => {
+     const approved = (v.approvals || []).filter((a) => a.draft_id === d.id).sort((a, b) => String(b.signed_at).localeCompare(String(a.signed_at)))[0] || null;
+     const sent = (v.sent || []).find((r) => r.draft_id === d.id) || null;
+-    return { draft: d, approved, sent, state: sent ? 'sent' : approved ? 'approved' : 'draft' };
++    // replied: the first reply logged at this company (from this person, or with no person named) on or after the send's day.
++    const sentDay = String(sent?.sent_at || '').slice(0, 10);
++    const replied = (sent && sentDay && (v.actions || []).filter((a) => a.direction === 'in' && a.org === d.crm?.org && (!d.crm?.person || !a.person || a.person === d.crm.person) && String(a.at || '').slice(0, 10) >= sentDay)
++      .sort((a, b) => String(a.at).localeCompare(String(b.at)))[0]) || null;
++    return { draft: d, approved, sent, replied, state: sent ? 'sent' : approved ? 'approved' : 'draft' };
+   }).sort((a, b) => String(b.draft.created_at).localeCompare(String(a.draft.created_at)));
+ }
+ 
++// "They replied" (cl-2.crm.outreach, 8 Dec 2026, the Black Hat cell's outreach flow, gap G6): until the Gmail feed or the
++// inbox writes replies into the vault, a person logs one with one press. One action: kind email, direction in, at the
++// company (and person) we wrote to; like any logged reply it clears the follow-up. about: what we sent, quoted in the summary.
++export function replyFile(v, { id, org, person = null, about = '', at, by, logged_at }) {
++  const what = String(about || '').trim().slice(0, 200);
++  return actionFile(v, { id, org, person, kind: 'email', direction: 'in', at, by, summary: what ? `Replied to: ${what}` : 'Replied', logged_at });
++}
++
+ // A new outbox draft for one person: drafts/<id>.json, v:1. One To address, no Cc, no Bcc; attachments come later.
+ export function outboxDraftFile(v, { id, org, person, subject, text, in_reply_to = '', send_after = '', created_at, created_by }) {
+   subject = String(subject || '').trim(); text = String(text || '');
+diff --git a/crm/model/schemas/crm.vault-1.json b/crm/model/schemas/crm.vault-1.json
+index b827654..9d0bcff 100644
+--- a/crm/model/schemas/crm.vault-1.json
++++ b/crm/model/schemas/crm.vault-1.json
+@@ -39,6 +39,12 @@
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{16}$"
+     },
++    "follow_up_days": {
++      "description": "How many days to wait for a reply before a follow-up is due, for this vault (default 5). An event week wants a shorter wait (cl-2.crm.outreach, 8 Dec 2026).",
++      "type": "integer",
++      "minimum": 1,
++      "maximum": 60
++    },
+     "access": {
+       "description": "Who the maker may share the key with: people only (the default for a new vault) or people and agents (org-task0088). Kept by the app, not by cryptography.",
+       "enum": [
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 3f7f424..17ec26f 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -6,7 +6,7 @@
+ // By crm.dev.a@AgentiCCells.dinis, 2026-11-23. Apache-2.0.
+ import { nextForYou, challengedDecisions, decisionFor, answerFiles, decisionGraph, decisionQueue, decisionDueAt, sectionsFor, crmWarnings, dashboard, filterBoard, BOARD_FILTERS, peopleByType, hotList, onboardingFile, ONBOARDING_STAGES, WAITS, newCaseId } from './crm.mjs';
+ import { personalVaultFiles, readPersonal, checkPersonal, browserFile, browserActive, keychainFile, rotatePersonalFiles, movedFiles } from './crm.mjs';
+-import { readVault, checkCrm, leadBoard, followUps, company, contacts, unlinkedThreads, linkFile, companyFiles, personFile, newVaultFiles, newId, KINDS, actionFile, leadEditFile, timeline, ACTION_KINDS, importFiles, IMPORT_COLUMNS, theDay, FOLLOW_UP_DAYS, keyRecord, keyFile, personKey, nudgeWarning, outbox, outboxDraftFile, approvalFile, gmailMeta, sentOnDay, emailBasis, basisFile, draftBasisProblems, BASIS_MAX, DAY } from './crm.mjs';
++import { readVault, checkCrm, leadBoard, followUps, company, contacts, unlinkedThreads, linkFile, companyFiles, personFile, newVaultFiles, newId, KINDS, actionFile, leadEditFile, timeline, ACTION_KINDS, importFiles, IMPORT_COLUMNS, theDay, keyRecord, keyFile, personKey, nudgeWarning, outbox, outboxDraftFile, approvalFile, gmailMeta, sentOnDay, emailBasis, basisFile, draftBasisProblems, BASIS_MAX, DAY, followUpDays, replyFile } from './crm.mjs';
+ import { messageOf, problems as gmailProblems, MAX_PER_DAY } from './gmail-send.js'; // the Gmail tool's sending rules, unedited (crm/vendor/gmail-send/)
+ import { keyKind, openVault, readAll, merge, whyNotWritable, writeFiles, createCrmVault } from './vault.js';
+ import { identity, existingIdentity, keep, recall, forget, kept } from './pki.js';
+@@ -425,9 +425,9 @@ function hotPage(query) {
+ 
+ function followUpsPage() {
+   const list = followUps(V, NOW);
+-  return `<h1>Follow-ups</h1><p class="muted">Where we reached out last (by email, or a logged email, LinkedIn message, call or meeting) and there has been no reply in ${FOLLOW_UP_DAYS} days or more.</p>
++  return `<h1>Follow-ups</h1><p class="muted">Where we reached out last (by email, or a logged email, LinkedIn message, call or meeting) and there has been no reply in ${followUpDays(V)} days or more.</p>
+   <div class="scroll"><table class="grid"><thead><tr><th>Days</th><th>Company</th><th>Person</th><th>What we sent</th><th>Sent</th><th><span class="sr-only">Action</span></th></tr></thead>
+-  <tbody>${list.map((f) => `<tr><td class="num">${f.days}</td><td>${f.org ? `<a href="#/company/${esc(f.org)}">${esc(orgName(f.org))}</a>` : '–'}</td><td>${esc(V.people.find((p) => p.id === f.person)?.name || '–')}</td><td>${esc(f.subject)}</td><td>${day(f.sent)}</td><td>${f.org ? `<a class="button small" href="#/company/${esc(f.org)}?log=1">Log the follow-up</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
++  <tbody>${list.map((f) => `<tr><td class="num">${f.days}</td><td>${f.org ? `<a href="#/company/${esc(f.org)}">${esc(orgName(f.org))}</a>` : '–'}</td><td>${esc(V.people.find((p) => p.id === f.person)?.name || '–')}</td><td>${esc(f.subject)}</td><td>${day(f.sent)}</td><td>${f.org ? `<a class="button small" href="#/company/${esc(f.org)}?log=1">Log the follow-up</a>${canEdit() ? ` <button type="button" class="small quiet" data-replied-org="${esc(f.org)}" data-replied-person="${esc(f.person || '')}" data-replied-about="${esc(f.subject)}">They replied</button>` : ''}` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+ }
+ 
+ // The outbox (demo until Dinis approves C9): drafts written here in the signed-batch format, signed off with this
+@@ -447,7 +447,7 @@ function outboxPage() {
+   <div class="scroll"><table class="grid"><thead><tr><th>To</th><th>Company</th><th>Subject</th><th>State</th><th></th></tr></thead>
+   <tbody>${rows.map((r) => `<tr><td>${esc(who(r.draft.crm?.person))}</td><td><a href="#/company/${esc(r.draft.crm?.org)}">${esc(org(r.draft.crm?.org))}</a></td><td>${esc(r.draft.subject)}</td>
+     <td><span class="badge d-${r.state}" data-apcheck="${esc(r.draft.id)}">${label[r.state]}${r.sent?.simulation ? ' (simulated)' : ''}</span>${r.state === 'sent' || !refusals(r.draft).length ? '' : `<p class="warn small" data-refused="${esc(r.draft.id)}">Not ready to sign off: ${esc(refusals(r.draft).join('; '))}.</p>`}</td>
+-    <td>${r.state === 'sent' || refusals(r.draft).length ? '' : `<button type="button" class="small" data-approve="${esc(r.draft.id)}">${r.state === 'approved' ? 'Sign off again' : 'Sign off'}</button>`}</td></tr>
++    <td>${r.state === 'sent' ? (r.replied ? `<span class="badge" data-replied-mark="${esc(r.draft.id)}">Replied ${esc(day(r.replied.at))}</span>` : canEdit() ? `<button type="button" class="small quiet" data-replied-org="${esc(r.draft.crm?.org)}" data-replied-person="${esc(r.draft.crm?.person || '')}" data-replied-about="${esc(r.draft.subject)}">They replied</button>` : '') : refusals(r.draft).length ? '' : `<button type="button" class="small" data-approve="${esc(r.draft.id)}">${r.state === 'approved' ? 'Sign off again' : 'Sign off'}</button>`}</td></tr>
+     <tr class="sub"><td colspan="5"><details><summary>Show the email</summary><pre>${esc('To: ' + r.draft.to.join(', ') + '\nSubject: ' + r.draft.subject + '\n\n' + r.draft.text)}</pre></details></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No emails yet.</td></tr>'}</tbody></table></div>
+   <p id="ob-status" class="muted" role="status"></p>`;
+ }
+@@ -1647,6 +1647,8 @@ function wireActions() {
+     ask(text ? 'Record this basis for email?' : 'Withdraw this basis for email?', () => basisFile(V, { person, text, by: me(), at: nowIso() })); });
+   $('#write-email')?.addEventListener('submit', (ev) => { ev.preventDefault(); if (!me()) return askName(); const org = ev.target.dataset.org, person = $('#e-person').value, warn = nudgeWarning(V, { org, person, direction: 'out' });
+     ask(warn ? 'Reached before: write this email anyway?' : 'Write this email to the Outbox?', () => { const files = outboxDraftFile(V, { id: newId('d'), org, person, subject: $('#e-subject').value, text: $('#e-text').value, created_at: nowIso(), created_by: me() }); return warn ? { files, note: warn } : files; }); });
++  for (const b of document.querySelectorAll('[data-replied-org]')) b.addEventListener('click', () => { if (!me()) return askName(); const org = b.dataset.repliedOrg, person = b.dataset.repliedPerson || null;
++    ask('Log their reply?', () => replyFile(V, { id: newId('a'), org, person, about: b.dataset.repliedAbout, at: nowIso().slice(0, 10), by: me(), logged_at: nowIso() })); });
+   for (const b of document.querySelectorAll('[data-approve]')) b.addEventListener('click', async () => { const st = $('#ob-status'); const d = V.outbox.find((x) => x.id === b.dataset.approve);
+     try { st.className = 'muted'; st.textContent = 'Signing…'; BATCH_ID = BATCH_ID || ME.newBatchId(); const a = await ME.approveDraft(d, BATCH_ID); ask(`Sign off "${d.subject}" for batch ${BATCH_ID}?`, () => ({ files: [approvalFile(a)], note: `Signed by your key ${a.key_fingerprint} over the draft's exact content (sha256 ${a.draft_sha256.slice(0, 16)}…). The Gmail tool sends it only in this batch, and only if your key is pinned there.` })); }
+     catch (e) { st.className = 'warn'; st.textContent = 'Not signed: ' + e.message; } });
+diff --git a/crm/tests/outreach.test.mjs b/crm/tests/outreach.test.mjs
+new file mode 100644
+index 0000000..af23c7f
+--- /dev/null
++++ b/crm/tests/outreach.test.mjs
+@@ -0,0 +1,68 @@
++// Tests for the outreach steps the Black Hat cell's flow map asked for (cl-2.crm.outreach, 8 Dec 2026): follow-up days
++// per vault (gap G7) and "They replied" (gap G6). Made-up data only (reserved example domains), via the model's own twin.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { readVault, checkCrm, followUps, followUpDays, replyFile, outbox, outboxDraftFile, basisFile, FOLLOW_UP_DAYS, DAY } from '../model/crm.mjs';
++import { crmFiles } from '../model/generate.mjs';
++
++const NOW = Date.UTC(2026, 10, 23, 12);
++const iso = (t) => new Date(t).toISOString().replace(/\.\d+Z$/, 'Z');
++const ME = 'owner@crm.example.com';
++function twin(extra = {}) {
++  const f = {
++    'manifest.json': { schema: 'demo.twin/1', synthetic: true, seed: 7, generated_at: iso(NOW), ...extra },
++    'mail/mailbox.json': { schema: 'twin.mailbox/1', address: ME },
++    'orgs/o01.json': { schema: 'demo.org/1', id: 'o01', name: 'Analytics Example', domain: 'analytics.example.com', synthetic: true },
++    'people/p01.json': { schema: 'demo.person/1', id: 'p01', org: 'o01', name: 'Ana Example', emails: ['ana@analytics.example.com'], synthetic: true },
++    'mail/raw/messages/2026/11/m1.json': { schema: 'twin.message/1', id: 'm1', thread: 't-001', direction: 'outbound', date: iso(NOW - 3 * DAY), from: { address: ME }, to: [{ address: 'ana@analytics.example.com' }] },
++    'mail/threads/t-001.json': { id: 't-001', subject: 'Hello', messages: ['m1'], participants: [ME, 'ana@analytics.example.com'], person: 'p01' },
++  };
++  const v = readVault(Object.fromEntries(Object.entries(f).map(([k, o]) => [k, JSON.stringify(o)])));
++  const crm = crmFiles({ seed: 7, generatedAt: iso(NOW), orgs: v.orgs, people: v.people, threads: v.threads });
++  return Object.fromEntries(Object.entries({ ...f, ...crm }).map(([k, o]) => [k, JSON.stringify(o)]));
++}
++
++test('follow-up days: the vault manifest sets the wait; absent or out of range keeps the default', () => {
++  assert.equal(followUpDays(readVault(twin())), FOLLOW_UP_DAYS);
++  assert.equal(followUps(readVault(twin()), NOW).length, 0, 'three days is under the default five');
++  const short = readVault(twin({ follow_up_days: 2 }));
++  assert.equal(followUpDays(short), 2);
++  assert.deepEqual(followUps(short, NOW).map((f) => f.thread), ['t-001'], 'with 2 days, a 3-day wait is due');
++  assert.deepEqual(followUps(short, NOW, 5), [], 'an explicit days argument still wins');
++  for (const bad of [0, 61, 2.5, '2']) {
++    const v = readVault(twin({ follow_up_days: bad }));
++    assert.equal(followUpDays(v), FOLLOW_UP_DAYS, `${JSON.stringify(bad)} falls back to the default`);
++    assert.ok(checkCrm(v).some((e) => e.includes('follow_up_days')), `${JSON.stringify(bad)} is reported`);
++  }
++  assert.ok(!checkCrm(short).some((e) => e.includes('follow_up_days')));
++});
++
++test('they replied: one action (email, in) that clears the follow-up', () => {
++  const base = twin({ follow_up_days: 2 }), v = readVault(base);
++  assert.equal(followUps(v, NOW).length, 1);
++  const files = replyFile(v, { id: 'a-r1', org: 'o01', person: 'p01', about: 'Hello', at: '2026-11-23', by: 'Owner A', logged_at: iso(NOW) });
++  assert.equal(files.length, 1);
++  assert.deepEqual({ ...files[0].record }, { schema: 'crm.action/1', id: 'a-r1', org: 'o01', person: 'p01', kind: 'email', direction: 'in', at: '2026-11-23', by: 'Owner A', summary: 'Replied to: Hello', logged_at: iso(NOW) });
++  const v2 = readVault({ ...base, [files[0].path]: files[0].text });
++  assert.deepEqual(followUps(v2, NOW), [], 'the logged reply clears it');
++  assert.equal(replyFile(v, { id: 'a-r2', org: 'o01', at: '2026-11-23', by: 'Owner A', logged_at: iso(NOW) })[0].record.summary, 'Replied');
++  assert.throws(() => replyFile(v, { id: 'a-r3', org: 'nope', at: '2026-11-23', by: 'Owner A', logged_at: iso(NOW) }), /no such company/);
++  assert.throws(() => replyFile(v, { id: 'a-r4', org: 'o01', at: '2026-11-23', by: '', logged_at: iso(NOW) }), /name/);
++});
++
++test('outbox: a sent row shows the first reply logged on or after its send day, from that person or the company', () => {
++  const raw = twin(), v0 = readVault(raw);
++  const [b] = basisFile(v0, { person: 'p01', text: 'Asked us to write (made up, test data)', by: 'Owner A', at: '2026-11-20T10:00:00Z' });
++  const withB = { ...raw, [b.path]: b.text }, v1 = readVault(withB);
++  const [d] = outboxDraftFile(v1, { id: 'd-1', org: 'o01', person: 'p01', subject: 'Hello', text: 'Hi', created_at: '2026-11-20T11:00:00Z', created_by: 'Owner A' });
++  const sent = { 'sent/d-1.json': JSON.stringify({ draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', simulation: true }) };
++  const files = { ...withB, [d.path]: d.text, ...sent };
++  assert.equal(outbox(readVault(files))[0].replied, null);
++  const early = replyFile(v1, { id: 'a-old', org: 'o01', person: 'p01', at: '2026-11-20', by: 'Owner A', logged_at: '2026-11-20T12:00:00Z' })[0];
++  assert.equal(outbox(readVault({ ...files, [early.path]: early.text }))[0].replied, null, 'a reply before the send does not count');
++  const same = replyFile(v1, { id: 'a-new', org: 'o01', person: 'p01', about: 'Hello', at: '2026-11-21', by: 'Owner A', logged_at: '2026-11-21T16:00:00Z' })[0];
++  const row = outbox(readVault({ ...files, [early.path]: early.text, [same.path]: same.text }))[0];
++  assert.equal(row.state, 'sent');
++  assert.equal(row.replied?.id, 'a-new', 'a reply logged on the send day counts');
++  assert.equal(outbox(readVault(withB))[0]?.replied, undefined, 'no drafts, no rows');
++});
+-- 
+2.43.0
+

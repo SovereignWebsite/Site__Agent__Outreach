@@ -1,6 +1,6 @@
 # cl-2.crm.outreach: now (gen 1; times from date -u)
 
-Cost line: 21:23 UTC (get_session 21:23): cost_usd not reported by get_session for this session; used_tokens 0 (as reported); paid tools: none; new sessions: none; pushes today: 3.
+Cost line: 21:23 UTC (get_session 21:23): cost_usd not reported by get_session for this session; used_tokens 0 (as reported); paid tools: none; new sessions: none; pushes today: 5.
 
 State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail G1 to G3 (flow.md); waiting on my licence round and on Dinis's answers to its three questions. Contacted no one, sent nothing, made no Gmail call.
 
@@ -14,9 +14,11 @@ State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail 
 - 21:22 UTC: licence round opened by cl-2.licence-to-operate gen 9 (Site__Agent__Licence-to-Operate a16e16d); reviewers cl-2.abp gen 5, cl-2.security gen 7, cl-2.accountant gen 5, JML from cl-2.jml gen 8. Issuer's gate: no .claude/settings.json compact hook at this repository's root; asked my conductor (outside my area).
 - 21:23 UTC: role.md: R14 as never even with Dinis's yes; lane section (ABP R1: Dinis's lane words in my own session still to come). Cost line in the standard form.
 
+- 21:25 UTC: patches B (They replied) and C (follow-up days per vault) made as one signed commit 4d91724 on a local Site__Tool__CRM clone (dev d6e0660); 353 tests pass, drift check and leak scan clean; saved in patches/; sent to my conductor. Not pushed to Site__Tool__CRM. No experiment toggle mechanism exists there yet (R13 not landed): C is off by default (no field, no change); B is a plain button.
+
 ## Open
 - Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (conductor); Dinis's lane words in my session (ABP R1).
-- Patches B and C, then A, on Site__Tool__CRM (local, signed, not pushed).
+- Patch A (Mark as sent): waits on the Gmail tool's sent/ shape (via my conductor) and gmail G1. B and C sent (4d91724).
 - Dinis (through my conductor and blackhat-eu): the flow's three questions (first-run route; agent-made Gmail drafts; may I prepare patches A to C).
 - blackhat-eu: for the three approved drafts, counts only: CRM outbox draft? browser sign-off? basis for email?
 - First real run: only once Dinis sends the three, on his yes in my own session.
