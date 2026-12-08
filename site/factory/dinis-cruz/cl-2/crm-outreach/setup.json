@@ -66,8 +66,9 @@
     "paid_tools": "none",
     "model": "not named in pushed files: read it from get_session",
     "wake": "on demand only: Dinis in this session, my conductor, a teammate or a reviewer; no scheduled task",
-    "cost_line": "now.md"
+    "cost_line": "now.md",
+    "quote_rule": "a quote in now.md (what, how much, who pays) and Dinis's yes in my own session before any paid run, paid tool or new session; deliverables listed next to the running cost in now.md"
   },
   "licence": "round open: cl-2.licence-to-operate gen 9, Site__Agent__Licence-to-Operate a16e16d",
-  "updated_at": "2026-12-08T21:25:36Z"
+  "updated_at": "2026-12-08T21:27:06Z"
 }

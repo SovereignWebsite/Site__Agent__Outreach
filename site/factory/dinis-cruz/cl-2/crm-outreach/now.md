@@ -1,6 +1,6 @@
 # cl-2.crm.outreach: now (gen 1; times from date -u)
 
-Cost line: 21:23 UTC (get_session 21:23): cost_usd not reported by get_session for this session; used_tokens 0 (as reported); paid tools: none; new sessions: none; pushes today: 5.
+Cost line: 21:23 UTC (get_session 21:23): cost_usd not reported by get_session for this session; used_tokens 0 (as reported); paid tools: none; new sessions: none; pushes today: 6.
 
 State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail G1 to G3 (flow.md); waiting on my licence round and on Dinis's answers to its three questions. Contacted no one, sent nothing, made no Gmail call.
 
@@ -16,9 +16,13 @@ State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail 
 
 - 21:25 UTC: patches B (They replied) and C (follow-up days per vault) made as one signed commit 4d91724 on a local Site__Tool__CRM clone (dev d6e0660); 353 tests pass, drift check and leak scan clean; saved in patches/; sent to my conductor. Not pushed to Site__Tool__CRM. No experiment toggle mechanism exists there yet (R13 not landed): C is off by default (no field, no change); B is a plain button.
 
+- 21:26 UTC: reviews: Security PASS (Site__Agent__Security 56956be; guidance: bring the send path for a Security review before the first real send), Accountant PASS (Site__Agent__Accountant ef531c4; quote_rule added to setup.json), ABP conditions (Site__Agent__ABP eeb3194: R1 Dinis's lane words in my session; R14 fixed already in 6c236b8; root compact hook). Conductor: do not add the hook; it asked b.maestro gen 13 to take it to infra. sent/ shape from b.maestro via my conductor.
+- 21:27 UTC: patch A (Mark as sent) as signed commit c77a636 on top of 4d91724; 354 tests pass, no drift, leak scan OK; saved in patches/; sent to my conductor.
+
 ## Open
-- Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (conductor); Dinis's lane words in my session (ABP R1).
-- Patch A (Mark as sent): waits on the Gmail tool's sent/ shape (via my conductor) and gmail G1. B and C sent (4d91724).
+- Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
+- Patches A (c77a636), B and C (4d91724) with my conductor; no push to Site__Tool__CRM until it says so.
+- Before the first real send: the send path to cl-2.security for review.
 - Dinis (through my conductor and blackhat-eu): the flow's three questions (first-run route; agent-made Gmail drafts; may I prepare patches A to C).
 - blackhat-eu: for the three approved drafts, counts only: CRM outbox draft? browser sign-off? basis for email?
 - First real run: only once Dinis sends the three, on his yes in my own session.
