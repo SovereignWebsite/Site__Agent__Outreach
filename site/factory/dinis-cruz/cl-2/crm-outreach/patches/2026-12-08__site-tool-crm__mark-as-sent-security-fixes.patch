@@ -1,0 +1,220 @@
+From 57047d340106e16b782fc209579bb8750d2419d4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 21:31:21 +0000
+Subject: [PATCH] CRM: Mark as sent, after cl-2.crm.security's review (O1 to
+ O4)
+
+Site__Agent__Security 78dfc1c, reviews/2026-12-08__outreach-stack-and-ux-f-b1.md:
+- O1: the button now needs a sign-off made by this browser whose signature
+  checks (checkApproval ok and mine), not the hash alone; another browser's
+  sign-off is refused ("mark it as sent from that one"). Test: a made-up
+  signature with the right hash is refused by verifyApproval.
+- O2: the record is signed with this browser's key (me.js signSentRecord, like
+  crm.key/1: marker, marked_by_key, sig over the canonical record); checkCrm
+  refuses a marked record without them; the Outbox checks the signature
+  (checkSentRecord) and says who marked it, or why it does not check.
+- O3: via "marked" and sent_from "gmail", so it never reads as the Gmail tool.
+- O4: the person gives the time they sent it (defaults to now).
+markSentFile becomes markSentRecord plus sentFile. The Gmail tool's own sent/
+records (no via) are untouched by the new check. 355 tests pass; no drift;
+leak scan OK.
+
+Agent: cl-2.crm.outreach@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDPoSjsM193oVh3Tdk
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/model/crm.mjs           | 23 ++++++++++++-------
+ crm/site/app.js             | 17 ++++++++++----
+ crm/site/me.js              | 18 +++++++++++++++
+ crm/tests/outreach.test.mjs | 46 +++++++++++++++++++++++++++----------
+ 4 files changed, 80 insertions(+), 24 deletions(-)
+
+diff --git a/crm/model/crm.mjs b/crm/model/crm.mjs
+index acf5722..cb907ff 100644
+--- a/crm/model/crm.mjs
++++ b/crm/model/crm.mjs
+@@ -672,6 +672,7 @@ export function checkCrm(v) {
+   const orgs = new Set(v.orgs.map((o) => o.id)), people = new Map(v.people.map((p) => [p.id, p])), threads = new Set(v.threads.map((t) => t.id));
+   const stages = new Set(v.stages.map((s) => s.id));
+   for (const p of v.people) if (p.email_basis != null && !emailBasis(p)) errors.push(`person ${p.id}: email_basis is not { text, by, at }`);
++  for (const r of v.sent || []) errors.push(...markedSentErrors(r));
+   if (stages.size !== v.stages.length) errors.push('stages: duplicate id');
+   if (v.stages.filter((s) => s.done === true).length > 1) errors.push('stages: more than one stage marked done');
+   const seen = new Set();
+@@ -1250,22 +1251,28 @@ export function outbox(v, org = null) {
+ 
+ // "Mark as sent" (cl-2.crm.outreach, 8 Dec 2026, the Black Hat cell's outreach flow, gap G5): an email signed off here and
+ // sent by the person from Gmail itself (not through the Gmail tool's batch page) leaves no trace in the vault, so the row
+-// stays "Signed off" and the follow-up clock never starts. This writes the one sent/<draft id>.json the Gmail tool would,
+-// in its shape (Site__Tool__Google__Gmail site/app/core/signoff.mjs sentRecord: draft_id, draft_sha256, batch_id, gmail_id,
+-// gmail_thread_id, sent_at, approved_by_key), from the latest sign-off, plus via: 'gmail' and marked_by, so it is clear a
+-// person said so and no page sent it. gmail_id and gmail_thread_id are null unless known. The page checks the sign-off's
+-// hash against the draft before offering it (checkApproval); here: signed off, not already sent, a whole ISO time.
+-export function markSentFile(v, { draft_id, sent_at, by, gmail_id = null, gmail_thread_id = null }) {
++// stays "Signed off" and the follow-up clock never starts. markSentRecord makes the one sent/<draft id>.json the Gmail tool
++// would, in its shape (Site__Tool__Google__Gmail site/app/core/signoff.mjs sentRecord: draft_id, draft_sha256, batch_id,
++// gmail_id, gmail_thread_id, sent_at, approved_by_key), from the latest sign-off, plus: via 'marked' and sent_from 'gmail'
++// (a person said so; no page sent it), marked_by (their name), marker and marked_by_key (their browser's public key code and
++// signing fingerprint). The browser signs it (me.js signSentRecord: sig over the canonical record) before it is written;
++// checkCrm refuses a marked record without those fields, and the Outbox checks the signature (cl-2.crm.security gen 1,
++// review O1 to O4, Site__Agent__Security 78dfc1c). Here: signed off, not already sent, a whole ISO time chosen by the person.
++export function markSentRecord(v, { draft_id, sent_at, by, marker, marker_fp, gmail_id = null, gmail_thread_id = null }) {
+   const row = outbox(v).find((r) => r.draft.id === draft_id);
+   if (!row) throw new Error(`no outbox draft ${draft_id}`);
+   if (row.state === 'sent') throw new Error('already recorded as sent');
+   if (row.state !== 'approved') throw new Error('sign it off first: only a signed-off email can be marked as sent');
+   if (!by) throw new Error('set your name first (top right)');
++  if (typeof marker !== 'string' || !marker || !FP16.test(marker_fp || '')) throw new Error('log in on the You page first: the record is signed with your browser\'s key');
+   if (!(sent_at = wIso(sent_at))) throw new Error('needs the time it was sent, as an ISO time');
+   const a = row.approved;
+-  const rec = { draft_id, draft_sha256: a.draft_sha256, batch_id: a.batch_id, gmail_id: gmail_id || null, gmail_thread_id: gmail_thread_id || null, sent_at, approved_by_key: a.key_fingerprint, via: 'gmail', marked_by: by };
+-  return [{ path: `sent/${draft_id}.json`, record: rec, text: JSON.stringify(rec, null, 2) + '\n' }];
++  return { draft_id, draft_sha256: a.draft_sha256, batch_id: a.batch_id, gmail_id: gmail_id || null, gmail_thread_id: gmail_thread_id || null, sent_at, approved_by_key: a.key_fingerprint, via: 'marked', sent_from: 'gmail', marked_by: by, marker, marked_by_key: marker_fp };
+ }
++export const sentFile = (record) => ({ path: `sent/${record.draft_id}.json`, record, text: JSON.stringify(record, null, 2) + '\n' });
++const FP16 = /^sha256:[0-9a-f]{16}$/;
++// A sent record a person marked (via 'marked') must carry its marker's key and signature; the page checks the signature.
++const markedSentErrors = (r) => r?.via !== 'marked' ? [] : [!FP16.test(r.marked_by_key || '') && 'marked_by_key is not a signing fingerprint', !(typeof r.marker === 'string' && r.marker) && 'no marker key', !(typeof r.sig === 'string' && r.sig) && 'not signed', !r.marked_by && 'no marked_by'].filter(Boolean).map((e) => `sent ${r.draft_id}: marked as sent but ${e}`);
+ 
+ // "They replied" (cl-2.crm.outreach, 8 Dec 2026, the Black Hat cell's outreach flow, gap G6): until the Gmail feed or the
+ // inbox writes replies into the vault, a person logs one with one press. One action: kind email, direction in, at the
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 741d372..7088525 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -6,7 +6,7 @@
+ // By crm.dev.a@AgentiCCells.dinis, 2026-11-23. Apache-2.0.
+ import { nextForYou, challengedDecisions, decisionFor, answerFiles, decisionGraph, decisionQueue, decisionDueAt, sectionsFor, crmWarnings, dashboard, filterBoard, BOARD_FILTERS, peopleByType, hotList, onboardingFile, ONBOARDING_STAGES, WAITS, newCaseId } from './crm.mjs';
+ import { personalVaultFiles, readPersonal, checkPersonal, browserFile, browserActive, keychainFile, rotatePersonalFiles, movedFiles } from './crm.mjs';
+-import { readVault, checkCrm, leadBoard, followUps, company, contacts, unlinkedThreads, linkFile, companyFiles, personFile, newVaultFiles, newId, KINDS, actionFile, leadEditFile, timeline, ACTION_KINDS, importFiles, IMPORT_COLUMNS, theDay, keyRecord, keyFile, personKey, nudgeWarning, outbox, outboxDraftFile, approvalFile, gmailMeta, sentOnDay, emailBasis, basisFile, draftBasisProblems, BASIS_MAX, DAY, followUpDays, replyFile, markSentFile } from './crm.mjs';
++import { readVault, checkCrm, leadBoard, followUps, company, contacts, unlinkedThreads, linkFile, companyFiles, personFile, newVaultFiles, newId, KINDS, actionFile, leadEditFile, timeline, ACTION_KINDS, importFiles, IMPORT_COLUMNS, theDay, keyRecord, keyFile, personKey, nudgeWarning, outbox, outboxDraftFile, approvalFile, gmailMeta, sentOnDay, emailBasis, basisFile, draftBasisProblems, BASIS_MAX, DAY, followUpDays, replyFile, markSentRecord, sentFile } from './crm.mjs';
+ import { messageOf, problems as gmailProblems, MAX_PER_DAY } from './gmail-send.js'; // the Gmail tool's sending rules, unedited (crm/vendor/gmail-send/)
+ import { keyKind, openVault, readAll, merge, whyNotWritable, writeFiles, createCrmVault } from './vault.js';
+ import { identity, existingIdentity, keep, recall, forget, kept } from './pki.js';
+@@ -446,7 +446,7 @@ function outboxPage() {
+   <p class="muted small">${MODE === 'demo' ? 'Demo: nothing is written anywhere and nothing is sent.' : 'Sending from the Gmail tool waits for Dinis\'s decision (C9); until then the outbox only holds drafts and sign-offs.'}${BATCH_ID ? ` This batch: <code>${esc(BATCH_ID)}</code>.` : ''} Sent today: ${sentToday} of the Gmail tool's ${MAX_PER_DAY} a day.</p>
+   <div class="scroll"><table class="grid"><thead><tr><th>To</th><th>Company</th><th>Subject</th><th>State</th><th></th></tr></thead>
+   <tbody>${rows.map((r) => `<tr><td>${esc(who(r.draft.crm?.person))}</td><td><a href="#/company/${esc(r.draft.crm?.org)}">${esc(org(r.draft.crm?.org))}</a></td><td>${esc(r.draft.subject)}</td>
+-    <td><span class="badge d-${r.state}" data-apcheck="${esc(r.draft.id)}">${label[r.state]}${r.sent?.simulation ? ' (simulated)' : ''}</span>${r.state === 'sent' || !refusals(r.draft).length ? '' : `<p class="warn small" data-refused="${esc(r.draft.id)}">Not ready to sign off: ${esc(refusals(r.draft).join('; '))}.</p>`}</td>
++    <td><span class="badge d-${r.state}" data-apcheck="${esc(r.draft.id)}">${label[r.state]}${r.sent?.simulation ? ' (simulated)' : ''}</span>${r.sent?.via === 'marked' ? ` <span class="badge" data-sentcheck="${esc(r.draft.id)}">Marked as sent: checking</span>` : ''}${r.state === 'sent' || !refusals(r.draft).length ? '' : `<p class="warn small" data-refused="${esc(r.draft.id)}">Not ready to sign off: ${esc(refusals(r.draft).join('; '))}.</p>`}</td>
+     <td>${r.state === 'sent' ? (r.replied ? `<span class="badge" data-replied-mark="${esc(r.draft.id)}">Replied ${esc(day(r.replied.at))}</span>` : canEdit() ? `<button type="button" class="small quiet" data-replied-org="${esc(r.draft.crm?.org)}" data-replied-person="${esc(r.draft.crm?.person || '')}" data-replied-about="${esc(r.draft.subject)}">They replied</button>` : '') : refusals(r.draft).length ? '' : `<button type="button" class="small" data-approve="${esc(r.draft.id)}">${r.state === 'approved' ? 'Sign off again' : 'Sign off'}</button>${r.state === 'approved' && canEdit() ? ` <button type="button" class="small quiet" data-marksent="${esc(r.draft.id)}">Mark as sent</button>` : ''}`}</td></tr>
+     <tr class="sub"><td colspan="5"><details><summary>Show the email</summary><pre>${esc('To: ' + r.draft.to.join(', ') + '\nSubject: ' + r.draft.subject + '\n\n' + r.draft.text)}</pre></details></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No emails yet.</td></tr>'}</tbody></table></div>
+   <p id="ob-status" class="muted" role="status"></p>`;
+@@ -1647,10 +1647,19 @@ function wireActions() {
+     ask(text ? 'Record this basis for email?' : 'Withdraw this basis for email?', () => basisFile(V, { person, text, by: me(), at: nowIso() })); });
+   $('#write-email')?.addEventListener('submit', (ev) => { ev.preventDefault(); if (!me()) return askName(); const org = ev.target.dataset.org, person = $('#e-person').value, warn = nudgeWarning(V, { org, person, direction: 'out' });
+     ask(warn ? 'Reached before: write this email anyway?' : 'Write this email to the Outbox?', () => { const files = outboxDraftFile(V, { id: newId('d'), org, person, subject: $('#e-subject').value, text: $('#e-text').value, created_at: nowIso(), created_by: me() }); return warn ? { files, note: warn } : files; }); });
++  // Mark as sent (cl-2.crm.security gen 1, O1 to O4): only a sign-off this browser made and whose signature checks; the
++  // person gives the time they sent it; the record is signed with this browser's key before it is shown and written.
+   for (const b of document.querySelectorAll('[data-marksent]')) b.addEventListener('click', async () => { if (!me()) return askName(); const st = $('#ob-status'); const r = outbox(V).find((x) => x.draft.id === b.dataset.marksent); if (!r) return;
+-    try { const c = await ME.checkApproval(r.draft, r.approved); if (!c.hashOk) throw new Error('the email changed after it was signed off: sign it off again first');
+-      ask(`Record "${r.draft.subject}" as sent from Gmail?`, () => ({ files: markSentFile(V, { draft_id: r.draft.id, sent_at: nowIso(), by: me() }), note: 'Only if you have sent it yourself, from Gmail. Nothing is sent from here: this records that you did, now, so the follow-up clock starts.' })); }
++    try { const c = await ME.checkApproval(r.draft, r.approved);
++      if (!c.mine) throw new Error('signed off by another browser: mark it as sent from that one');
++      if (!c.ok) throw new Error(c.reason || 'the sign-off does not check');
++      const when = prompt('When did you send it from Gmail? UTC, as yyyy-mm-ddThh:mm', nowIso().slice(0, 16)); if (!when) return;
++      const who = await ME.myVerifier(); if (!who) throw new Error('log in on the You page first');
++      const rec = markSentRecord(V, { draft_id: r.draft.id, sent_at: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(when.trim()) ? when.trim() + ':00Z' : when.trim(), by: me(), marker: who.verifier, marker_fp: who.verifier_fp });
++      const signed = await ME.signSentRecord(rec);
++      ask(`Record "${r.draft.subject}" as sent from Gmail?`, () => ({ files: [sentFile(signed)], note: 'Only if you have sent it yourself, from Gmail. Nothing is sent from here: this records that you did, signed with your browser\'s key, so the follow-up clock starts.' })); }
+     catch (e) { st.className = 'warn'; st.textContent = 'Not recorded: ' + e.message; } });
++  for (const el of document.querySelectorAll('[data-sentcheck]')) { const r = outbox(V).find((x) => x.draft.id === el.dataset.sentcheck); if (r?.sent?.via === 'marked') ME.checkSentRecord(r.sent).then((c) => { el.textContent = c.ok ? `Marked as sent by ${r.sent.marked_by}${c.mine ? ' (you)' : ''} ✓` : `Marked as sent, but ${c.why}`; el.className = c.ok ? 'badge key-ok' : 'badge key-bad'; }); }
+   for (const b of document.querySelectorAll('[data-replied-org]')) b.addEventListener('click', () => { if (!me()) return askName(); const org = b.dataset.repliedOrg, person = b.dataset.repliedPerson || null;
+     ask('Log their reply?', () => replyFile(V, { id: newId('a'), org, person, about: b.dataset.repliedAbout, at: nowIso().slice(0, 10), by: me(), logged_at: nowIso() })); });
+   for (const b of document.querySelectorAll('[data-approve]')) b.addEventListener('click', async () => { const st = $('#ob-status'); const d = V.outbox.find((x) => x.id === b.dataset.approve);
+diff --git a/crm/site/me.js b/crm/site/me.js
+index 146654f..93354d2 100644
+--- a/crm/site/me.js
++++ b/crm/site/me.js
+@@ -502,6 +502,24 @@ export async function checkApproval(draft, approved) {
+   return { ...r, mine: approved.key_fingerprint === id.bundle.signing_fingerprint, hashOk: approved.draft_sha256 === await BATCH.draftHash(draft) };
+ }
+ export const newBatchId = () => BATCH.newBatchId();
++// "Mark as sent" (cl-2.crm.outreach; cl-2.crm.security gen 1, O2): a sent/ record a person marks is signed with this
++// browser's key, like a crm.key/1 record: marker is its public key code, marked_by_key its signing fingerprint.
++export async function signSentRecord(record) {
++  await unlock({ step: true });
++  const id = await existingIdentity(); if (!id) throw new Error('log in first, on the You page');
++  if (record.marked_by_key !== id.bundle.signing_fingerprint) throw new Error('the record names another key');
++  const sig = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, id.sign, canonicalBytes(record)));
++  return { ...record, sig: b64(sig) };
++}
++// Is this marked sent/ record signed by the key it names? { ok, mine, why }.
++export async function checkSentRecord(rec) {
++  try {
++    const kb = await parseKeyCode(rec.marker); if (!kb || kb.signing_fingerprint !== rec.marked_by_key) return { ok: false, why: 'the marker\'s key does not match its fingerprint' };
++    if (!(await verifyStatement(rec, kb.sign))) return { ok: false, why: 'the signature does not check' };
++    const id = await existingIdentity().catch(() => null);
++    return { ok: true, mine: id?.bundle.signing_fingerprint === rec.marked_by_key };
++  } catch (e) { return { ok: false, why: e.message }; }
++}
+ 
+ // "For you": decision requests sealed to this browser's key, published at for/<fp>/index.json, opened here only if
+ // signed by a trusted sender (trusted.js). The answer is signed with this browser's key and sealed to the CRM's keeper
+diff --git a/crm/tests/outreach.test.mjs b/crm/tests/outreach.test.mjs
+index 63bab7c..11eb6ad 100644
+--- a/crm/tests/outreach.test.mjs
++++ b/crm/tests/outreach.test.mjs
+@@ -67,25 +67,47 @@ test('outbox: a sent row shows the first reply logged on or after its send day,
+   assert.equal(outbox(readVault(withB))[0]?.replied, undefined, 'no drafts, no rows');
+ });
+ 
+-test('mark as sent: one sent/ record in the Gmail tool\'s shape, from the sign-off; only once, only when signed off', async () => {
+-  const { markSentFile, approvalFile, outbox: ob, sentOnDay } = await import('../model/crm.mjs');
++test('mark as sent: the Gmail tool\'s sent/ shape from the sign-off, marked and signed; only once, only when signed off', async () => {
++  const { markSentRecord, sentFile, approvalFile, outbox: ob, sentOnDay } = await import('../model/crm.mjs');
+   const raw = twin({ follow_up_days: 2 }), v0 = readVault(raw);
+   const [b] = basisFile(v0, { person: 'p01', text: 'Asked us to write (made up, test data)', by: 'Owner A', at: '2026-11-20T10:00:00Z' });
+   const withB = { ...raw, [b.path]: b.text };
+   const [d] = outboxDraftFile(readVault(withB), { id: 'd-1', org: 'o01', person: 'p01', subject: 'Hello', text: 'Hi', created_at: '2026-11-20T11:00:00Z', created_by: 'Owner A' });
+   const drafted = { ...withB, [d.path]: d.text };
+-  assert.throws(() => markSentFile(readVault(drafted), { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', by: 'Owner A' }), /sign it off first/);
+-  assert.throws(() => markSentFile(readVault(drafted), { draft_id: 'nope', sent_at: '2026-11-21T15:00:00Z', by: 'Owner A' }), /no outbox draft/);
++  const who = { by: 'Owner A', marker: 'k1.made-up-public-key-code', marker_fp: 'sha256:fedcba9876543210' };
++  assert.throws(() => markSentRecord(readVault(drafted), { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', ...who }), /sign it off first/);
++  assert.throws(() => markSentRecord(readVault(drafted), { draft_id: 'nope', sent_at: '2026-11-21T15:00:00Z', ...who }), /no outbox draft/);
+   const ap = approvalFile({ draft_id: 'd-1', draft_sha256: 'ab'.repeat(8), key_fingerprint: 'sha256:0123456789abcdef', signed_at: '2026-11-20T12:00:00Z', batch_id: 'b-test', sig: 'made-up' });
+   const signed = { ...drafted, [ap.path]: ap.text }, v = readVault(signed);
+-  assert.throws(() => markSentFile(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', by: '' }), /name/);
+-  assert.throws(() => markSentFile(v, { draft_id: 'd-1', sent_at: 'yesterday', by: 'Owner A' }), /ISO time/);
+-  const [s] = markSentFile(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00.123Z', by: 'Owner A' });
+-  assert.equal(s.path, 'sent/d-1.json');
+-  assert.deepEqual({ ...s.record }, { draft_id: 'd-1', draft_sha256: 'ab'.repeat(8), batch_id: 'b-test', gmail_id: null, gmail_thread_id: null, sent_at: '2026-11-21T15:00:00Z', approved_by_key: 'sha256:0123456789abcdef', via: 'gmail', marked_by: 'Owner A' });
+-  const v2 = readVault({ ...signed, [s.path]: s.text });
++  assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', ...who, by: '' }), /name/);
++  assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00Z', ...who, marker_fp: 'nope' }), /You page/);
++  assert.throws(() => markSentRecord(v, { draft_id: 'd-1', sent_at: 'yesterday', ...who }), /ISO time/);
++  const rec = markSentRecord(v, { draft_id: 'd-1', sent_at: '2026-11-21T15:00:00.123Z', ...who });
++  assert.deepEqual({ ...rec }, { draft_id: 'd-1', draft_sha256: 'ab'.repeat(8), batch_id: 'b-test', gmail_id: null, gmail_thread_id: null, sent_at: '2026-11-21T15:00:00Z', approved_by_key: 'sha256:0123456789abcdef', via: 'marked', sent_from: 'gmail', marked_by: 'Owner A', marker: who.marker, marked_by_key: who.marker_fp });
++  // Unsigned, it is refused by the vault checks; signed (the browser adds sig), it passes and the row turns Sent.
++  const unsigned = sentFile(rec);
++  assert.equal(unsigned.path, 'sent/d-1.json');
++  assert.ok(checkCrm(readVault({ ...signed, [unsigned.path]: unsigned.text })).some((e) => e === 'sent d-1: marked as sent but not signed'));
++  const good = sentFile({ ...rec, sig: 'made-up-signature-checked-by-the-page' }), v2 = readVault({ ...signed, [good.path]: good.text });
++  assert.equal(checkCrm(v2).filter((e) => e.startsWith('sent ')).length, 0);
+   assert.equal(ob(v2)[0].state, 'sent');
+   assert.equal(sentOnDay(v2, '2026-11-21'), 1, 'it counts towards the day');
+-  assert.throws(() => markSentFile(v2, { draft_id: 'd-1', sent_at: '2026-11-21T16:00:00Z', by: 'Owner A' }), /already/);
+-  assert.ok(checkCrm(v2).length === checkCrm(v).length, 'the record passes the vault checks');
++  assert.throws(() => markSentRecord(v2, { draft_id: 'd-1', sent_at: '2026-11-21T16:00:00Z', ...who }), /already/);
++  // The Gmail tool's own sent records (no via) are not touched by the marked-record check.
++  const tool = readVault({ ...signed, 'sent/d-1.json': JSON.stringify({ draft_id: 'd-1', draft_sha256: 'ab'.repeat(8), batch_id: 'b-test', gmail_id: 'g1', gmail_thread_id: 't1', sent_at: '2026-11-21T15:00:00Z', approved_by_key: 'sha256:0123456789abcdef' }) });
++  assert.equal(checkCrm(tool).filter((e) => e.startsWith('sent ')).length, 0);
++});
++
++test('mark as sent needs a sign-off whose signature checks: a made-up signature with the right hash is refused (O1)', async () => {
++  const B = await import('../_build/site/signoff.mjs');
++  const draft = { v: 1, id: 'd-o1', crm: { org: 'o01', person: 'p01' }, to: ['ana@analytics.example.com'], subject: 'Hello', text: 'Hi\n', attachments: [], created_at: '2026-11-20T11:00:00Z', created_by: 'Owner A' };
++  const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']);   // a fresh test key, never stored
++  const spki = new Uint8Array(await crypto.subtle.exportKey('spki', kp.publicKey)), fp = await B.fingerprint(spki);
++  const pinned = [{ fingerprint: fp, spki, name: 'you' }];
++  const forged = { draft_id: draft.id, draft_sha256: await B.draftHash(draft), key_fingerprint: fp, signed_at: '2026-11-20T12:00:00Z', batch_id: 'b-test', sig: btoa('made up') };
++  const r = await B.verifyApproval(draft, forged, pinned, forged.batch_id);
++  assert.equal(r.ok, false, 'the hash alone is not enough');
++  assert.equal(forged.draft_sha256, await B.draftHash(draft), 'even with the right hash');
++  const real = await B.approve(kp.privateKey, spki, draft, 'b-test');
++  assert.equal((await B.verifyApproval(draft, real, pinned, 'b-test')).ok, true);
+ });
+-- 
+2.43.0
+

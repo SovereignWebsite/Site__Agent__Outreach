@@ -1,6 +1,6 @@
 # cl-2.crm.outreach: now (gen 1; times from date -u)
 
-Cost line: 21:23 UTC (get_session 21:23): cost_usd not reported by get_session for this session; used_tokens 0 (as reported); paid tools: none; new sessions: none; pushes today: 7.
+Cost line: 21:23 UTC (get_session 21:23): cost_usd not reported by get_session for this session; used_tokens 0 (as reported); paid tools: none; new sessions: none; pushes today: 8.
 
 State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail G1 to G3 (flow.md); waiting on my licence round and on Dinis's answers to its three questions. Contacted no one, sent nothing, made no Gmail call.
 
@@ -21,9 +21,12 @@ State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail 
 
 - 21:28 UTC: JML gen 8: conditions, J1 only (root compact hook; Site__Agent__JML 3be37da). Conductor: B and C logged as R21 (5eb9bf4), qa to run them. Checked A's shape: the vendored signoff.mjs equals the Gmail tool's at 38b8567, byte for byte (no drift). role.md takes the updated every-prompt R14 line (archive added; Site__Agent__Maestro 342c9cb). Noted from b.maestro gen 13's restart: infra is asked to revert d6e0660 in Site__Tool__CRM; it touched only crm/scripts/build-site.mjs and crm/team/keys/, none of my patches' files, so they apply either way.
 
+- 21:29 UTC: conductor: A logged as R23; security and qa on the stack; hold until their findings or Dinis's answers. ABP: R14 met (Site__Agent__ABP 990b704). cl-2.crm.security gen 1 (Site__Agent__Security 78dfc1c): B+C no finding; A: O1 and O2 medium, O3 low, O4 note.
+- 21:31 UTC: A fixed for O1 to O4 in signed commit 57047d3 on top of c77a636 (355 tests pass, no drift, leak scan OK); patch saved; sent to security and my conductor.
+
 ## Open
 - Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
-- Patches A (c77a636), B and C (4d91724) with my conductor; no push to Site__Tool__CRM until it says so.
+- Patches A (c77a636 + 57047d3), B and C (4d91724) with my conductor, security and qa; no push to Site__Tool__CRM until my conductor says so.
 - Before the first real send: the send path to cl-2.security for review.
 - Dinis (through my conductor and blackhat-eu): the flow's three questions (first-run route; agent-made Gmail drafts; may I prepare patches A to C).
 - blackhat-eu: for the three approved drafts, counts only: CRM outbox draft? browser sign-off? basis for email?
