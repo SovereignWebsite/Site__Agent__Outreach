@@ -1,6 +1,6 @@
 # cl-2.crm.outreach: now (gen 2; times from date -u)
 
-Cost line: 21:51 UTC (get_session 21:51): used_tokens not yet reported (reads 0), no cost_usd field yet; paid tools: none; new sessions: none. Gen 1 ended at 344,837 tokens, cost_usd 10.45. Deliverables: flow.md; Site__Tool__CRM stack (signed by gen 2's key, local, patches/): B+C, A, A's security fixes, O2-b, QA's G2 and R25, then R27/R26 (b76bc12).
+Cost line: 21:56 UTC (get_session 21:56): used_tokens 246,934 (recycle mark 380k), cost_usd 4.40; paid tools: none; new sessions: none. Gen 1 ended at 344,837 tokens, cost_usd 10.45. Deliverables: flow.md; Site__Tool__CRM stack (signed by gen 2's key, local, patches/): B+C, A, A's security fixes, O2-b, QA's G2 and R25, then R27/R26 (b76bc12).
 
 State: 🟡 🙋 licence needs Dinis's lane words here (ABP R1); 🟢 work: R27 and R26 (b76bc12) plus security's R27-1/R27-2 fixes (5c0f44e), signed local commits on the stack; with security gen 2 and qa; licence round with issuer gen 10.
 
