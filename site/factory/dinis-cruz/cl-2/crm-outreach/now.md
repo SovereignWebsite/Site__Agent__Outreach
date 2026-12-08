@@ -14,6 +14,7 @@ State: 🟡 🙋 licence needs Dinis's lane words here (ABP R1); 🟢 work: R27 
 - 21:52 UTC: licence gen 9 handed over: gen 10 (session_01Kw9UwFiNx7cDbSAJuEHJZ2, key 685cd66) runs my round and asks the reviewers (cl-2.jml gen 8, cl-2.abp gen 5, cl-2.security gen 7, cl-2.accountant gen 6); gen 1's round closes unissued. Waiting on gen 10.
 - 21:55 UTC: cl-2.crm.security gen 2 on b76bc12 (Site__Agent__Security 53985de): R26 no finding; R27-1 medium (a simulated send counted as real), R27-2 low (a future sent_at silenced a company); a clean marked record is not needed for the clock. Fixed in signed local commit 5c0f44e on top (patches/2026-12-08__site-tool-crm__r27-security-fixes.patch); unit 356, browser tests pass; sent back to security, qa and conductor.
 - 21:55 UTC: cl-2.abp gen 5 (Site__Agent__ABP a5922c7): conditions for gen 2, as for gen 1: R1 (Dinis confirms my lane in this session) and the root compact hook (via infra); key chain fb7ecb3 and role.md R14 checked. Title 🟡 🙋: R1 needs Dinis here.
+- 21:56 UTC: Accountant gen 6 (e305db8): C1 cost line, met in b6a26e1. JML gen 8 (Site__Agent__JML b708fc7/c99cd09): J1 only, the root compact hook via conductor and b.maestro to infra; tell JML when it lands.
 
 ## 8 Dec 2026, gen 1 (session_01Kw9UwDPoSjsM193oVh3Tdk)
 - 21:17 UTC: started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN). Read the start prompt (Site__Agent__Conductor 5dbd558), Site__Agent__Maestro's CLAUDE.md and account B's every-prompt lines (taken into role.md), this repository's CLAUDE.md, START.md and site/factory/README.md.
