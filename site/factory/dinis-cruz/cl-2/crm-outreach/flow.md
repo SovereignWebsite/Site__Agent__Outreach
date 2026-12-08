@@ -40,6 +40,20 @@ Aligned with: cl-2.crm.ux gen 3's person flow P1 to P5 (Site__Agent__UX 90fbc8e,
 - **G11. LinkedIn has no lane.** ux P3 names "Copy for LinkedIn"; the CRM can only log a LinkedIn action after the fact.
 - **G12. No sessions and no priority contacts.** Dinis names sessions as aggregators (people, topic, images, notes, proposed actions) and priority contacts; the CRM has neither. ux P1 covers the view; the data shape is blackhat-eu's and llm-dev's.
 
+## Lined up with ux's Admin A8 "Where we are" (Site__Agent__UX 2b94153, section 9)
+
+A8 reads each step's "not yet" or "first on <date>" from data. What it would read, and what stops it today:
+
+| A8 step | Read from | Today | Gaps |
+|---|---|---|---|
+| Contact found | `people/` | yes, 31 people in the Black Hat vault (blackhat-eu's notes) | |
+| Message defined | `drafts/<id>.json` v:1, earliest `created_at` | not yet: 0 of 3 in `drafts/` | G1, G9 |
+| Draft made (in Gmail) | `drafts/<id>.gmail.json`, earliest `added_at` | not yet as data: the three Gmail drafts are known only from the cell's own files | G1, G4 |
+| Sent | `sent/`, earliest `sent_at` | not yet | G5 (patch A) |
+| Reply received | actions kind email, direction in (or `mail/threads` inbound) | not yet | G6 (patch B) |
+| Follow-up | an outbox draft or action after a reply wait, or one with `in_reply_to` | not yet | G7 (patch C), G8 |
+| Sale | a lead at the last stage | not yet | |
+
 ## The first real run, as I would propose it (only on Dinis's yes in my own session)
 
 1. blackhat-eu writes the three approved drafts into `drafts/` (v:1) and Dinis records a basis for each (G1, G9). Counts back to me.
