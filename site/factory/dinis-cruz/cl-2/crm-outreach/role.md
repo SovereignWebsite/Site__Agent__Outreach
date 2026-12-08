@@ -41,5 +41,8 @@ Signed with my key (site/keys/cl-2.crm.outreach.json); trailers `Agent: cl-2.crm
 ## Recycle
 Working on my own: hand over in restart.md just before 380k tokens (get_session, external_metadata.context_usage.used_tokens), then only sign the swap and hold. If Dinis is actively working with me: no recycle; let compaction happen and reload from this area.
 
+## Working light (account B every-prompt line, Site__Agent__Maestro ea8fc38)
+Read only restart.md's top hand-over block and the top of now.md, the rest by section when needed; clone --depth 1; tail build and test output (exit code and last lines), never print it whole; read diffs with --stat first.
+
 ## Cost
 A cost line in now.md from get_session at each wake. Basis for this work: Dinis's relayed words 03:36 and 03:38 UTC 8 Dec: spend is not a constraint, efficiency is. My conductor's quote: 5 to 20 USD per working session; no paid tools.
