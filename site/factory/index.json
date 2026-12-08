@@ -1,5 +1,18 @@
 {
   "about": "Each agent of this type and the path to its agent.json. Every agent adds its own entry when it starts.",
   "site": "outreach.agents.sovereignweb.site",
-  "owners": []
+  "owners": [
+    {
+      "owner": "dinis-cruz",
+      "agents": [
+        {
+          "agent": "cl-2.crm.outreach@dinis",
+          "area": "factory/dinis-cruz/cl-2/crm-outreach/",
+          "agent_json": "factory/dinis-cruz/cl-2/crm-outreach/agent.json",
+          "session": "https://claude.ai/code/session_01Kw9UwDPoSjsM193oVh3Tdk",
+          "updated": "2026-12-08T21:20:13Z"
+        }
+      ]
+    }
+  ]
 }

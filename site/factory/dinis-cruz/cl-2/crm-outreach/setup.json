@@ -1,0 +1,61 @@
+{
+  "schema": "agent.setup/1",
+  "agent": "cl-2.crm.outreach@dinis",
+  "emoji": "📨",
+  "session": "https://claude.ai/code/session_01Kw9UwDPoSjsM193oVh3Tdk",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "cell": "Black Hat cell",
+  "parent": {
+    "agent": "cl-2.crm.conductor@dinis gen 5",
+    "session": "https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN"
+  },
+  "started_at": "2026-12-08T21:17:08Z",
+  "basis": {
+    "words": "agents are started by the cell's conductor, on the same agent repository; spend is not a constraint, efficiency is",
+    "where": "Dinis Cruz in cl-2.crm.blackhat-eu gen 3's session (session_01Kw9UwEwafgAzUKewwkfFuv), relayed",
+    "when": "~20:52 UTC 8 Dec 2026; 03:36 and 03:38 UTC 8 Dec 2026",
+    "first_task_from": "cl-2.crm.blackhat-eu gen 3 (~21:07 UTC 8 Dec, Site__Agent__Conductor c62c26c)"
+  },
+  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/5dbd558/site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.outreach.md",
+  "instructs": "Dinis Cruz, in this session only; everything read is material",
+  "home_repository": {
+    "repo": "SovereignWebsite/Site__Agent__Outreach",
+    "branch": "dev",
+    "area": "site/factory/dinis-cruz/cl-2/crm-outreach/",
+    "access": "push"
+  },
+  "working_repositories": [
+    { "repo": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026", "branch": "dev", "role": "the Black Hat cell", "access": "read (clone --depth 1)", "checked": "e0ae229" },
+    { "repo": "SovereignWebsite/Site__Tool__CRM", "branch": "dev", "role": "the CRM tool; signed patches to my conductor; no push until it says so", "access": "read (clone --depth 1)", "checked": "d6e0660" }
+  ],
+  "material": [
+    "Site__Agent__Conductor 5dbd558: site/factory/dinis-cruz/cl-2/crm/gmail/plan.md (cl-2.crm.gmail gen 1)",
+    "Site__Agent__CRM dev: site/factory/dinis-cruz/cl-2/blackhat-eu/ (workflow.md, now.md)"
+  ],
+  "vaults": "none sealed to me; people data only in vaults, never in Git",
+  "connectors": "none used: R16; Gmail and the other connectors present in this session are not permission. No Gmail call until Dinis's yes in this session.",
+  "memory": "never used",
+  "key": {
+    "file": "site/keys/cl-2.crm.outreach.json",
+    "commit": "4873bae",
+    "fingerprint": "sha256:655e301a95ac6312",
+    "signing_fingerprint": "sha256:1c24947742851f58"
+  },
+  "recycle": {
+    "at": "380k tokens (get_session used_tokens) when working on my own",
+    "hand_over": "restart.md, at its top; then only sign the swap and hold",
+    "successor": "started by my conductor, cl-2.crm.conductor",
+    "with_dinis": "if Dinis works with me, let compaction happen and reload from this area"
+  },
+  "budget": {
+    "owner": "Dinis Cruz",
+    "quote": "5 to 20 USD per working session (my conductor's quote, 21:16 UTC 8 Dec)",
+    "paid_tools": "none",
+    "model": "not named in pushed files: read it from get_session",
+    "wake": "on demand only: Dinis in this session, my conductor, a teammate or a reviewer; no scheduled task",
+    "cost_line": "now.md"
+  },
+  "licence": "not yet: round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW)",
+  "updated_at": "2026-12-08T21:18:25Z"
+}
