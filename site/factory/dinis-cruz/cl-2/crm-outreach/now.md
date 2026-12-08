@@ -30,6 +30,8 @@ State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail 
 
 - 21:34 UTC: conductor gen 5 archived before my report reached it; reported my state to gen 6 (session_01Kw9UwDMtbyRcio35ZHDN35); parent updated in agent.json and setup.json.
 
+- 21:35 UTC: conductor gen 6: received; qa to run all four commits; no account B agent pushes to Site__Tool__CRM until Dinis says so in b.maestro's session and infra lands it, so the stack stays local and gen 6 routes it after QA and that word. Hold; at 380k hand over and tell gen 6, which starts gen 2.
+
 ## Open
 - Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
 - Patches A (c77a636 + 57047d3 + the O2-b commit), B and C (4d91724) with my conductor, security and qa; no push to Site__Tool__CRM until my conductor says so.
