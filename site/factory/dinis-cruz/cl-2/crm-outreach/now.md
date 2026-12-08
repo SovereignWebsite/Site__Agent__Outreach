@@ -26,6 +26,8 @@ State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail 
 
 - 21:33 UTC: security on 57047d3: O1, O3, O4 met; O2 in part (O2-b low: the tick trusted the record's own key). Fixed in signed commit on top (see patches/2026-12-08__site-tool-crm__mark-as-sent-o2b.patch): marker key must be the sign-off key and verify the sign-off. 355 tests pass. Conductor gen 5 recycling; gen 6 next.
 
+- 21:33 UTC: cl-2.crm.security gen 1: ab74538 checked, O2-b met; no open security finding on the whole stack (B+C, A, fixes). Landing is the conductor's call.
+
 ## Open
 - Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
 - Patches A (c77a636 + 57047d3 + the O2-b commit), B and C (4d91724) with my conductor, security and qa; no push to Site__Tool__CRM until my conductor says so.
