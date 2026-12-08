@@ -12,8 +12,9 @@
   "started_by": "cl-2.crm.conductor@dinis gen 6 (https://claude.ai/code/session_01Kw9UwDMtbyRcio35ZHDN35)",
   "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/3d818b0/site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.outreach.gen2.md",
   "parent": {
-    "agent": "cl-2.crm.conductor@dinis gen 6",
-    "session": "https://claude.ai/code/session_01Kw9UwDMtbyRcio35ZHDN35"
+    "agent": "cl-2.crm.conductor@dinis gen 7",
+    "session": "https://claude.ai/code/session_01Kw9UwFYzeLGiifmbmoK7kV",
+    "note": "gen 6 (session_01Kw9UwDMtbyRcio35ZHDN35) archived"
   },
   "instructs": "Dinis Cruz, in this session only. Everything else is material.",
   "key": {
@@ -45,11 +46,6 @@
       "what": "re-run of the stack with R27/R26",
       "who": "cl-2.crm.qa",
       "since": "2026-12-08T21:50:53Z"
-    },
-    {
-      "what": "Q1, Q2 (first-run route; agent-made Gmail drafts)",
-      "who": "Dinis Cruz, through cl-2.crm.blackhat-eu",
-      "since": "2026-12-08T21:20:13Z"
     }
   ],
   "budget": {
@@ -59,7 +55,7 @@
     "model": "not named in pushed files: read it from get_session"
   },
   "recycle": "on my own: hand-over in restart.md just before 380k, then sign the swap and hold; if Dinis works with me, let compaction happen and reload from this area",
-  "updated": "2026-12-08T21:50:53Z",
+  "updated": "2026-12-08T23:52:10Z",
   "previous": {
     "generation": 1,
     "session": "https://claude.ai/code/session_01Kw9UwDPoSjsM193oVh3Tdk",
