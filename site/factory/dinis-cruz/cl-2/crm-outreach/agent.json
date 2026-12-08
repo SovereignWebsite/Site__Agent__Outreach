@@ -30,7 +30,7 @@
     ]
   },
   "work": "flow.md",
-  "state": "🟢 ⏳ flow map aligned with Dinis's brain dump; waiting on licence round and Dinis's answers",
+  "state": "🟢 ⏳ holding; patch stack local pending QA and Dinis's word; hand-over ready",
   "waiting_on": [
     {
       "what": "Licence to Operate round",
@@ -55,5 +55,5 @@
     "model": "not named in pushed files: read it from get_session"
   },
   "recycle": "on my own: hand-over in restart.md just before 380k, then sign the swap and hold; if Dinis works with me, let compaction happen and reload from this area",
-  "updated": "2026-12-08T21:31:31Z"
+  "updated": "2026-12-08T21:38:02Z"
 }

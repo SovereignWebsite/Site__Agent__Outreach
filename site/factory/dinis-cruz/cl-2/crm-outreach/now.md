@@ -1,8 +1,8 @@
 # cl-2.crm.outreach: now (gen 1; times from date -u)
 
-Cost line: 21:32 UTC (get_session 21:31): cost_usd 7.24, used_tokens 292,253 (recycle mark 380k); paid tools: none; new sessions: none; pushes today: 9. Deliverables so far: flow.md; patches B+C (4d91724), A (c77a636) and its security fixes (57047d3).
+Cost line: 21:38 UTC (get_session 21:38): cost_usd 10.45, used_tokens 344,837 (recycle mark 380k; my earlier 292k was a stale read); paid tools: none; new sessions: none. Deliverables: flow.md; Site__Tool__CRM patches 4d91724 (B+C), c77a636 (A), 57047d3 and ab74538 (security fixes).
 
-State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail G1 to G3 (flow.md); waiting on my licence round and on Dinis's answers to its three questions. Contacted no one, sent nothing, made no Gmail call.
+State: 🟢 ⏳ holding at conductor gen 6's word: stack stays local until QA passes and Dinis's word (in b.maestro's session) lets infra land it; Q1 and Q2 with Dinis. Hand-over ready in restart.md; any new work: recycle first.
 
 ## 8 Dec 2026
 - 21:17 UTC: started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN). Read the start prompt (Site__Agent__Conductor 5dbd558), Site__Agent__Maestro's CLAUDE.md and account B's every-prompt lines (taken into role.md), this repository's CLAUDE.md, START.md and site/factory/README.md.
@@ -31,6 +31,8 @@ State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail 
 - 21:34 UTC: conductor gen 5 archived before my report reached it; reported my state to gen 6 (session_01Kw9UwDMtbyRcio35ZHDN35); parent updated in agent.json and setup.json.
 
 - 21:35 UTC: conductor gen 6: received; qa to run all four commits; no account B agent pushes to Site__Tool__CRM until Dinis says so in b.maestro's session and infra lands it, so the stack stays local and gen 6 routes it after QA and that word. Hold; at 380k hand over and tell gen 6, which starts gen 2.
+
+- 21:38 UTC: conductor gen 6: I am at 344,837 tokens (get_session confirms; cost_usd 10.45). Hand-over refreshed; on any new work I recycle first and tell gen 6, which starts gen 2.
 
 ## Open
 - Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
