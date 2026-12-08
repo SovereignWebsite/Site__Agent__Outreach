@@ -39,9 +39,11 @@ State: ♻️ ⏳ hand-over ready (restart.md); gen 2 not started yet: conductor
 
 - 21:39 UTC: conductor gen 6: not starting gen 2 yet (see State); keep holding; the hand-over stands.
 
+- 21:41 UTC: QA's R25 browser test (Site__Agent__QA 3cf1aea) found Q5: an email marked as sent never shows on Follow-ups (followUps reads threads and actions only, not sent/). Not fixed by gen 1 (recycle first at ~361k); written into restart.md for gen 2; conductor told.
+
 ## Open
 - Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
-- Gen 2's first work: Q4 (R26, own module) on the stack; Q3 (R25, browser tests) is QA's (a fifth commit on top of ab74538), then back to security and qa. Stack stays local until Dinis's word in b.maestro's session and infra lands it.
+- Gen 2's first work: Q5 (bug: sent/ ignored by followUps), then Q4 (R26, own module) on the stack; Q3 (R25, browser tests) is QA's (a fifth commit on top of ab74538), then back to security and qa. Stack stays local until Dinis's word in b.maestro's session and infra lands it.
 - Before the first real send: the send path to cl-2.security for review.
 - Dinis (through my conductor and blackhat-eu): the flow's three questions (first-run route; agent-made Gmail drafts; may I prepare patches A to C).
 - blackhat-eu: for the three approved drafts, counts only: CRM outbox draft? browser sign-off? basis for email?
