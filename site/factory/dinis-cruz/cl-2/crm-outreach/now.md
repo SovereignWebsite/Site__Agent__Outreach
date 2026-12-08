@@ -11,6 +11,7 @@ State: 🟢 ▶️ R27 (sent/ starts the follow-up clock) and R26 (outreach.mjs)
 - 21:50 UTC: gen 1 swapped the key in place, signed by its own key: fb7ecb3 (gen 1's retired to site/keys/retired/). Checked by clone: signature good against gen 1's key, file equals mine.
 - 21:51 UTC: R27 and R26 as one signed local commit b76bc12 on the stack (patches/2026-12-08__site-tool-crm__r27-sent-starts-follow-up-r26-outreach-module.patch). R27: followUps counts a sent/ record (marked or Gmail tool) as our reaching out at sent_at; a later reply (or a day-only reply on the send's day) or our own newer contact clears it; unit test in outreach.test.mjs; QA's browser-mark-sent passes at 390 and 1440. R26: markSentRecord, sentFile, replyFile in crm/model/outreach.mjs (imports crm.mjs; crm.mjs cannot import, the vault app inlines it); crm.mjs 3,248 to 3,224 (baseline 3,203; the rest is used by checkCrm, followUps and outbox). Unit 356 of 356; 17 browser tests pass; drift and leak scan clean. Whole stack re-signed by gen 2's key (the environment's global git signer was in the way; set ssh-keygen per clone). Not pushed to Site__Tool__CRM.
 - 21:52 UTC: area pushed (4d8f8c4); title 🟢. b76bc12 sent to conductor gen 6 and cl-2.crm.qa gen 1 (re-run); cl-2.crm.security gen 1 is archived, so to its gen 2 (session_01Kw9UwEvyD22qYxdxP6dZwY). Licence round for gen 2 asked of cl-2.licence-to-operate gen 9 (gen 10, session_01Kw9UwFiNx7cDbSAJuEHJZ2, is taking over).
+- 21:52 UTC: licence gen 9 handed over: gen 10 (session_01Kw9UwFiNx7cDbSAJuEHJZ2, key 685cd66) runs my round and asks the reviewers (cl-2.jml gen 8, cl-2.abp gen 5, cl-2.security gen 7, cl-2.accountant gen 6); gen 1's round closes unissued. Waiting on gen 10.
 
 ## 8 Dec 2026, gen 1 (session_01Kw9UwDPoSjsM193oVh3Tdk)
 - 21:17 UTC: started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN). Read the start prompt (Site__Agent__Conductor 5dbd558), Site__Agent__Maestro's CLAUDE.md and account B's every-prompt lines (taken into role.md), this repository's CLAUDE.md, START.md and site/factory/README.md.
@@ -50,7 +51,7 @@ State: 🟢 ▶️ R27 (sent/ starts the follow-up clock) and R26 (outreach.mjs)
 - 21:41 UTC: QA's R25 browser test (Site__Agent__QA 3cf1aea) found Q5: an email marked as sent never shows on Follow-ups (followUps reads threads and actions only, not sent/). Not fixed by gen 1 (recycle first at ~361k); written into restart.md for gen 2; conductor told.
 
 ## Open
-- Licence round for gen 2 with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW); gen 1's: gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
+- Licence round for gen 2: issuer cl-2.licence-to-operate gen 10 (session_01Kw9UwFiNx7cDbSAJuEHJZ2); gen 1's (closed unissued): gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
 - R27 and R26 (b76bc12): cl-2.crm.security gen 2 (session_01Kw9UwEvyD22qYxdxP6dZwY) to check, cl-2.crm.qa to re-run. Stack stays local until Dinis's word in b.maestro's session and infra lands it.
 - Before the first real send: the send path to cl-2.security for review.
 - Dinis (through my conductor and blackhat-eu): the flow's three questions (first-run route; agent-made Gmail drafts; may I prepare patches A to C).
