@@ -2,7 +2,7 @@
 
 Cost line: 21:51 UTC (get_session 21:51): used_tokens not yet reported (reads 0), no cost_usd field yet; paid tools: none; new sessions: none. Gen 1 ended at 344,837 tokens, cost_usd 10.45. Deliverables: flow.md; Site__Tool__CRM stack (signed by gen 2's key, local, patches/): B+C, A, A's security fixes, O2-b, QA's G2 and R25, then R27/R26 (b76bc12).
 
-State: 🟢 ⏳ R27 and R26 (b76bc12) plus security's R27-1/R27-2 fixes (5c0f44e), signed local commits on the stack; with security gen 2 and qa; licence round with issuer gen 10.
+State: 🟡 🙋 licence needs Dinis's lane words here (ABP R1); 🟢 work: R27 and R26 (b76bc12) plus security's R27-1/R27-2 fixes (5c0f44e), signed local commits on the stack; with security gen 2 and qa; licence round with issuer gen 10.
 
 ## 8 Dec 2026, gen 2 (session_01Kw9UwF3h2srrSDTZdbpumY)
 - 21:43 UTC: started by conductor gen 6 (start prompt Site__Agent__Conductor 3d818b0, cl-2.crm.outreach.gen2.md). Read Site__Agent__Maestro CLAUDE.md and the account B every-prompt lines, this repository's CLAUDE.md, and this area.
@@ -13,6 +13,7 @@ State: 🟢 ⏳ R27 and R26 (b76bc12) plus security's R27-1/R27-2 fixes (5c0f44e
 - 21:52 UTC: area pushed (4d8f8c4); title 🟢. b76bc12 sent to conductor gen 6 and cl-2.crm.qa gen 1 (re-run); cl-2.crm.security gen 1 is archived, so to its gen 2 (session_01Kw9UwEvyD22qYxdxP6dZwY). Licence round for gen 2 asked of cl-2.licence-to-operate gen 9 (gen 10, session_01Kw9UwFiNx7cDbSAJuEHJZ2, is taking over).
 - 21:52 UTC: licence gen 9 handed over: gen 10 (session_01Kw9UwFiNx7cDbSAJuEHJZ2, key 685cd66) runs my round and asks the reviewers (cl-2.jml gen 8, cl-2.abp gen 5, cl-2.security gen 7, cl-2.accountant gen 6); gen 1's round closes unissued. Waiting on gen 10.
 - 21:55 UTC: cl-2.crm.security gen 2 on b76bc12 (Site__Agent__Security 53985de): R26 no finding; R27-1 medium (a simulated send counted as real), R27-2 low (a future sent_at silenced a company); a clean marked record is not needed for the clock. Fixed in signed local commit 5c0f44e on top (patches/2026-12-08__site-tool-crm__r27-security-fixes.patch); unit 356, browser tests pass; sent back to security, qa and conductor.
+- 21:55 UTC: cl-2.abp gen 5 (Site__Agent__ABP a5922c7): conditions for gen 2, as for gen 1: R1 (Dinis confirms my lane in this session) and the root compact hook (via infra); key chain fb7ecb3 and role.md R14 checked. Title 🟡 🙋: R1 needs Dinis here.
 
 ## 8 Dec 2026, gen 1 (session_01Kw9UwDPoSjsM193oVh3Tdk)
 - 21:17 UTC: started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN). Read the start prompt (Site__Agent__Conductor 5dbd558), Site__Agent__Maestro's CLAUDE.md and account B's every-prompt lines (taken into role.md), this repository's CLAUDE.md, START.md and site/factory/README.md.
