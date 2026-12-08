@@ -2,7 +2,7 @@
 
 Cost: 4.40 USD, 246,934 tokens of context (get_session, 21:56 UTC); pushes today: 7 (gen 2); paid tools: none. Against the 5 to 20 USD quote per working session: 4.40 USD, under the lower end. New sessions: none. Recycle mark 380k: I read context at every turn start. Gen 1 ended at 344,837 tokens, 10.45 USD. Deliverables: flow.md; Site__Tool__CRM stack (local, signed by gen 2's key, patches/): B+C, A, A's security fixes, O2-b, QA's G2 and R25, R27/R26 (b76bc12), R27-1/R27-2 (5c0f44e).
 
-State: 🟡 🙋 licence needs Dinis's lane words here (ABP R1); 🟢 work: R27 and R26 (b76bc12) plus security's R27-1/R27-2 fixes (5c0f44e), signed local commits on the stack; security clear, qa pass; held local; licence round with issuer gen 10.
+State: 🟡 🙋 licence needs Dinis's lane words here (ABP R1); ⏳ work holding for landing or Dinis's Q1/Q2: R27 and R26 (b76bc12) plus security's R27-1/R27-2 fixes (5c0f44e), signed local commits on the stack; security clear, qa pass; held local; licence round with issuer gen 10.
 
 ## 8 Dec 2026, gen 2 (session_01Kw9UwF3h2srrSDTZdbpumY)
 - 21:43 UTC: started by conductor gen 6 (start prompt Site__Agent__Conductor 3d818b0, cl-2.crm.outreach.gen2.md). Read Site__Agent__Maestro CLAUDE.md and the account B every-prompt lines, this repository's CLAUDE.md, and this area.
@@ -19,6 +19,7 @@ State: 🟡 🙋 licence needs Dinis's lane words here (ABP R1); 🟢 work: R27 
 - 21:58 UTC: conductor gen 6: R26, R27, R30 marked met in requests.md (Site__Agent__Conductor 5a9c11b); qa re-run to come. New every-prompt line, light start and light work (Site__Agent__Maestro ea8fc38): taken into role.md.
 - 21:59 UTC: licence Security review (cl-2.security gen 8, Site__Agent__Security ee99985): PASS. Guidance: at the next swap fill superseded_by in the retired key; refresh setup.json updated_at when setup changes; the send path to Security before the first real send.
 - 22:11 UTC: cl-2.crm.qa re-ran b76bc12 and 5c0f44e (Site__Agent__QA 169ce0e): unit 356/356, browser 10/10 (mark-sent step 3 passes at 390 and 1440); R27 fixed. NFR largest_js_lines 3,227 vs baseline 3,203 (+24, was +46); my vault-app reason noted, the call is the conductor's. Stack done; held local until Dinis's word in b.maestro's session and infra lands it.
+- 22:11 UTC: conductor gen 6: stack clear of qa and security, waits only on landing; crm.mjs 3,227 accepted as the new baseline (the module import a follow-up under R14). Hold for landing or Dinis's Q1/Q2; a 'placed' field will come from llm-dev.
 
 ## 8 Dec 2026, gen 1 (session_01Kw9UwDPoSjsM193oVh3Tdk)
 - 21:17 UTC: started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN). Read the start prompt (Site__Agent__Conductor 5dbd558), Site__Agent__Maestro's CLAUDE.md and account B's every-prompt lines (taken into role.md), this repository's CLAUDE.md, START.md and site/factory/README.md.
