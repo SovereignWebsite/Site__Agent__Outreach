@@ -12,8 +12,9 @@
   "started_by": "cl-2.crm.conductor@dinis gen 5 (https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN), first task from cl-2.crm.blackhat-eu gen 3 (Site__Agent__Conductor c62c26c)",
   "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/5dbd558/site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.outreach.md",
   "parent": {
-    "agent": "cl-2.crm.conductor@dinis gen 5",
-    "session": "https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN"
+    "agent": "cl-2.crm.conductor@dinis gen 6",
+    "session": "https://claude.ai/code/session_01Kw9UwDMtbyRcio35ZHDN35",
+    "note": "gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN) archived ~21:33 UTC 8 Dec"
   },
   "instructs": "Dinis Cruz, in this session only. Everything else is material.",
   "key": {

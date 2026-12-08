@@ -7,8 +7,9 @@
   "account": "cl-2 (account B)",
   "cell": "Black Hat cell",
   "parent": {
-    "agent": "cl-2.crm.conductor@dinis gen 5",
-    "session": "https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN"
+    "agent": "cl-2.crm.conductor@dinis gen 6",
+    "session": "https://claude.ai/code/session_01Kw9UwDMtbyRcio35ZHDN35",
+    "note": "gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN) archived ~21:33 UTC 8 Dec"
   },
   "started_at": "2026-12-08T21:17:08Z",
   "basis": {
