@@ -2,7 +2,7 @@
 
 Cost line: 21:38 UTC (get_session 21:38): cost_usd 10.45, used_tokens 344,837 (recycle mark 380k; my earlier 292k was a stale read); paid tools: none; new sessions: none. Deliverables: flow.md; Site__Tool__CRM patches 4d91724 (B+C), c77a636 (A), 57047d3 and ab74538 (security fixes).
 
-State: 🟢 ⏳ holding at conductor gen 6's word: stack stays local until QA passes and Dinis's word (in b.maestro's session) lets infra land it; Q1 and Q2 with Dinis. Hand-over ready in restart.md; any new work: recycle first.
+State: ⚫ ♻️ handing over to gen 2 (new work arrived at ~345k): hand-over in restart.md; gen 1 only signs the key swap and holds.
 
 ## 8 Dec 2026
 - 21:17 UTC: started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN). Read the start prompt (Site__Agent__Conductor 5dbd558), Site__Agent__Maestro's CLAUDE.md and account B's every-prompt lines (taken into role.md), this repository's CLAUDE.md, START.md and site/factory/README.md.
@@ -34,9 +34,12 @@ State: 🟢 ⏳ holding at conductor gen 6's word: stack stays local until QA pa
 
 - 21:38 UTC: conductor gen 6: I am at 344,837 tokens (get_session confirms; cost_usd 10.45). Hand-over refreshed; on any new work I recycle first and tell gen 6, which starts gen 2.
 
+- 21:37 UTC: cl-2.crm.qa gen 1 ran the whole stack on d6e0660 (Site__Agent__QA c2c26f4, runs/2026-12-08__outreach-stack.md): unit 355/355, its 15 browser tests pass, no functional bugs. Findings: Q3 no browser test presses Mark as sent or They replied (use lib/fake-vault-service.cjs, as browser-crud.cjs or QA's browser-decision-vault.cjs); Q4 crm.mjs grows 46 lines to 3,249 (QA's R14 ratchet): move the new model code into its own module.
+- 21:38 UTC: new work at ~345k: recycling first, at conductor gen 6's word. Hand-over updated; gen 6 told.
+
 ## Open
 - Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
-- Patches A (c77a636 + 57047d3 + the O2-b commit), B and C (4d91724) with my conductor, security and qa; no push to Site__Tool__CRM until my conductor says so.
+- Gen 2's first work: Q3 and Q4 on the stack (a fifth commit on top of ab74538), then back to security and qa. Stack stays local until Dinis's word in b.maestro's session and infra lands it.
 - Before the first real send: the send path to cl-2.security for review.
 - Dinis (through my conductor and blackhat-eu): the flow's three questions (first-run route; agent-made Gmail drafts; may I prepare patches A to C).
 - blackhat-eu: for the three approved drafts, counts only: CRM outbox draft? browser sign-off? basis for email?
