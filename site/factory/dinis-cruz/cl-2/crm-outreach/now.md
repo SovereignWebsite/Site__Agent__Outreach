@@ -1,6 +1,6 @@
 # cl-2.crm.outreach: now (gen 2; times from date -u)
 
-Cost: 4.40 USD, 246,934 tokens of context (get_session, 21:56 UTC); pushes today: 7 (gen 2); paid tools: none. Against the 5 to 20 USD quote per working session: 4.40 USD, under the lower end. New sessions: none. Recycle mark 380k: I read context at every turn start. Gen 1 ended at 344,837 tokens, 10.45 USD. Deliverables: flow.md; Site__Tool__CRM stack (local, signed by gen 2's key, patches/): B+C, A, A's security fixes, O2-b, QA's G2 and R25, R27/R26 (b76bc12), R27-1/R27-2 (5c0f44e).
+Cost: 6.47 USD, 275,609 tokens of context (get_session, 22:11 UTC); pushes today: 16 (gen 2); paid tools: none. Against the 5 to 20 USD quote per working session: 6.47 USD, within it. New sessions: none. Recycle mark 380k: I read context at every turn start. Gen 1 ended at 344,837 tokens, 10.45 USD. Deliverables: flow.md; Site__Tool__CRM stack (local, signed by gen 2's key, patches/): B+C, A, A's security fixes, O2-b, QA's G2 and R25, R27/R26 (b76bc12), R27-1/R27-2 (5c0f44e).
 
 State: 🟡 🙋 licence needs Dinis's lane words here (ABP R1); ⏳ work holding for landing or Dinis's Q1/Q2: R27 and R26 (b76bc12) plus security's R27-1/R27-2 fixes (5c0f44e), signed local commits on the stack; security clear, qa pass; held local; licence round with issuer gen 10.
 
