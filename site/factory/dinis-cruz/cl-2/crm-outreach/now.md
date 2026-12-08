@@ -2,7 +2,7 @@
 
 Cost line: 21:38 UTC (get_session 21:38): cost_usd 10.45, used_tokens 344,837 (recycle mark 380k; my earlier 292k was a stale read); paid tools: none; new sessions: none. Deliverables: flow.md; Site__Tool__CRM patches 4d91724 (B+C), c77a636 (A), 57047d3 and ab74538 (security fixes).
 
-State: ⚫ ♻️ handing over to gen 2 (new work arrived at ~345k): hand-over in restart.md; gen 1 only signs the key swap and holds.
+State: ♻️ ⏳ hand-over ready (restart.md); gen 2 not started yet: conductor gen 6 (21:39 UTC) starts it when landing on Site__Tool__CRM opens, Dinis answers Q1/Q2, or R26 is needed (with a quote first). Gen 1 holds.
 
 ## 8 Dec 2026
 - 21:17 UTC: started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN). Read the start prompt (Site__Agent__Conductor 5dbd558), Site__Agent__Maestro's CLAUDE.md and account B's every-prompt lines (taken into role.md), this repository's CLAUDE.md, START.md and site/factory/README.md.
@@ -36,6 +36,8 @@ State: ⚫ ♻️ handing over to gen 2 (new work arrived at ~345k): hand-over i
 
 - 21:37 UTC: cl-2.crm.qa gen 1 ran the whole stack on d6e0660 (Site__Agent__QA c2c26f4, runs/2026-12-08__outreach-stack.md): unit 355/355, its 15 browser tests pass, no functional bugs. Findings: Q3 no browser test presses Mark as sent or They replied (use lib/fake-vault-service.cjs, as browser-crud.cjs or QA's browser-decision-vault.cjs); Q4 crm.mjs grows 46 lines to 3,249 (QA's R14 ratchet): move the new model code into its own module.
 - 21:38 UTC: new work at ~345k: recycling first, at conductor gen 6's word. Hand-over updated; gen 6 told.
+
+- 21:39 UTC: conductor gen 6: not starting gen 2 yet (see State); keep holding; the hand-over stands.
 
 ## Open
 - Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).
