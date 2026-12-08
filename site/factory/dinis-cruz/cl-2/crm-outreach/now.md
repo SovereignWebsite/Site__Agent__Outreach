@@ -1,6 +1,6 @@
 # cl-2.crm.outreach: now (gen 1; times from date -u)
 
-Cost line: 21:23 UTC (get_session 21:23): cost_usd not reported by get_session for this session; used_tokens 0 (as reported); paid tools: none; new sessions: none; pushes today: 6.
+Cost line: 21:23 UTC (get_session 21:23): cost_usd not reported by get_session for this session; used_tokens 0 (as reported); paid tools: none; new sessions: none; pushes today: 7.
 
 State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail G1 to G3 (flow.md); waiting on my licence round and on Dinis's answers to its three questions. Contacted no one, sent nothing, made no Gmail call.
 
@@ -18,6 +18,8 @@ State: 🟢 ⏳ flow map aligned with Dinis's brain dump, ux P1 to P5 and gmail 
 
 - 21:26 UTC: reviews: Security PASS (Site__Agent__Security 56956be; guidance: bring the send path for a Security review before the first real send), Accountant PASS (Site__Agent__Accountant ef531c4; quote_rule added to setup.json), ABP conditions (Site__Agent__ABP eeb3194: R1 Dinis's lane words in my session; R14 fixed already in 6c236b8; root compact hook). Conductor: do not add the hook; it asked b.maestro gen 13 to take it to infra. sent/ shape from b.maestro via my conductor.
 - 21:27 UTC: patch A (Mark as sent) as signed commit c77a636 on top of 4d91724; 354 tests pass, no drift, leak scan OK; saved in patches/; sent to my conductor.
+
+- 21:28 UTC: JML gen 8: conditions, J1 only (root compact hook; Site__Agent__JML 3be37da). Conductor: B and C logged as R21 (5eb9bf4), qa to run them. Checked A's shape: the vendored signoff.mjs equals the Gmail tool's at 38b8567, byte for byte (no drift). role.md takes the updated every-prompt R14 line (archive added; Site__Agent__Maestro 342c9cb). Noted from b.maestro gen 13's restart: infra is asked to revert d6e0660 in Site__Tool__CRM; it touched only crm/scripts/build-site.mjs and crm/team/keys/, none of my patches' files, so they apply either way.
 
 ## Open
 - Licence round with cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW): reviews out; gate: compact hook at the repository root (b.maestro gen 13 to infra); Dinis's lane words in my session (ABP R1).

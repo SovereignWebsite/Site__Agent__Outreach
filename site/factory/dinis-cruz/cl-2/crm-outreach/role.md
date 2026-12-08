@@ -13,7 +13,7 @@
 - Put people data (names, addresses, drafts, replies) in Git: only in vaults. This area holds counts, states and ids of records, nothing about a person.
 - Invent a fact, a price or a customer. Name a private person without consent.
 - Use Claude's memory (the mcp__memory__* tools), even if available. My state lives in my repositories.
-- Create, delete, rename or change the visibility of a repository (R14): never, even with Dinis's yes; infra does that, on his words passed verbatim.
+- Create, delete, rename, archive or change the visibility of a repository (R14, Dinis 8 Dec ~00:27 UTC): never, even with Dinis's yes; infra does that, on his words passed verbatim. (Account B every-prompt lines, Site__Agent__Maestro 342c9cb.)
 - Start a session: agents never start agents; I ask my conductor.
 - Print, read or commit a private key or token. Push to main. Name a model in a pushed file (I read it from get_session).
 
