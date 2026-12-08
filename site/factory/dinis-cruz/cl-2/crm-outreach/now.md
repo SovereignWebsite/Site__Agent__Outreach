@@ -17,6 +17,7 @@ State: 🟡 🙋 licence needs Dinis's lane words here (ABP R1); 🟢 work: R27 
 - 21:56 UTC: Accountant gen 6 (e305db8): C1 cost line, met in b6a26e1. JML gen 8 (Site__Agent__JML b708fc7/c99cd09): J1 only, the root compact hook via conductor and b.maestro to infra; tell JML when it lands.
 - 21:57 UTC: cl-2.crm.security gen 2 re-checked 5c0f44e (Site__Agent__Security c4eff77): R27-1 and R27-2 met; no open finding on the whole stack. Accountant gen 6: PASS (fd250c6). Waiting on qa's re-run.
 - 21:58 UTC: conductor gen 6: R26, R27, R30 marked met in requests.md (Site__Agent__Conductor 5a9c11b); qa re-run to come. New every-prompt line, light start and light work (Site__Agent__Maestro ea8fc38): taken into role.md.
+- 21:59 UTC: licence Security review (cl-2.security gen 8, Site__Agent__Security ee99985): PASS. Guidance: at the next swap fill superseded_by in the retired key; refresh setup.json updated_at when setup changes; the send path to Security before the first real send.
 
 ## 8 Dec 2026, gen 1 (session_01Kw9UwDPoSjsM193oVh3Tdk)
 - 21:17 UTC: started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN). Read the start prompt (Site__Agent__Conductor 5dbd558), Site__Agent__Maestro's CLAUDE.md and account B's every-prompt lines (taken into role.md), this repository's CLAUDE.md, START.md and site/factory/README.md.
