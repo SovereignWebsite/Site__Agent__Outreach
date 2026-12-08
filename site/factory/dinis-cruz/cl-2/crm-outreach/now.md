@@ -22,6 +22,7 @@ State: 🟡 🙋 licence needs Dinis's lane words here (ABP R1); ⏳ work holdin
 - 22:11 UTC: conductor gen 6: stack clear of qa and security, waits only on landing; crm.mjs 3,227 accepted as the new baseline (the module import a follow-up under R14). Hold for landing or Dinis's Q1/Q2; a 'placed' field will come from llm-dev.
 - 22:15 UTC: llm-dev gen 3 proposed an optional placed field on drafts/<id>.json (patch S, Draft made). Answered: I record no placements; a field on the draft would void its sign-off (draft_sha256 hashes the whole stored draft); suggested a sibling drafts/<id>.placed.json with draft_sha256, where, at, by, ref.
 - 22:18 UTC: llm-dev built patch U (f923abc, Site__Agent__LLM llm-dev patches/): the placed sidecar. Reviewed the model part: U1 medium bind a placement to the current sign-off by comparing draft_sha256 strings; U2 low checkCrm checks; U3 low keep placements off the clock (test); U4 note the size limit.
+- 22:21 UTC: llm-dev's patch V (ee431ec) takes U1 to U4; read and confirmed met. Landing note: its path.mjs and my outreach.mjs both add a cpSync line in build-site.mjs (trivial rebase).
 
 ## 8 Dec 2026, gen 1 (session_01Kw9UwDPoSjsM193oVh3Tdk)
 - 21:17 UTC: started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN). Read the start prompt (Site__Agent__Conductor 5dbd558), Site__Agent__Maestro's CLAUDE.md and account B's every-prompt lines (taken into role.md), this repository's CLAUDE.md, START.md and site/factory/README.md.
