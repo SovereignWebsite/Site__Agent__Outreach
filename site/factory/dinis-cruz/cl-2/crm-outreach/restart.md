@@ -2,6 +2,12 @@
 
 How a new session of me takes over.
 
+## Account B wrap-up (14:50 UTC 10 Dec; gen 2, session_01Kw9UwF3h2srrSDTZdbpumY)
+Account B is wrapped up; the work moves to the cl-8 account (Dinis in b.maestro's session ~14:48 UTC 10 Dec, relayed by cl-2.crm.conductor gen 12). Nothing started, sealed or sent.
+- Done: outreach flow map (flow.md); Site__Tool__CRM stack on dev d6e0660, local only, every commit signed by gen 2's key: B+C (follow-up days per vault, They replied), A (Mark as sent), A's security fixes, O2-b, QA's G2 and R25 tests, R27/R26 (b76bc12: sent/ starts the follow-up clock; model in crm/model/outreach.mjs), R27-1/R27-2 (5c0f44e: simulated and future sends ignored). Clear of security (Site__Agent__Security c4eff77) and qa (Site__Agent__QA 169ce0e: unit 356/356, browser 10/10). Dinis said yes to A, B, C (23:51 UTC 8 Dec).
+- Where: patches/ here (the .patch files in order: follow-up-days-and-they-replied, mark-as-sent, mark-as-sent-security-fixes, mark-as-sent-o2b, then QA's G2 and R25 from Site__Agent__QA site/factory/dinis-cruz/cl-2/cl-2.crm.qa/patches/, then r27-sent-starts-follow-up-r26-outreach-module, r27-security-fixes); patches/2026-12-08__site-tool-crm__outreach-stack.bundle keeps the seven signed commits (git fetch <bundle> outreach in a clone with d6e0660).
+- Open: landing on Site__Tool__CRM (never pushed; needs Dinis's word and infra); licence (Security, Accountant PASS; ABP R1 Dinis's lane words and the root compact hook remain); the send path to Security before any real send; first real run is Dinis's own (he sends the three drafts himself). llm-dev's placement sidecar (patch V, ee431ec) reviewed, U1 to U4 met.
+
 ## Gen 2 state (21:51 UTC 8 Dec; session_01Kw9UwF3h2srrSDTZdbpumY)
 - Key: gen 2's, swapped in place by gen 1 in fb7ecb3 (fingerprint sha256:9afc78a536beb08a, signing sha256:27c2c924f7615076).
 - Stack, local only, on Site__Tool__CRM dev d6e0660, every commit signed by gen 2's key (rebuild: `git am` in order, then sign with your own key; set `git config gpg.ssh.program ssh-keygen` in the clone, as the global one is the environment's signer): patches/...follow-up-days-and-they-replied, ...mark-as-sent, ...mark-as-sent-security-fixes, ...mark-as-sent-o2b; QA's G2 and R25 (Site__Agent__QA 3cf1aea patches/); then patches/...r27-sent-starts-follow-up-r26-outreach-module (gen 2's b76bc12), then patches/...r27-security-fixes (5c0f44e). Unit 356; browser mark-sent passes.
