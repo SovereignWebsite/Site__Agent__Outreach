@@ -22,10 +22,10 @@
     "signing_fingerprint": "sha256:a50ef638aa737bac"
   },
   "repositories": {
-    "home": "SovereignWebsite/Site__Agent__Outreach dev, area site/factory/dinis-cruz/cl-8/crm-outreach/",
-    "work": [
-      "vault lw6wfak9 (read only, sealed in Site__Agent__Conductor bc35ec4)"
-    ]
+    "basis": "Dinis's rule, every agent works in three repositories (agent type, cell, project): Site__Agent__Conductor 0b603e3, site/factory/dinis-cruz/cl-8/crm/three-repositories.md",
+    "agent_type": "SovereignWebsite/Site__Agent__Outreach dev (home; push), area site/factory/dinis-cruz/cl-8/crm-outreach/",
+    "cell": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026 dev (read, clone --depth 1; not attached)",
+    "project": "vault lw6wfak9 (read only, sealed in Site__Agent__Conductor bc35ec4; sequences written by cl-8.crm.blackhat-eu)"
   },
   "work": "sequence.md",
   "state": "🟡 🙋 day 3 sequences with blackhat-eu to write; questions for Dinis in this session",
@@ -48,5 +48,5 @@
     "model": "not named in pushed files: read it from get_session"
   },
   "recycle": "on my own: hand-over at the top of restart.md at 380k, then tell my conductor; if Dinis works with me, compact and reload from this area",
-  "updated": "2026-12-10T15:18:00Z"
+  "updated": "2026-12-10T19:04:23Z"
 }
