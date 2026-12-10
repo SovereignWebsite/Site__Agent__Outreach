@@ -2,10 +2,10 @@
 
 Cost: 2.26 USD, 174,822 tokens of context (get_session, 15:18 UTC). Quote: shape 2 to 5 USD (my conductor's, not a firm quote): within it. Paid tools: none; new sessions: none. Recycle mark 380k. Deliverables: sequence.md (shape, day 3 counts); day 3 per-lead sequences (for the vault, not Git).
 
-State: 🟢 ⏳ day 3 sequences written for the vault (7 for 8 people); waiting on the route into the vault (I hold read only) and on Dinis's answers.
+State: 🟡 🙋 day 3 sequences sent to cl-8.crm.blackhat-eu (the single writer) for days/2026-12-10/sequences.md after Dinis's yes there; my questions asked of Dinis in this session.
 
 ## Open
-- Route into the vault for the day 3 sequences: my conductor (the writer is cl-8.crm.blackhat-eu).
+- Day 3 sequences into the vault: cl-8.crm.blackhat-eu writes after Dinis's yes in its session (route agreed by my conductor).
 - For Dinis: contacts, three shared links, interview and article locations, tiers, the two stale interview asks, the four shape questions in sequence.md.
 - Materials briefs (5 kinds) to the designer, through my conductor, once tiers are confirmed.
 
@@ -17,3 +17,4 @@ State: 🟢 ⏳ day 3 sequences written for the vault (7 for 8 people); waiting 
 - 15:14 UTC: key commit and fingerprints sent to my conductor; title 🟢. Sequence shape written: sequence.md (steps 1 to 4 and park, tiers A to C, stop rules, a made-up record, four open questions). No vault read, no names.
 - 15:15 UTC: conductor gen 7: lw6wfak9 sealed to me read only (Site__Agent__Conductor bc35ec4, signature checked). Opened with sgit pki decrypt to a 0600 file, never printed; cloned read only.
 - 15:17 UTC: read day 3's README, map.md, wrap.md and the 8 people's notes and drafts. Wrote the per-lead sequences for the vault (kept out of Git); sequence.md takes counts and what day 3 taught the shape (pairs, event-driven steps, review and friend tracks, shared materials, blocked_on).
+- 15:21 UTC: conductor: blackhat-eu is the single writer; licence readiness asked. role.md takes my basis (c903164); licence-ready reported. Sequences text sent to blackhat-eu by send_message. 15:18 UTC: questions to Dinis here, once, numbered; title 🟡 🙋.

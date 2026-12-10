@@ -28,12 +28,17 @@
     ]
   },
   "work": "sequence.md",
-  "state": "🟢 ⏳ day 3 sequences written for the vault; waiting on the route in and on Dinis's answers",
+  "state": "🟡 🙋 day 3 sequences with blackhat-eu to write; questions for Dinis in this session",
   "waiting_on": [
     {
-      "what": "route into vault lw6wfak9 for the day 3 sequences (I hold read only)",
-      "who": "cl-8.crm.conductor gen 7",
-      "since": "2026-12-10T15:17:00Z"
+      "what": "answers on step 1 items, tiers and the four shape questions",
+      "who": "Dinis Cruz, in this session",
+      "since": "2026-12-10T15:18:00Z"
+    },
+    {
+      "what": "days/2026-12-10/sequences.md written after Dinis's yes in its session",
+      "who": "cl-8.crm.blackhat-eu",
+      "since": "2026-12-10T15:20:00Z"
     }
   ],
   "budget": {
@@ -43,5 +48,5 @@
     "model": "not named in pushed files: read it from get_session"
   },
   "recycle": "on my own: hand-over at the top of restart.md at 380k, then tell my conductor; if Dinis works with me, compact and reload from this area",
-  "updated": "2026-12-10T15:17:00Z"
+  "updated": "2026-12-10T15:18:00Z"
 }
