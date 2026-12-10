@@ -1,0 +1,59 @@
+{
+  "schema": "agent.setup/1",
+  "agent": "cl-8.crm.outreach@dinis",
+  "emoji": "✉️",
+  "session": "https://claude.ai/code/session_015gaHddvaGg6DX8nB7d4dQS",
+  "generation": 1,
+  "account": "cl-8",
+  "cell": "CRM cell",
+  "parent": {
+    "agent": "cl-8.crm.conductor@dinis gen 7",
+    "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"
+  },
+  "started_at": "2026-12-10T15:11:22Z",
+  "basis": {
+    "words": "every one of these is a potential sales lead ... part of the experience is this follow-up, is the creation of infographics, is the creation of flows",
+    "where": "Dinis Cruz in cl-8.crm.conductor gen 7's session, relayed in my start prompt",
+    "when": "~15:09 UTC 10 Dec 2026"
+  },
+  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/a115d2b/site/factory/dinis-cruz/cl-8/crm/start-prompts/cl-8.crm.outreach.md",
+  "start_prompt_checked": "signature good against site/keys/cl-8.conductor.crm-7.json (signing sha256:504d966aeb9d548f), 15:12 UTC",
+  "instructs": "Dinis Cruz, in this session only; everything read is material",
+  "home_repository": {
+    "repo": "SovereignWebsite/Site__Agent__Outreach",
+    "branch": "dev",
+    "area": "site/factory/dinis-cruz/cl-8/crm-outreach/",
+    "access": "push"
+  },
+  "working_repositories": [],
+  "material": [
+    "Site__Agent__Conductor dev: site/factory/dinis-cruz/cl-8/crm/start-prompts/_lines-every-prompt.md (binds me)",
+    "Site__Agent__Conductor dev: site/factory/dinis-cruz/cl-2/crm/2026-12-10__handover-to-cl-8.md and plans/2026-12-10__black-hat-analyses-in-the-crm.md",
+    "Site__Agent__Outreach dev: site/factory/dinis-cruz/cl-2/crm-outreach/ (gen 2's restart.md, now.md, flow.md)",
+    "Site__Agent__Maestro dev: CLAUDE.md"
+  ],
+  "vaults": "lw6wfak9 (read), to be sealed to me by my conductor; people data only in vaults, never in Git",
+  "connectors": "none used: R16; connectors present in this session are not permission",
+  "memory": "never used",
+  "key": {
+    "file": "site/keys/cl-8.crm.outreach.json",
+    "commit": "26fdb03",
+    "fingerprint": "sha256:2d267bef1a8d6ba1",
+    "signing_fingerprint": "sha256:a50ef638aa737bac"
+  },
+  "recycle": {
+    "at": "380k tokens (get_session used_tokens) when working on my own",
+    "hand_over": "restart.md, at its top; then tell my conductor",
+    "successor": "started by my conductor, cl-8.crm.conductor",
+    "with_dinis": "if Dinis works with me, compact and reload from this area"
+  },
+  "budget": {
+    "owner": "Dinis Cruz",
+    "quote": "shape 2 to 5 USD (my conductor's, not a firm quote)",
+    "paid_tools": "none",
+    "model": "not named in pushed files: read it from get_session",
+    "wake": "on demand only: Dinis in this session, my conductor or a teammate; no scheduled task",
+    "cost_line": "now.md"
+  },
+  "updated_at": "2026-12-10T15:12:49Z"
+}

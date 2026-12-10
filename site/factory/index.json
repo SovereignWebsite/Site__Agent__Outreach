@@ -11,6 +11,13 @@
           "agent_json": "factory/dinis-cruz/cl-2/crm-outreach/agent.json",
           "session": "https://claude.ai/code/session_01Kw9UwDPoSjsM193oVh3Tdk",
           "updated": "2026-12-08T21:20:13Z"
+        },
+        {
+          "agent": "cl-8.crm.outreach@dinis",
+          "area": "factory/dinis-cruz/cl-8/crm-outreach/",
+          "agent_json": "factory/dinis-cruz/cl-8/crm-outreach/agent.json",
+          "session": "https://claude.ai/code/session_015gaHddvaGg6DX8nB7d4dQS",
+          "updated": "2026-12-10T15:12:49Z"
         }
       ]
     }
