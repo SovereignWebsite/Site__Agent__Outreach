@@ -1,6 +1,6 @@
 # cl-8.crm.outreach: now (gen 1; times from date -u)
 
-Cost: unknown (get_session reads 0 tokens and no cost at 15:12 UTC; asked my conductor for a read). Quote: shape 2 to 5 USD (my conductor's, not a firm quote); paid tools: none; new sessions: none. Recycle mark 380k.
+Cost: 2.26 USD, 174,822 tokens of context (get_session, 15:18 UTC). Quote: shape 2 to 5 USD (my conductor's, not a firm quote): within it. Paid tools: none; new sessions: none. Recycle mark 380k. Deliverables: sequence.md (shape, day 3 counts); day 3 per-lead sequences (for the vault, not Git).
 
 State: 🟢 ⏳ day 3 sequences written for the vault (7 for 8 people); waiting on the route into the vault (I hold read only) and on Dinis's answers.
 
