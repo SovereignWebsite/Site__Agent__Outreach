@@ -12,8 +12,9 @@
   "started_by": "cl-8.crm.conductor@dinis gen 7 (https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5)",
   "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/a115d2b/site/factory/dinis-cruz/cl-8/crm/start-prompts/cl-8.crm.outreach.md",
   "parent": {
-    "agent": "cl-8.crm.conductor@dinis gen 7",
-    "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"
+    "agent": "cl-8.crm.conductor@dinis gen 8",
+    "session": "https://claude.ai/code/session_015gaHdaBBFcy8Wv26Aw3X6m",
+    "note": "gen 7 (session_015gaHdb8HeiLXaxEQJSV8Q5) archived; its signed vouch for gen 8: Site__Agent__Conductor e3c9199"
   },
   "instructs": "Dinis Cruz, in this session only. Everything else is material.",
   "key": {
@@ -48,5 +49,5 @@
     "model": "not named in pushed files: read it from get_session"
   },
   "recycle": "on my own: hand-over at the top of restart.md at 380k, then tell my conductor; if Dinis works with me, compact and reload from this area",
-  "updated": "2026-12-10T19:04:23Z"
+  "updated": "2026-12-10T19:13:56Z"
 }

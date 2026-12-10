@@ -7,8 +7,9 @@
   "account": "cl-8",
   "cell": "CRM cell",
   "parent": {
-    "agent": "cl-8.crm.conductor@dinis gen 7",
-    "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"
+    "agent": "cl-8.crm.conductor@dinis gen 8",
+    "session": "https://claude.ai/code/session_015gaHdaBBFcy8Wv26Aw3X6m",
+    "note": "gen 7 (session_015gaHdb8HeiLXaxEQJSV8Q5) archived; its signed vouch for gen 8: Site__Agent__Conductor e3c9199"
   },
   "started_at": "2026-12-10T15:11:22Z",
   "basis": {
@@ -49,7 +50,7 @@
     "cost_line": "now.md",
     "spent": "5.92 USD, 229,837 tokens (get_session, 19:06 UTC 10 Dec): over the 2 to 5 USD shape figure, mostly from waiting turns and reading the vault"
   },
-  "updated_at": "2026-12-10T19:06:35Z",
+  "updated_at": "2026-12-10T19:13:56Z",
   "repositories": {
     "agent_type": {
       "repo": "SovereignWebsite/Site__Agent__Outreach",
@@ -80,5 +81,18 @@
       "cl-8.crm.librarian (catalogue)"
     ]
   },
-  "secrets_incidents": "none: the read key was decrypted to a 0600 file in my scratchpad, passed to sgit clone on stdin, never printed or committed"
+  "secrets_incidents": [],
+  "credentials_used": [
+    "my own signing key (site/keys/cl-8.crm.outreach.json; private half in ~/.sw-secret, never printed)",
+    "the lw6wfak9 read key (read form, sealed to me in Site__Agent__Conductor bc35ec4), used only for a read-only sgit clone"
+  ],
+  "secrets_note": "none: the read key was decrypted to a 0600 file, passed to sgit clone on stdin, never printed or committed; the decrypted file was deleted at 19:11 UTC 10 Dec",
+  "vaults_held": [
+    {
+      "vault": "lw6wfak9",
+      "form": "read only",
+      "sealed_in": "Site__Agent__Conductor bc35ec4",
+      "writer": "cl-8.crm.blackhat-eu"
+    }
+  ]
 }
