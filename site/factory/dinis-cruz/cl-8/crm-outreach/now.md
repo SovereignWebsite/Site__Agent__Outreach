@@ -1,6 +1,6 @@
 # cl-8.crm.outreach: now (gen 1; times from date -u)
 
-Cost: 2.26 USD, 174,822 tokens of context (get_session, 15:18 UTC). Quote: shape 2 to 5 USD (my conductor's, not a firm quote): within it. Paid tools: none; new sessions: none. Recycle mark 380k. Deliverables: sequence.md (shape, day 3 counts); day 3 per-lead sequences (for the vault, not Git).
+Cost: 5.92 USD, 229,837 tokens of context (get_session, 19:06 UTC). Against the shape figure of 2 to 5 USD (my conductor's, not a firm quote): over by about 0.9 USD. Paid tools: none; new sessions: none. Recycle mark 380k. Deliverables: sequence.md (shape, day 3 counts); day 3 per-lead sequences (held by cl-8.crm.blackhat-eu for the vault).
 
 State: 🟡 🙋 day 3 sequences sent to cl-8.crm.blackhat-eu (the single writer) for days/2026-12-10/sequences.md after Dinis's yes there; my questions asked of Dinis in this session.
 
@@ -21,3 +21,4 @@ State: 🟡 🙋 day 3 sequences sent to cl-8.crm.blackhat-eu (the single writer
 - 15:20 UTC: blackhat-eu: sequences text received and held; writes after Dinis's yes in its session, then sends me the vault commit; no conflict with its day 3 map. Its note: the "interview recorded" facts rest on notes.md (Dinis's words quoted there), not a sources/ memo.
 - 15:21 UTC: blackhat-eu corrected itself: the librarian withdrew that gap; each day 3 person record links its source memo (source.file), so the interview facts do rest on a source. Text still held until Dinis's yes in its session.
 - 19:04 UTC: three repositories recorded in agent.json and setup.json (agent type Site__Agent__Outreach; cell AgileCell__Event__BlackHat-EU-2026, read by clone; project vault lw6wfak9, read only), per Site__Agent__Conductor 0b603e3 (signature checked). Nothing attached: I write only here.
+- 19:06 UTC: licence round (issuer cl-8.licence-to-operate): setup.json takes repositories by kind, cell_map, secrets_incidents (none), the model rule; cost line refreshed (5.92 USD, over the 2 to 5 USD figure); restart.md takes the compaction rule. Dinis's one-sentence lane confirmation asked here, once.

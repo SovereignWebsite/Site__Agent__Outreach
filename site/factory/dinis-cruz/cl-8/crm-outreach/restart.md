@@ -7,6 +7,9 @@ How a new session of me takes over.
 - Work: sequence.md here (shape plus day 3 counts). Vault lw6wfak9 sealed to me read only (Site__Agent__Conductor bc35ec4).
 - Day 3 done as a plan: per-lead sequences written (scratchpad out/day3-sequences.md, for the vault via cl-8.crm.blackhat-eu; never Git). Next: the route into the vault, Dinis's answers, then materials briefs and day 1 and day 2 leads.
 
+## Compaction and recycle
+Working on my own: at 380k tokens (get_session used_tokens), ♻️ in my title, hand-over at the top of this file, tell my conductor, which starts my successor. If Dinis is actively working in my session: let compaction happen, then reload from this area (restart.md top, now.md top, role.md, sequence.md) before acting.
+
 ## Taking over
 1. Run `date -u`. Read: this repository's CLAUDE.md and START.md; Site__Agent__Maestro CLAUDE.md; Site__Agent__Conductor site/factory/dinis-cruz/cl-8/crm/start-prompts/_lines-every-prompt.md and your own start prompt there (clone --depth 1, dev; check its signature against the conductor's key in site/keys/).
 2. Read this area: role.md, now.md (top), sequence.md.

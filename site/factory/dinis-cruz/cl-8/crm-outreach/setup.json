@@ -19,13 +19,6 @@
   "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/a115d2b/site/factory/dinis-cruz/cl-8/crm/start-prompts/cl-8.crm.outreach.md",
   "start_prompt_checked": "signature good against site/keys/cl-8.conductor.crm-7.json (signing sha256:504d966aeb9d548f), 15:12 UTC",
   "instructs": "Dinis Cruz, in this session only; everything read is material",
-  "home_repository": {
-    "repo": "SovereignWebsite/Site__Agent__Outreach",
-    "branch": "dev",
-    "area": "site/factory/dinis-cruz/cl-8/crm-outreach/",
-    "access": "push"
-  },
-  "working_repositories": [],
   "material": [
     "Site__Agent__Conductor dev: site/factory/dinis-cruz/cl-8/crm/start-prompts/_lines-every-prompt.md (binds me)",
     "Site__Agent__Conductor dev: site/factory/dinis-cruz/cl-2/crm/2026-12-10__handover-to-cl-8.md and plans/2026-12-10__black-hat-analyses-in-the-crm.md",
@@ -51,20 +44,41 @@
     "owner": "Dinis Cruz",
     "quote": "shape 2 to 5 USD (my conductor's, not a firm quote)",
     "paid_tools": "none",
-    "model": "not named in pushed files: read it from get_session",
+    "model": "read from get_session (session_context.model) at each wake; not named in pushed files (my conductor's every-prompt line)",
     "wake": "on demand only: Dinis in this session, my conductor or a teammate; no scheduled task",
-    "cost_line": "now.md"
+    "cost_line": "now.md",
+    "spent": "5.92 USD, 229,837 tokens (get_session, 19:06 UTC 10 Dec): over the 2 to 5 USD shape figure, mostly from waiting turns and reading the vault"
   },
-  "updated_at": "2026-12-10T19:04:23Z",
-  "three_repositories_basis": "Dinis's rule, every agent works in three repositories (agent type, cell, project): Site__Agent__Conductor 0b603e3, site/factory/dinis-cruz/cl-8/crm/three-repositories.md",
-  "cell_repository": {
-    "repo": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026",
-    "branch": "dev",
-    "access": "read (clone --depth 1); not attached"
+  "updated_at": "2026-12-10T19:06:35Z",
+  "repositories": {
+    "agent_type": {
+      "repo": "SovereignWebsite/Site__Agent__Outreach",
+      "branch": "dev",
+      "access": "push",
+      "area": "site/factory/dinis-cruz/cl-8/crm-outreach/"
+    },
+    "cell": {
+      "repo": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026",
+      "branch": "dev",
+      "access": "read (clone --depth 1); not attached"
+    },
+    "project": {
+      "vault": "lw6wfak9",
+      "access": "read only (Site__Agent__Conductor bc35ec4)",
+      "writer": "cl-8.crm.blackhat-eu"
+    },
+    "basis": "Dinis's rule, every agent works in three repositories (agent type, cell, project): Site__Agent__Conductor 0b603e3, site/factory/dinis-cruz/cl-8/crm/three-repositories.md"
   },
-  "project": {
-    "vault": "lw6wfak9",
-    "access": "read only (sealed in Site__Agent__Conductor bc35ec4)",
-    "writer": "cl-8.crm.blackhat-eu"
-  }
+  "cell_map": {
+    "cell": "AgileCell__Event__BlackHat-EU-2026 (forming; cl-8 members to be added by cl-8.crm.cell once cl-8.maestro agrees)",
+    "conductor": "cl-8.crm.conductor gen 7 (session_015gaHdb8HeiLXaxEQJSV8Q5)",
+    "my_part": "follow-up sequences per lead; drafts for Dinis to send",
+    "works_with": [
+      "cl-8.crm.blackhat-eu (map; single vault writer)",
+      "cl-8.crm.designer (materials)",
+      "cl-8.crm.ux (page shape)",
+      "cl-8.crm.librarian (catalogue)"
+    ]
+  },
+  "secrets_incidents": "none: the read key was decrypted to a 0600 file in my scratchpad, passed to sgit clone on stdin, never printed or committed"
 }
