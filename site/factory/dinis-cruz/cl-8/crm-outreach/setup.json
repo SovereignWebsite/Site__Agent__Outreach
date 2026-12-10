@@ -48,9 +48,17 @@
     "model": "read from get_session (session_context.model) at each wake; not named in pushed files (my conductor's every-prompt line)",
     "wake": "on demand only: Dinis in this session, my conductor or a teammate; no scheduled task",
     "cost_line": "now.md",
-    "spent": "5.92 USD, 229,837 tokens (get_session, 19:06 UTC 10 Dec): over the 2 to 5 USD shape figure, mostly from waiting turns and reading the vault"
+    "spent": "6.80 USD at 2026-12-10T19:13Z (get_session), against the 2 to 5 USD shape figure (not a firm quote): over by about 1.8 USD",
+    "hold": "all new work held from 19:14Z 10 Dec until Dinis gives a revised quote and his yes (conductor gen 8; accountant condition)",
+    "revised_quote_request": {
+      "proposed": "5 to 10 USD more, 12 to 17 USD in all; no paid tools, no new sessions",
+      "for": "finish day 3 (his answers, five materials briefs) and bring day 1 and day 2 leads into the same shape",
+      "asked_of": "Dinis, in my session and through cl-8.crm.conductor gen 8",
+      "asked_at": "2026-12-10T19:15Z",
+      "answer": null
+    }
   },
-  "updated_at": "2026-12-10T19:13:56Z",
+  "updated_at": "2026-12-10T19:16:00Z",
   "repositories": {
     "agent_type": {
       "repo": "SovereignWebsite/Site__Agent__Outreach",
