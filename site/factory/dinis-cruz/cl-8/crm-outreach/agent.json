@@ -24,16 +24,16 @@
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__Outreach dev, area site/factory/dinis-cruz/cl-8/crm-outreach/",
     "work": [
-      "vault lw6wfak9 (read; drafts in the vault), once sealed to me by my conductor"
+      "vault lw6wfak9 (read only, sealed in Site__Agent__Conductor bc35ec4)"
     ]
   },
   "work": "sequence.md",
-  "state": "🟢 ▶️ sequence shape, made-up data only; vault not yet sealed to me",
+  "state": "🟢 ⏳ day 3 sequences written for the vault; waiting on the route in and on Dinis's answers",
   "waiting_on": [
     {
-      "what": "vault lw6wfak9 sealed to my key (read)",
+      "what": "route into vault lw6wfak9 for the day 3 sequences (I hold read only)",
       "who": "cl-8.crm.conductor gen 7",
-      "since": "2026-12-10T15:12:49Z"
+      "since": "2026-12-10T15:17:00Z"
     }
   ],
   "budget": {
@@ -43,5 +43,5 @@
     "model": "not named in pushed files: read it from get_session"
   },
   "recycle": "on my own: hand-over at the top of restart.md at 380k, then tell my conductor; if Dinis works with me, compact and reload from this area",
-  "updated": "2026-12-10T15:12:49Z"
+  "updated": "2026-12-10T15:17:00Z"
 }

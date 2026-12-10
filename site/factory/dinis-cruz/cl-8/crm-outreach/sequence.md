@@ -65,9 +65,23 @@ One file per lead, in the vault next to the person (proposed path `people/<slug>
 - `sent_at` comes from the `sent/` record (Mark as sent), never typed by an agent.
 - `stopped` takes `{ "why": "replied" | "meeting" | "asked-not-to" | "parked", "at": ..., "by": ... }`.
 
-## Placing the 8 unsent day 3 drafts
+## Placing the 8 unsent day 3 drafts (done 10 Dec, counts only)
 
-Each becomes step 1 of its lead's sequence as it is, not rewritten. Once the vault is sealed to me I write, for each: the tier proposed from notes.md, the sequence record, and the step 2 brief for the designer. Counts only come back to Git.
+Read from vault lw6wfak9 days/2026-12-10/ (read only, sealed to me in Site__Agent__Conductor bc35ec4). Each of the 8 drafts is step 1 of its lead's sequence, unchanged. The per-lead sequences are written for the vault (days/2026-12-10/sequences.md proposed), not Git; I hold read only, so they reach the vault through the writer, cl-8.crm.blackhat-eu.
+
+- Sequences: 7 for 8 people (one pair from the same organisation and conversation shares one).
+- Tiers proposed: A 6 people, B 1, and 1 on a review track. None confirmed by Dinis yet.
+- Step 1 blocked for every lead on Dinis: contact held for 0 of 8 (1 has only a team mailbox); 3 shared links to pick once (behaviour policy write-up, licence write-up, factory video); interview or article locations for 4.
+- Flags, not rewrites: 2 step 1 drafts still ask for an interview that has since been recorded; Dinis to say.
+- Materials asked for: 5 kinds (a policy one-pager template for 4 leads, a shareable "how we operate" picture for 3, and 3 one-offs). None made or paid for.
+
+## What day 3 taught the shape
+
+- **Paired leads:** two people met together get one sequence and the same steps.
+- **Steps on an event, not a clock:** some steps wait for a thing to exist (an interview posted, an article reviewed), not for days to pass. A step carries `due_on` (an event) or `due_after_days`.
+- **Tracks besides sales:** a review track (we owe them a draft to check; one nudge, nothing published until they agree) and a friend track (no chase; lighter tone).
+- **A shared material per kind, personalised per lead,** keeps the designer's work to a few templates rather than one piece per person.
+- **Step 1 can be blocked before it starts:** the record needs `blocked_on` (contact, link, name to confirm), so the board shows why a lead has not moved.
 
 ## Open questions (for Dinis, through my conductor)
 
