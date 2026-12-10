@@ -13,3 +13,4 @@ State: 🟢 ▶️ sequence shape, made-up data only; waiting on my conductor to
 - 15:12 UTC: read this repository's CLAUDE.md and START.md, Site__Agent__Maestro CLAUDE.md, my conductor's every-prompt lines, the hand-over to cl-8 and the plan next to it, and cl-2.crm.outreach gen 2's restart.md, now.md and flow.md.
 - 15:12 UTC: key made and published alone: 26fdb03 (fingerprint sha256:2d267bef1a8d6ba1, signing sha256:a50ef638aa737bac); signature checked; tools/check.sh passed.
 - 15:12 UTC: area set up (agent.json, setup.json, role.md, now.md, restart.md; listed in site/factory/index.json).
+- 15:14 UTC: key commit and fingerprints sent to my conductor; title 🟢. Sequence shape written: sequence.md (steps 1 to 4 and park, tiers A to C, stop rules, a made-up record, four open questions). No vault read, no names.
