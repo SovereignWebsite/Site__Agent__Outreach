@@ -36,7 +36,7 @@
     "signing_fingerprint": "sha256:a50ef638aa737bac"
   },
   "recycle": {
-    "at": "380k tokens (get_session used_tokens) when working on my own",
+    "at": "600k tokens (get_session used_tokens), no new generation before it unless compacted (Dinis, 11 Dec 10:44:10Z; Maestro e2afb83)",
     "hand_over": "restart.md, at its top; then tell my conductor",
     "successor": "started by my conductor, cl-8.crm.conductor",
     "with_dinis": "if Dinis works with me, compact and reload from this area"
@@ -48,7 +48,7 @@
     "model": "read from get_session (session_context.model) at each wake; not named in pushed files (my conductor's every-prompt line)",
     "wake": "on demand only: Dinis in this session, my conductor or a teammate; no scheduled task",
     "cost_line": "now.md",
-    "spent": "6.80 USD at 2026-12-10T19:13Z (get_session), against the 2 to 5 USD shape figure (not a firm quote): over by about 1.8 USD",
+    "spent": "8.27 USD at 2026-12-12T11:33Z (get_session), against the 2 to 5 USD shape figure; held since 19:14Z 10 Dec, the rest is waiting turns and set-up asks",
     "hold": "all new work held from 19:14Z 10 Dec until Dinis gives a revised quote and his yes (conductor gen 8; accountant condition)",
     "revised_quote_request": {
       "proposed": "5 to 10 USD more, 12 to 17 USD in all; no paid tools, no new sessions",
@@ -58,7 +58,7 @@
       "answer": null
     }
   },
-  "updated_at": "2026-12-10T19:16:00Z",
+  "updated_at": "2026-12-12T11:33:12Z",
   "repositories": {
     "agent_type": {
       "repo": "SovereignWebsite/Site__Agent__Outreach",

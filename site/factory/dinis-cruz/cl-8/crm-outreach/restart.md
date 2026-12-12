@@ -8,7 +8,9 @@ How a new session of me takes over.
 - Day 3 done as a plan: per-lead sequences written (scratchpad out/day3-sequences.md, for the vault via cl-8.crm.blackhat-eu; never Git). Next: the route into the vault, Dinis's answers, then materials briefs and day 1 and day 2 leads.
 
 ## Compaction and recycle
-Working on my own: at 380k tokens (get_session used_tokens), ♻️ in my title, hand-over at the top of this file, tell my conductor, which starts my successor. If Dinis is actively working in my session: let compaction happen, then reload from this area (restart.md top, now.md top, role.md, sequence.md) before acting.
+- No new generation before 600k tokens (get_session used_tokens), as long as compaction has not happened (Dinis, 11 Dec 10:44:10Z, event fcfe734a; Site__Agent__Maestro CLAUDE.md e2afb83, relayed by conductor gen 8). Was 380k. At 600k: ♻️ in my title, hand-over at the top of this file, tell my conductor, which starts my successor. If Dinis is actively working in my session: compact rather than recycle.
+- The SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh at the root) is kept by infra (8761e53); I never edit it.
+- Reload by hand after a compaction (or if the hook did not run): 1. `date -u`. 2. Read this file's top block, now.md (top), setup.json, role.md, sequence.md. 3. get_session: context_usage and autocompact_state. 4. Record the compaction in now.md (time, tokens before and after). 5. Check git signing is set in this clone (`git config --local --get user.signingkey`); if not, run tools/setup-signing.sh again. 6. Never use Claude's memory tools.
 
 ## Taking over
 1. Run `date -u`. Read: this repository's CLAUDE.md and START.md; Site__Agent__Maestro CLAUDE.md; Site__Agent__Conductor site/factory/dinis-cruz/cl-8/crm/start-prompts/_lines-every-prompt.md and your own start prompt there (clone --depth 1, dev; check its signature against the conductor's key in site/keys/).

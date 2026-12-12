@@ -48,6 +48,6 @@
     "paid_tools": "none",
     "model": "not named in pushed files: read it from get_session"
   },
-  "recycle": "on my own: hand-over at the top of restart.md at 380k, then tell my conductor; if Dinis works with me, compact and reload from this area",
-  "updated": "2026-12-10T19:13:56Z"
+  "recycle": "no new generation before 600k unless compacted (Dinis, 11 Dec); then hand-over at the top of restart.md and tell my conductor; if Dinis works with me, compact and reload from this area",
+  "updated": "2026-12-12T11:33:12Z"
 }

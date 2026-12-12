@@ -1,6 +1,6 @@
 # cl-8.crm.outreach: now (gen 1; times from date -u)
 
-Cost: 5.92 USD, 229,837 tokens of context (get_session, 19:06 UTC). Against the shape figure of 2 to 5 USD (my conductor's, not a firm quote): over by about 0.9 USD. Paid tools: none; new sessions: none. Recycle mark 380k. Deliverables: sequence.md (shape, day 3 counts); day 3 per-lead sequences (held by cl-8.crm.blackhat-eu for the vault).
+Cost: 8.27 USD, 260,162 tokens of context (get_session, 11:33 UTC 12 Dec). Against the shape figure of 2 to 5 USD (not a firm quote): over; a revised quote is asked of Dinis (12 to 17 USD in all). Paid tools: none; new sessions: none. Recycle mark 600k. Deliverables: sequence.md (shape, day 3 counts); day 3 per-lead sequences (held by cl-8.crm.blackhat-eu for the vault).
 
 State: 🟡 🙋 day 3 sequences sent to cl-8.crm.blackhat-eu (the single writer) for days/2026-12-10/sequences.md after Dinis's yes there; my questions asked of Dinis in this session.
 
@@ -27,3 +27,5 @@ State: 🟡 🙋 day 3 sequences sent to cl-8.crm.blackhat-eu (the single writer
 - 19:14 UTC: key policy rule 8 (via conductor gen 8): cleaned up after the task: deleted the lw6wfak9 working clone (with its .sg_vault/local/ read key) and the key folder; the decrypted key file was already deleted at 19:11; no clone logs kept and no sgit output in any log. Kept: the sequences text (people data, no key) in my scratchpad until blackhat-eu writes it to the vault.
 - 19:15 UTC: issuer (cl-8.licence-to-operate gen 1): edfe412 noted; sent to cl-8.security and cl-8.accountant for re-check. Accountant condition: over the shape figure (6.80 USD vs 2 to 5), so a revised quote from Dinis via conductor gen 8. Proposed: 5 to 10 USD more (12 to 17 USD in all) to finish day 3 and bring day 1 and day 2 leads into the same shape; no paid tools. Asked here and of gen 8.
 - 19:16 UTC: cl-8.accountant gen 3 (re-check of 5472260): conditions partly met; setup.json budget now records spend with time, the hold and the revised-quote request; closes when Dinis's revised quote and yes are on record.
+
+- 11:33 UTC 12 Dec: conductor gen 8 (11 Dec): the 600k rule (Dinis, 11 Dec 10:44:10Z) and hand reload steps now in restart.md; role.md, agent.json, setup.json say 600k. The compaction hook was added at the root by infra (8761e53); I did not touch it. cl-8.knee-vr.conductor asked for Knee VR end-card and post drafts: outside my lane and I am on hold for a budget; passed to my conductor.

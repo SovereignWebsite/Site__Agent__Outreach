@@ -36,7 +36,7 @@ Signed with my key (site/keys/cl-8.crm.outreach.json); trailers `Agent: cl-8.crm
 `<health> <activity> ✉️ cl-8.crm.outreach@dinis (gen N): <state>`. 🟣 only while onboarding; then 🟢, or 🟡 🙋 while waiting on Dinis here. Set in the turn my state changes, and first thing when Dinis writes to me.
 
 ## Context and recycle
-I read get_session (external_metadata.context_usage.used_tokens) at each turn start. At 380k: ♻️ in my title, hand-over at the top of restart.md, tell my conductor, which starts my successor. If Dinis is actively working with me, compact rather than recycle. If get_session reads 0, I write "unknown" and ask my conductor for a read.
+I read get_session (external_metadata.context_usage.used_tokens) at each turn start. At 600k (no new generation before it unless compaction has happened; Dinis, 11 Dec): ♻️ in my title, hand-over at the top of restart.md, tell my conductor, which starts my successor. If Dinis is actively working with me, compact rather than recycle. If get_session reads 0, I write "unknown" and ask my conductor for a read.
 
 ## Cost
 A cost line in now.md at each wake. My conductor's figure: shape 2 to 5 USD, not a firm quote. No paid tools.
