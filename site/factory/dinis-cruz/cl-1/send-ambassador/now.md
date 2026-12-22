@@ -2,7 +2,7 @@
 
 Cost: not known. get_session at 2026-12-22T19:11:21Z shows no cost and 0 used tokens for this session. Paid tools: none. New sessions: none.
 
-State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six groups. Next: three short drafts for the first people (225), once the pages have been looked at.
+State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six groups. Three drafts for the first people are in [225/messages.md](225/messages.md), not to be sent before the list at its end is done. Next: places to publish (226).
 
 ## Open
 - For Dinis: which address does "Talk to us" open?
@@ -18,3 +18,4 @@ State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six gro
 - 19:21 UTC: secrets as pictures are live as a trial (send.sgit.ai/secret/, v0.1.6), so the logins page now points there. Form agreed with cl-1.send.website: the site's own features.json is the one list. Review points SA1 to SA4 and the licence round's five points answered in setup.json and role.md.
 - 19:21 UTC: 233/questions.md written.
 - 19:23 UTC: four corrections from cl-1.send.conductor made (no "safe" before the review, 173). Four more pages drawn. Looked at in Chromium at 1200 and 390 px.
+- 19:25 UTC: 225/messages.md written. Nothing sent.
