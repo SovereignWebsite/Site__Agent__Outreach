@@ -1,0 +1,30 @@
+{
+ "about": "What Send can do, once, for every page of 'Who it is for' (issue 229). A page names features by id and never says itself whether they work. When a feature goes live, change its state here and build again: it moves on every page.",
+ "checked": "2026-12-22",
+ "states": {
+  "today": "Works today",
+  "trial": "Works as a trial, with made-up secrets only. Shown under 'today' with a mark",
+  "coming": "Not there yet"
+ },
+ "features": {
+  "open-code": {"state": "today", "title": "The code is open", "text": "Take it, change it and offer it to others, under the Apache-2.0 licence. You pay us nothing for that.", "see": "https://github.com/SGit-AI/SGit-AI__Website__Send", "evidence": "LICENSE in the repository; send.sgit.ai/use/pricing/"},
+  "own-server": {"state": "today", "title": "Your own server", "text": "Run the server yourself, and point the pages at it.", "see": "https://send.sgit.ai/use/pricing/", "evidence": "send.sgit.ai/use/pricing/, 'shipped'"},
+  "send-file": {"state": "today", "title": "Send a file, locked first", "text": "Under 4 MB with a link, a code to scan, or words to say. On our site, sending needs an access key, which we make by hand in the beta.", "see": "https://send.sgit.ai/", "evidence": "send.sgit.ai/about/reality/, Sending"},
+  "open-free": {"state": "today", "title": "Nobody has to join", "text": "The person who gets a file needs no account and pays nothing.", "see": "https://send.sgit.ai/open/", "evidence": "send.sgit.ai/use/pricing/, 'shipped'"},
+  "end-and-stop": {"state": "today", "title": "Files with an end", "text": "Choose 1, 7 or 30 days, or a number of downloads. You can stop a file from the device that sent it.", "see": "https://send.sgit.ai/keys/", "evidence": "send.sgit.ai/about/reality/, Sending"},
+  "vaults": {"state": "today", "title": "A folder that is locked", "text": "Larger files, or several, go into a vault. Give others a key that only reads.", "see": "https://send.sgit.ai/vaults/", "evidence": "send.sgit.ai/about/reality/, Vaults"},
+  "agent-files": {"state": "today", "title": "An agent sends and opens files", "text": "There is a page written for agents, and an example in Python. Sending needs an access key, opening does not.", "see": "https://send.sgit.ai/use/agents/", "evidence": "send.sgit.ai/use/agents/"},
+  "public-list": {"state": "today", "title": "A list of what is missing", "text": "One public page says what works and what is not built.", "see": "https://send.sgit.ai/about/reality/", "evidence": "the page itself"},
+  "ask-for-version": {"state": "today", "title": "Ask us to do the work", "text": "Tell us what you would change. We look at it with you. Each version is made by hand.", "see": null, "evidence": "issue 221, site-map.md: a customised version can be asked for"},
+  "secret-picture": {"state": "trial", "title": "A secret inside a picture", "text": "Type it, get a picture, send the picture in any chat. Your browser makes it, and nothing is sent to us.", "see": "https://sovereignwebsite.github.io/Issues__Send/issues/send-209/work/secret/", "evidence": "issue 209, work/README.md"},
+  "secret-words": {"state": "trial", "title": "Words that open it", "text": "The page suggests a passphrase. You say it on a call, and never in the same chat.", "see": "https://sovereignwebsite.github.io/Issues__Send/issues/send-209/work/secret/", "evidence": "issue 169; the trial page"},
+  "secret-end": {"state": "trial", "title": "An end date for a picture", "text": "After 1, 7 or 30 days our page refuses to open it. This is a help and not a lock, so change the password too.", "see": "https://sovereignwebsite.github.io/Issues__Send/issues/send-209/work/secret/", "evidence": "issue 181; the trial page"},
+  "secret-on-site": {"state": "coming", "title": "Pictures on send.sgit.ai", "text": "Make and open them on the site itself, and not on a trial page.", "issue": 164},
+  "real-secrets": {"state": "coming", "title": "Real and confidential things", "text": "Our own security review comes first. Until then, use made-up secrets and nothing confidential.", "issue": 173},
+  "brand-settings": {"state": "coming", "title": "Your brand in one file", "text": "Name, logo, colours and address in one settings file. Today they are changed by hand in the code.", "issue": 139},
+  "drop-folder": {"state": "coming", "title": "A drop folder with a brand", "text": "A page where clients drop files, and only the company opens them. No account for the client.", "issue": 119},
+  "brand-examples": {"state": "coming", "title": "Examples to click", "text": "Made-up companies, each with its own version, to try before you ask.", "issue": 117},
+  "kept-up-to-date": {"state": "coming", "title": "We keep it up to date", "text": "You can talk to us about it now. What is included is not written down yet.", "issue": 149},
+  "agent-secrets": {"state": "coming", "title": "Two agents pass a secret", "text": "An example of one agent giving a key to another, without pasting it.", "issue": 121}
+ }
+}

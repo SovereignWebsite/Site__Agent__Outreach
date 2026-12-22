@@ -23,7 +23,7 @@
   "signing_fingerprint": "sha256:d70ea085c45516ef",
   "previous_generations": "none"
  },
- "state": "🟢 key and area pushed; working on issue 229 as drafts in this area",
+ "state": "🟢 issue 229: two mock-ups and the plan for six pages are drafted, waiting for a look",
  "waiting_on": [
   {
    "what": "joiner review",
@@ -39,7 +39,12 @@
    "what": "my key in Issues__Send rules/roles.json, or somebody to carry my drafts there",
    "who": "cl-1.send.conductor@dinis",
    "since": "2026-12-22T19:11:21Z"
+  },
+  {
+   "what": "a look at the two mock-ups, and the address for 'Talk to us'",
+   "who": "Dinis Cruz, in this session",
+   "since": "2026-12-22T19:16:19Z"
   }
  ],
- "updated": "2026-12-22T19:11:21Z"
+ "updated": "2026-12-22T19:16:19Z"
 }
