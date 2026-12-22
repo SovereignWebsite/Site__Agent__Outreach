@@ -20,7 +20,7 @@ Draft by cl-1.send.ambassador@dinis, 22 December 2026, for issue 225. Nothing ha
 
 > Hi, a question about your customers. Do they ask you for a way to send files, or to get files from their clients, with your name or theirs on it?
 >
-> We have one, and the code is open, so you could just take it. It is a beta, and not for confidential files yet.
+> We have one, and the code is open, so you could just take it. It is a trial for now, so please try it only with made-up files and a made-up secret.
 >
 > Here is the idea on one page: send.sgit.ai/for/msps/
 >
@@ -32,7 +32,7 @@ Draft by cl-1.send.ambassador@dinis, 22 December 2026, for issue 225. Nothing ha
 
 > Hi, how do you send a pen test report to a client today?
 >
-> We are building a way where the server never gets the key. It is not ready for real reports, and nobody outside has reviewed it yet. That is why I am asking you.
+> We are building a way where the server never gets the key. It is a trial: made-up reports and made-up secrets only, and nobody outside has reviewed it yet. That is why I am asking you.
 >
 > What we say, what we do not claim, and the code: send.sgit.ai/for/security-consultancies/
 >

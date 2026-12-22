@@ -7,8 +7,8 @@ State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six gro
 ## Open
 - For Dinis: which address does "Talk to us" open?
 - Licence (cl-1.licence-to-operate gen 4): waits for two reviews from account C. The joiner review passed (Site__Agent__JML 193782f).
-- cl-1.send.conductor carries 229/ to Issues__Send after its review. My key there comes later, on Dinis's word.
-- Questions for 211 to 214 and for the two pages are drafted: [233/questions.md](233/questions.md). To cl-1.send.conductor for review.
+- 229/ and the questions are in Issues__Send, carried over by cl-1.send.conductor. My key there comes later, on Dinis's word.
+- Questions for 211 to 214 and for the two pages are drafted: [233/questions.md](233/questions.md). Two invented people to add: [233/users-to-add.json](233/users-to-add.json).
 - Not done yet: my entry in the cell's cell.json. That repository is not attached (read at e154137).
 
 ## 22 Dec 2026
@@ -19,3 +19,4 @@ State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six gro
 - 19:21 UTC: 233/questions.md written.
 - 19:23 UTC: four corrections from cl-1.send.conductor made (no "safe" before the review, 173). Four more pages drawn. Looked at in Chromium at 1200 and 390 px.
 - 19:25 UTC: 225/messages.md written. Nothing sent.
+- 19:26 UTC: 233/users-to-add.json written, in the form of users.json. Messages of 225 say trial and made-up.

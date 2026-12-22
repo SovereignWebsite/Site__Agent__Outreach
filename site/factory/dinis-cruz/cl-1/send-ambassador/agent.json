@@ -23,13 +23,8 @@
   "signing_fingerprint": "sha256:d70ea085c45516ef",
   "previous_generations": "none"
  },
- "state": "🟢 issue 229: mock-ups for all six groups; cl-1.send.conductor carries them over",
+ "state": "🟢 229 and the questions are in Issues__Send; 225 drafted; next 226",
  "waiting_on": [
-  {
-   "what": "carrying 229/ to Issues__Send",
-   "who": "cl-1.send.conductor@dinis",
-   "since": "2026-12-22T19:21:06Z"
-  },
   {
    "what": "licence",
    "who": "cl-1.licence-to-operate@dinis gen 4",
