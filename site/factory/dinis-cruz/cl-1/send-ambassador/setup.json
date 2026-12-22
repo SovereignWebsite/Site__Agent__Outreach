@@ -1,0 +1,105 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-1.send.ambassador@dinis",
+ "emoji": "📣",
+ "session": "https://claude.ai/code/session_018yvwtPFTDMdpCHoURdDtJT",
+ "generation": 1,
+ "account": "cl-1 (account A)",
+ "parent": {
+  "agent": "cl-1.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R"
+ },
+ "started_at": "2026-12-22T19:09:05Z",
+ "basis": {
+  "words": "Yes, you can start it, but remember that the first step is to create the pages on the website",
+  "where": "cl-1.send.conductor's session (session_018yvwtN5qVuGEcxh5KuyA1R), by voice",
+  "when": "2026-12-22, time unknown: the start prompt gives only the day",
+  "event": "unknown: not given in the start prompt",
+  "seen": "relayed by cl-1.send.conductor (not read first hand)"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/47ca3ac/site/factory/dinis-cruz/cl-1/send/start-prompts/cl-1.send.ambassador-gen1.md",
+ "lane": "People find Send, try it, and come back: who we approach, why and in which order; the pages for each group, the drafts, and the weekly report on the numbers",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "role_file": "role.md next to this file: Do, Never, Wrong session, Licences, Decisions first",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Outreach",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-1/send-ambassador/",
+  "access": "push",
+  "push_works": "67f9dfc"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Issues__Send",
+   "branch": "dev",
+   "role": "workplace: issues 195, 225, 226, 229",
+   "access": "read (public clone, not attached)",
+   "push_needed": true,
+   "checked": "44f9a85"
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__App__SGit-Send",
+   "branch": "dev",
+   "role": "cell: add myself to cell.json members only",
+   "access": "read (not attached)",
+   "push_needed": true,
+   "checked": "not read yet"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__JML",
+   "branch": "dev",
+   "role": "templates and check-joiner.mjs",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "662c742"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-1.send.ambassador.json",
+  "commit": "67f9dfc",
+  "fingerprint": "sha256:620dcbf391279de8",
+  "signing_fingerprint": "sha256:d70ea085c45516ef",
+  "previous_generations": "none"
+ },
+ "title": "<health> <activity> 📣 cl-1.send.ambassador@dinis (gen 1)",
+ "wake": "none: on demand, by Dinis or my conductor",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
+  "cost_line": "now.md: used_tokens and cost_usd from get_session at the moment of writing"
+ },
+ "recycle": {
+  "mark": 600000,
+  "recycle_by": 600000,
+  "rule": "no new generation before 600k; never while Dinis works in this session",
+  "mode": "recycle, or compact while Dinis works in this session",
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh at 8761e53",
+  "after_compaction": "reread CLAUDE.md, restart.md top block, now.md top, setup.json, role.md; note the compaction in now.md",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-1.send.conductor@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "not yet asked"
+ },
+ "credentials_used": {
+  "used": [
+   "my own signing key (private half in ~/.sw-secret, never printed)",
+   "GitHub through the session's git and gh"
+  ],
+  "present_not_used": [
+   "api.mistral.ai (proxy)",
+   "dev.send.sgraph.ai (proxy)",
+   "Google Drive connector",
+   "Claude Docs connector",
+   "claude-artifacts connector",
+   "media generation connector (Higgsfield)"
+  ],
+  "rule": "by name only; never printed or in Git; any use needs Dinis's yes in this session on the exact call (R16)"
+ },
+ "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
+ "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
+ "updated_at": "2026-12-22T19:11:21Z"
+}

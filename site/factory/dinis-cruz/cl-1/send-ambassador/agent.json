@@ -1,0 +1,45 @@
+{
+ "agent": "cl-1.send.ambassador@dinis",
+ "name": "cl-1.send.ambassador",
+ "emoji": "📣",
+ "account": "cl-1",
+ "owner": "dinis-cruz",
+ "cell": "AgileCell__App__SGit-Send",
+ "role": "People find Send, try it, and come back: who we approach, why and in which order; the pages for each group, the drafts, and the weekly report on the numbers",
+ "generation": 1,
+ "session": "https://claude.ai/code/session_018yvwtPFTDMdpCHoURdDtJT",
+ "started": "2026-12-22T19:09:05Z",
+ "started_by": "cl-1.send.conductor@dinis gen 1",
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/47ca3ac/site/factory/dinis-cruz/cl-1/send/start-prompts/cl-1.send.ambassador-gen1.md",
+ "parent": {
+  "agent": "cl-1.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R"
+ },
+ "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+ "key": {
+  "file": "site/keys/cl-1.send.ambassador.json",
+  "commit": "67f9dfc",
+  "fingerprint": "sha256:620dcbf391279de8",
+  "signing_fingerprint": "sha256:d70ea085c45516ef",
+  "previous_generations": "none"
+ },
+ "state": "🟢 key and area pushed; working on issue 229 as drafts in this area",
+ "waiting_on": [
+  {
+   "what": "joiner review",
+   "who": "cl-1.jml@dinis gen 9",
+   "since": "2026-12-22T19:11:21Z"
+  },
+  {
+   "what": "licence",
+   "who": "cl-1.licence-to-operate@dinis gen 4",
+   "since": "2026-12-22T19:11:21Z"
+  },
+  {
+   "what": "my key in Issues__Send rules/roles.json, or somebody to carry my drafts there",
+   "who": "cl-1.send.conductor@dinis",
+   "since": "2026-12-22T19:11:21Z"
+  }
+ ],
+ "updated": "2026-12-22T19:11:21Z"
+}
