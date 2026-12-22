@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { STEPS, BRANDS, tree, brandCard, secretCard } from './parts/draw.mjs';
+import { STEPS, BRANDS, tree, brandCard, secretCard, reportCard, handOver, trayCard } from './parts/draw.mjs';
 const here = dirname(fileURLToPath(import.meta.url)), rd = (f) => readFileSync(join(here, f), 'utf8');
 const { features, states, checked } = JSON.parse(rd('features.json')), { groups, contact } = JSON.parse(rd('groups.json'));
 const BASE = 'https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send-ambassador/229/pages/';
@@ -29,26 +29,51 @@ const item = (f) => `<li data-feature="${f.id}" data-state="${f.status}"><b>${es
 const href = (g) => g.button.to === 'talk' ? (contact.talk || '#talk') : g.button.to;
 const btn = (g) => `<a class="btn" href="${href(g)}">${esc(g.button.text)}</a>`;
 
-const HERO = {
-  msps: () => `<div class="brandbox" data-brand="marram">${brandCard()}
-<div class="try"><fieldset><legend>See it in another brand</legend>${['marram', 'ferncombe', 'send'].map((b, i) => `<label><input type="radio" name="brand" value="${b}"${i ? '' : ' checked'}> ${BRANDS[b].name}</label>`).join('')}</fieldset>
+const brandbox = (first) => `<div class="brandbox" data-brand="${first}">${brandCard().replace('>Marram<', `>${BRANDS[first].name}<`)}
+<div class="try"><fieldset><legend>See it in another brand</legend>${['marram', 'ferncombe', 'send'].map((b) => `<label><input type="radio" name="brand" value="${b}"${b === first ? ' checked' : ''}> ${BRANDS[b].name}</label>`).join('')}</fieldset>
 <label class="nm" for="co">Or type your company's name</label><input type="text" id="co" maxlength="18" autocomplete="off">
-<p>A drawing, to show the idea. What you type stays on this page. Marram and Ferncombe are made up.</p></div></div>`,
+<p>A drawing, to show the idea. What you type stays on this page. Marram and Ferncombe are made up.</p></div></div>`;
+const HERO = {
+  msps: () => brandbox('marram'),
+  'own-version': () => brandbox('ferncombe'),
+  consultancies: reportCard, agents: handOver, professionals: trayCard,
   logins: () => `<div>${secretCard()}<div class="say">And say this on a call: <b>maple river candle orbit velvet stone</b></div></div>`,
 };
+const section = (block, title, lead, body) => `<section class="sec sec--soft" data-block="${block}"><div class="wrap"><div class="sec__head"><h2>${title}</h2><p class="lead">${lead}</p></div>${body}</div></section>`;
 const EXTRA = {
   msps: () => `<section class="sec sec--soft" data-block="send-pair"><div class="wrap pair">${tree()}<div class="pair__w"><h2>You already have the customers, and their trust</h2><p class="lead">You put it in place once. Each customer uses it with its own clients, and everybody sees your name.</p>
 <h3>Who looks after it? You choose</h3><ul class="fork"><li><b>You do</b>You have the code, and you run it. You owe us nothing, not even a message.</li><li><b>We do it with you</b>We make the changes you ask for. We are still working out what "keeping it up to date" includes, so talk to us about what you need.</li></ul></div></div></section>`,
-  logins: () => `<section class="sec sec--soft" data-block="send-chats"><div class="wrap"><div class="sec__head"><h2>The same chat, twice</h2><p class="lead">A made-up client, a made-up login. Look at what is still there three months later.</p></div><div class="chats">
+  logins: () => `<section class="sec sec--soft" data-block="send-chats"><div class="wrap"><div class="sec__head"><h2>The same chat, twice</h2><p class="lead">A made-up client, a made-up login. This is how it works on send.sgit.ai, as a trial. Look at what is still there three months later.</p></div><div class="chats">
 <div class="chat"><h3>The password in the chat</h3><time datetime="2026-09-21">Monday, 21 September</time><p class="msg msg--me msg--open">Your new site is ready! Here is the login: <code>maren</code><code>Harbour-Blue-42</code></p><p class="msg">Lovely, thank you</p><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>It is still there.</b> Anyone who opens this chat can read it: on a lost phone, on a shared computer, in a backup.</p></div>
 <div class="chat"><h3>The password in a picture</h3><time datetime="2026-09-21">Monday, 21 September</time><div class="msg msg--me">${secretCard('')}Your new site is ready! Open this picture at send.sgit.ai. I will call you with the words.</div><p class="call"><b>On the phone</b>"maple river candle orbit velvet stone"</p><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>A picture is still there.</b> Without the words, it does not show the login. After the end date, our page refuses to open it at all.</p></div>
 </div><p class="checked"><b>One habit to keep:</b> ask your client to change the password after the first login. Then the old one is worth nothing, wherever it is.</p></div></section>`,
+  consultancies: () => section('send-check', 'What we say, and where you can check it', 'You would ask your own clients for this. So here is ours.', `<ul class="claims">${[
+    ['The server never gets the key', 'It is in the part of the link after the #, or it goes by another road. The server stores what your browser locked.', 'What the server sees', 'https://send.sgit.ai/learn/security/'],
+    ['The code on the page is pinned', 'The pages load one release of our code. Every file in it is listed with its hash.', 'The release', 'https://api.send.sgit.ai/'],
+    ['We list what does not exist', 'Working, on trial, planned or missing: one public page, made from data.', 'The list', 'https://send.sgit.ai/about/reality/'],
+  ].map(([a, b, c, u]) => `<li><b>${a}</b><p>${b}</p><a class="link" href="${u}">${c}</a></li>`).join('')}</ul>
+<div class="limits"><h3>What we do not claim</h3><ul><li><b>Not reviewed.</b> Nobody outside the project has looked at how we use the encryption.</li><li><b>Not hidden from the server:</b> the size, the time, and how often a file was fetched.</li><li><b>Not stronger than your chat.</b> A link with the key in it is as private as the place where you put it.</li><li><b>Not finished.</b> It is a beta.</li></ul></div>`),
+  agents: () => section('send-code', 'Three rules for an agent that sends', 'They come from the page that we wrote for agents.', `<ol class="claims">${[
+    ['The access key is for sending', 'It comes from a secret store, and goes in a header. Never in a link, a log or a chat.'],
+    ['The link opens the file', 'The key to the file is in the link. Treat the whole link as a secret, and do not keep it in a log.'],
+    ['Set an end date, not one download', 'An agent may have to try twice. A limit of one download can shut out the right reader.'],
+  ].map(([a, b]) => `<li><b>${a}</b><p>${b}</p></li>`).join('')}</ol>
+<pre class="code" tabindex="0" aria-label="Example code for a page"><code>${esc(`import * as send from 'https://api.send.sgit.ai/v0.1.2/send/send-api.js'
+
+const api = new send.SendTransfers({ endpoint: 'https://send.sgraph.ai', accessToken })
+const r = await api.send({ bytes, filename: 'report.pdf',
+                           expiresAt: Date.now() + 7 * 86400e3 })`)}</code></pre><p class="checked">From the <a href="https://send.sgit.ai/use/">examples on the site</a>, where there is one in Python too.</p>`),
+  'own-version': () => section('send-yours', 'What is yours, and what stays the same', 'You change how it looks and what it says. The way it locks a file stays the one that everybody can check.', `<div class="mine"><div><h3>Yours</h3><ul><li>The name and the logo</li><li>The colours and the typeface</li><li>The words, and the pages</li><li>The address</li><li>The server, if you want your own</li></ul></div><div><h3>The same for everybody</h3><ul><li>Files are locked in the browser first</li><li>The server never gets the key</li><li>Whoever opens a file needs no account</li><li>The code is open, and yours to keep</li></ul></div></div>`),
+  professionals: () => section('send-ask-us', 'Three things we would like to know', 'We have not asked anybody in your work yet. Your answers decide what we build.', `<ol class="claims">${[
+    ['How do the papers reach you today?', 'Email, a portal, a chat, a paper folder at the door?'],
+    ['What goes wrong most often?', 'The wrong file, the lost email, the client who cannot log in?'],
+    ['Who else has to open them?', 'Only you, a colleague, or somebody outside your office?'],
+  ].map(([a, b]) => `<li><b>${a}</b><p>${b}</p></li>`).join('')}</ol><p class="checked">Tell us how you work. Please leave out your clients' names and their papers.</p>`),
 };
-const SCRIPT = {
-  msps: `var x=document.querySelector('.brandbox'),t=document.getElementById('b-name'),c=document.getElementById('co');
+const BRAND_JS = `var x=document.querySelector('.brandbox'),t=document.getElementById('b-name'),c=document.getElementById('co');
 var put=function(){var v=c.value.trim(),d=x.querySelector('input[type=radio]:checked');x.dataset.brand=d.value;t.textContent=v||d.parentNode.textContent.trim();t.setAttribute('font-size',t.textContent.length>14?21:27)};
-x.addEventListener('change',put);c.addEventListener('input',put);`,
-};
+x.addEventListener('change',put);c.addEventListener('input',put);`;
+const SCRIPT = { msps: BRAND_JS, 'own-version': BRAND_JS };
 
 function page(g) {
   const { now, next } = split(g), url = BASE + g.file, title = `${g.title} (mock-up)`, m = (k, v, p = 'property') => `<meta ${p}="${k}" content="${esc(v)}">`;
@@ -82,7 +107,7 @@ ${EXTRA[g.id]()}
 <div><h3><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#B87A10" stroke-width="3" stroke-dasharray="5 4"/></svg>Coming, not there yet</h3><ul>${next.map(item).join('\n')}</ul></div></div>
 <p class="checked">Checked on ${day}. We promise no dates.</p></div></section>
 <section class="sec sec--soft" id="help" data-block="send-questions"><div class="wrap help"><div class="sec__head"><h2>Questions you may have</h2></div><div>${g.questions.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
-<section class="stage end" data-block="send-take">${hills.replace(/id="hills"/, 'id="hills2"').replace(/(id="|url\(#|href="#)(?!hills2")([\w-]+)/g, '$1$2-e')}<div class="wrap"><h2>${g.id === 'msps' ? 'Tell us what your customers ask you for' : 'Send your first one'}</h2><p class="lead">${g.id === 'msps' ? 'One conversation is enough to see if this fits.' : 'Make one up, and send it to somebody you work with.'}</p><div class="btns">${btn(g)}</div>${href(g) === '#talk' ? `<p class="talk" id="talk"><b>Mock-up:</b> this button will open a message to us. The address is not chosen yet.</p>` : ''}</div></section>
+<section class="stage end" data-block="send-take">${hills.replace(/id="hills"/, 'id="hills2"').replace(/(id="|url\(#|href="#)(?!hills2")([\w-]+)/g, '$1$2-e')}<div class="wrap"><h2>${esc(g.end.title)}</h2><p class="lead">${esc(g.end.lead)}</p><div class="btns">${btn(g)}</div>${href(g) === '#talk' ? `<p class="talk" id="talk"><b>Mock-up:</b> this button will open a message to us. The address is not chosen yet.</p>` : ''}</div></section>
 </main>
 <footer class="foot" data-block="send-foot"><div class="wrap"><h2>Who it is for</h2><ul>${drawn.map((o) => `<li><a href="${o.file}"${o === g ? ' aria-current="page"' : ''}>${esc(o.name)}</a></li>`).join('')}</ul><p>Beta: do not send confidential or illegal content. Drawings made as code for this mock-up. All names and secrets here are made up.</p></div></footer>
 <script>

@@ -8,7 +8,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 - **For:** You run IT for other companies
 - **Message:** Your customers ask for this. Put your name on it
-- **Under it:** A safe way to send files, in your brand, for the companies you look after. The code is open: take it, change it, offer it. If you like, we do the changes for you.
+- **Under it:** Files that are locked before they leave, in your brand, for the companies you look after. The code is open: take it, change it, offer it. If you like, we do the changes for you.
 - **Said in the first screen:** This is a beta. It is not for confidential files until our own security review is done.
 - **The one button:** Talk to us (address not chosen yet)
 
@@ -46,11 +46,11 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| A secret inside a picture (trial)<br>Words that open it (trial)<br>An end date for a picture (trial)<br>Nobody has to join | More pictures to choose from ([167](https://github.com/SovereignWebsite/Issues__Send/issues/167))<br>Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
+| A secret inside a picture (trial)<br>Words that open it (trial)<br>An end date for a picture (trial)<br>Nobody has to join | Choose the drawing ([168](https://github.com/SovereignWebsite/Issues__Send/issues/168))<br>Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
 
 ## 3. People who work with AI agents `/for/ai-agents/`
 
-**Mock-up:** not drawn yet
+**Mock-up:** [pages/ai-agents.html](pages/ai-agents.html)
 
 - **For:** You run one agent or several, and they make files that somebody needs
 - **Message:** Give your agent a file, without pasting it
@@ -73,11 +73,11 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 ## 4. Security consultancies `/for/security-consultancies/`
 
-**Mock-up:** not drawn yet
+**Mock-up:** [pages/security-consultancies.html](pages/security-consultancies.html)
 
 - **For:** You write reports that nobody else may read
 - **Message:** How do you send a pen test report?
-- **Under it:** We are building a way to do it that does not ask you to trust our server. Look at our code first, and tell us what is wrong with it.
+- **Under it:** We are building a way to do it where the server never holds the key. Look at our code first, and tell us what is wrong with it.
 - **Said in the first screen:** Not for real reports yet. Our own security review is not done.
 - **The one button:** Check our code
 
@@ -85,7 +85,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Step | What it says | What the picture shows |
 |---|---|---|
-| 1. The report is ready | It lists what is weak at your client. An email copy of it lives for years. | A thick page with a red mark, and copies fading behind it |
+| 1. The report is ready | It lists what is weak at your client. A copy in an email can stay there for years. | A thick page with a red mark, and copies fading behind it |
 | 2. Your browser locks it | Before it leaves your machine. The server stores something it cannot read. | The page turns into coloured squares |
 | 3. The key goes another way | The link in one place, the key in another. | Two roads over the hills, one with the card and one with a key |
 | 4. It ends | After the date you chose, the server no longer gives the file. | The card fades at sunset |
@@ -96,7 +96,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 ## 5. Companies that want it under their own name `/your-own-version/`
 
-**Mock-up:** not drawn yet
+**Mock-up:** [pages/your-own-version.html](pages/your-own-version.html)
 
 - **For:** Your clients should see your name, and not ours
 - **Message:** Your name on it, your look
@@ -119,7 +119,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 ## 6. Professionals with papers from clients `/for/client-documents/`
 
-**Mock-up:** not drawn yet
+**Mock-up:** [pages/client-documents.html](pages/client-documents.html)
 
 - **For:** Accountants, brokers and advisers
 - **Message:** Your clients' papers, and not in an email
@@ -127,7 +127,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 - **Said in the first screen:** There is nothing to use yet. Please send no real papers.
 - **The one button:** Tell us how you do it today (address not chosen yet)
 
-**The infographic: The papers for one client's year.** How it is meant to work. This is a plan.
+**The infographic: The papers for one client's year.** How it is meant to work. This is a plan, and not something to use yet.
 
 | Step | What it says | What the picture shows |
 |---|---|---|

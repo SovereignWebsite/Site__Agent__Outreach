@@ -14,7 +14,7 @@
    "name": "MSPs",
    "who": "You run IT for other companies",
    "title": "Your customers ask for this. Put your name on it",
-   "lead": "A safe way to send files, in your brand, for the companies you look after. The code is open: take it, change it, offer it. If you like, we do the changes for you.",
+   "lead": "Files that are locked before they leave, in your brand, for the companies you look after. The code is open: take it, change it, offer it. If you like, we do the changes for you.",
    "note": "This is a beta. It is not for confidential files until our own security review is done.",
    "button": {
     "text": "Talk to us",
@@ -76,7 +76,11 @@
      "Can our customers send confidential files with it today?",
      "Not yet. It is a beta, and nobody outside the project has reviewed it. We say so on every page until that changes."
     ]
-   ]
+   ],
+   "end": {
+    "title": "Tell us what your customers ask you for",
+    "lead": "One conversation is enough to see if this fits."
+   }
   },
   {
    "id": "logins",
@@ -148,14 +152,18 @@
      "Can I use it for a real password today?",
      "Not yet. Our own security review comes first. Try it with a made-up one, and tell your client what is coming."
     ]
-   ]
+   ],
+   "end": {
+    "title": "Send your first one",
+    "lead": "Make one up, and send it to somebody you work with."
+   }
   },
   {
    "id": "agents",
    "order": 3,
    "address": "/for/ai-agents/",
    "file": "ai-agents.html",
-   "drawn": false,
+   "drawn": true,
    "name": "People who work with AI agents",
    "who": "You run one agent or several, and they make files that somebody needs",
    "title": "Give your agent a file, without pasting it",
@@ -209,18 +217,22 @@
      "Can it pass a password or an API key?",
      "Not yet. We are preparing an example, and our security review comes first."
     ]
-   ]
+   ],
+   "end": {
+    "title": "Show it to your agent",
+    "lead": "Give it the address of that page. It is written for agents."
+   }
   },
   {
    "id": "consultancies",
    "order": 4,
    "address": "/for/security-consultancies/",
    "file": "security-consultancies.html",
-   "drawn": false,
+   "drawn": true,
    "name": "Security consultancies",
    "who": "You write reports that nobody else may read",
    "title": "How do you send a pen test report?",
-   "lead": "We are building a way to do it that does not ask you to trust our server. Look at our code first, and tell us what is wrong with it.",
+   "lead": "We are building a way to do it where the server never holds the key. Look at our code first, and tell us what is wrong with it.",
    "note": "Not for real reports yet. Our own security review is not done.",
    "button": {
     "text": "Check our code",
@@ -231,7 +243,7 @@
    "case": [
     {
      "title": "The report is ready",
-     "text": "It lists what is weak at your client. An email copy of it lives for years.",
+     "text": "It lists what is weak at your client. A copy in an email can stay there for years.",
      "picture": "A thick page with a red mark, and copies fading behind it"
     },
     {
@@ -269,14 +281,18 @@
      "Where do we report a weakness?",
      "Not in public. The page needs a private address for this before it goes live."
     ]
-   ]
+   ],
+   "end": {
+    "title": "Take it apart",
+    "lead": "Read it the way you would read a client's code."
+   }
   },
   {
    "id": "own-version",
    "order": 5,
    "address": "/your-own-version/",
    "file": "your-own-version.html",
-   "drawn": false,
+   "drawn": true,
    "name": "Companies that want it under their own name",
    "who": "Your clients should see your name, and not ours",
    "title": "Your name on it, your look",
@@ -330,14 +346,18 @@
      "What if we stop working with you?",
      "The code is open, so you can keep running it and change it without us."
     ]
-   ]
+   ],
+   "end": {
+    "title": "Tell us what should be yours",
+    "lead": "The name is a start. The rest we work out with you."
+   }
   },
   {
    "id": "professionals",
    "order": 6,
    "address": "/for/client-documents/",
    "file": "client-documents.html",
-   "drawn": false,
+   "drawn": true,
    "name": "Professionals with papers from clients",
    "who": "Accountants, brokers and advisers",
    "title": "Your clients' papers, and not in an email",
@@ -348,7 +368,7 @@
     "to": "talk"
    },
    "case_title": "The papers for one client's year",
-   "case_lead": "How it is meant to work. This is a plan.",
+   "case_lead": "How it is meant to work. This is a plan, and not something to use yet.",
    "case": [
     {
      "title": "You send one link",
@@ -387,7 +407,11 @@
      "Can I use the file page for this now?",
      "Not for real papers. The site says not to send confidential things, and that includes your clients' papers."
     ]
-   ]
+   ],
+   "end": {
+    "title": "Tell us about one client",
+    "lead": "How did the papers reach you last time, and what went wrong?"
+   }
   }
  ]
 }

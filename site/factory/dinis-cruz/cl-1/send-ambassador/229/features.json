@@ -136,9 +136,9 @@
    "status": "proposed"
   },
   "secret-art": {
-   "title": "More pictures to choose from",
-   "text": "Butterflies, planets and mountains. Today there is one landscape.",
-   "issue": 167,
+   "title": "Choose the drawing",
+   "text": "Six pictures to choose from. Today there is one landscape.",
+   "issue": 168,
    "status": "proposed",
    "site": "Pictures drawn by a designer"
   }
