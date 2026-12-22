@@ -13,7 +13,7 @@
    "drawn": true,
    "name": "MSPs",
    "who": "You run IT for other companies",
-   "title": "Your customers ask for this. Put your name on it",
+   "title": "Offer it to your customers, with your name on it",
    "lead": "Files that are locked before they leave, in your brand, for the companies you look after. The code is open: take it, change it, offer it. If you like, we do the changes for you.",
    "note": "This is a beta. It is not for confidential files until our own security review is done.",
    "button": {
@@ -387,7 +387,7 @@
     },
     {
      "title": "Only you open them",
-     "text": "In one place, and not in forty emails.",
+     "text": "In one place, and not spread over your emails.",
      "picture": "One desk, one tidy pile, one key"
     }
    ],

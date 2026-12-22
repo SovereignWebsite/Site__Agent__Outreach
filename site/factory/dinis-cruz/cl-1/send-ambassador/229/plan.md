@@ -7,7 +7,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 **Mock-up:** [pages/msps.html](pages/msps.html)
 
 - **For:** You run IT for other companies
-- **Message:** Your customers ask for this. Put your name on it
+- **Message:** Offer it to your customers, with your name on it
 - **Under it:** Files that are locked before they leave, in your brand, for the companies you look after. The code is open: take it, change it, offer it. If you like, we do the changes for you.
 - **Said in the first screen:** This is a beta. It is not for confidential files until our own security review is done.
 - **The one button:** Talk to us (address not chosen yet)
@@ -134,7 +134,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 | 1. You send one link | The same address for every client, with your name on it. | One link goes out to three houses in the hills |
 | 2. They drop their papers | From a phone or a computer, with no account. | Pages fall into a tray that has a brand |
 | 3. They are locked at once | In the client's browser, for you alone. | The pages turn into coloured squares in the tray |
-| 4. Only you open them | In one place, and not in forty emails. | One desk, one tidy pile, one key |
+| 4. Only you open them | In one place, and not spread over your emails. | One desk, one tidy pile, one key |
 
 | Works today | Coming |
 |---|---|
