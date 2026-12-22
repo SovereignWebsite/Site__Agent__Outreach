@@ -1,6 +1,7 @@
 // Builds the pages of "Who it is for" (issue 229) from groups.json and features.json. No dependencies.
 //   node build.mjs           writes pages/*.html and plan.md
 //   node build.mjs --check   fails when a page or the plan says something else than the data
+//   add --site <file>        also fails when a status differs from the site's own features.json
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,12 +20,12 @@ const drawn = groups.filter((g) => g.drawn);
 function side(g, col) {
   return g[col].map((id) => {
     const f = features[id]; if (!f) throw Error(`${g.id}: no feature "${id}"`);
-    if (!states[f.state]) throw Error(`${id}: unknown state "${f.state}"`);
+    if (!states[f.status]) throw Error(`${id}: unknown state "${f.status}"`);
     return { id, ...f };
   });
 }
-function split(g) { const all = [...side(g, 'today'), ...side(g, 'coming')]; return { now: all.filter((f) => f.state !== 'coming'), next: all.filter((f) => f.state === 'coming') }; }
-const item = (f) => `<li data-feature="${f.id}" data-state="${f.state}"><b>${esc(f.title)}</b>${f.state === 'trial' ? '<span class="tag">trial: made-up secrets only</span>' : ''}<p>${esc(f.text)}</p>${f.state === 'coming' ? (f.issue ? `<a class="link" href="${issue(f.issue)}">Follow the work<span class="vh"> on: ${esc(f.title)}</span></a>` : '') : (f.see ? `<a class="link" href="${f.see}">See it<span class="vh">: ${esc(f.title)}</span></a>` : '')}</li>`;
+function split(g) { const all = [...side(g, 'today'), ...side(g, 'coming')]; return { now: all.filter((f) => f.status !== 'proposed'), next: all.filter((f) => f.status === 'proposed') }; }
+const item = (f) => `<li data-feature="${f.id}" data-state="${f.status}"><b>${esc(f.title)}</b>${f.status === 'trial' ? '<span class="tag">trial: made-up secrets only</span>' : ''}<p>${esc(f.text)}</p>${f.status === 'proposed' ? (f.issue ? `<a class="link" href="${issue(f.issue)}">Follow the work<span class="vh"> on: ${esc(f.title)}</span></a>` : '') : (f.see ? `<a class="link" href="${f.see}">See it<span class="vh">: ${esc(f.title)}</span></a>` : '')}</li>`;
 const href = (g) => g.button.to === 'talk' ? (contact.talk || '#talk') : g.button.to;
 const btn = (g) => `<a class="btn" href="${href(g)}">${esc(g.button.text)}</a>`;
 
@@ -38,7 +39,7 @@ const HERO = {
 const EXTRA = {
   msps: () => `<section class="sec sec--soft" data-block="send-pair"><div class="wrap pair">${tree()}<div class="pair__w"><h2>You already have the customers, and their trust</h2><p class="lead">You put it in place once. Each customer uses it with its own clients, and everybody sees your name.</p>
 <h3>Who looks after it? You choose</h3><ul class="fork"><li><b>You do</b>You have the code, and you run it. You owe us nothing, not even a message.</li><li><b>We do it with you</b>We make the changes you ask for. We are still working out what "keeping it up to date" includes, so talk to us about what you need.</li></ul></div></div></section>`,
-  logins: () => `<section class="sec sec--soft" data-block="send-chats"><div class="wrap"><div class="sec__head"><h2>The same chat, twice</h2><p class="lead">A made-up client, a made-up login. Look at what is still there three months later. The second one shows how it will look when pictures open on send.sgit.ai.</p></div><div class="chats">
+  logins: () => `<section class="sec sec--soft" data-block="send-chats"><div class="wrap"><div class="sec__head"><h2>The same chat, twice</h2><p class="lead">A made-up client, a made-up login. Look at what is still there three months later.</p></div><div class="chats">
 <div class="chat"><h3>The password in the chat</h3><time datetime="2026-09-21">Monday, 21 September</time><p class="msg msg--me msg--open">Your new site is ready! Here is the login: <code>maren</code><code>Harbour-Blue-42</code></p><p class="msg">Lovely, thank you</p><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>It is still there.</b> Anyone who opens this chat can read it: on a lost phone, on a shared computer, in a backup.</p></div>
 <div class="chat"><h3>The password in a picture</h3><time datetime="2026-09-21">Monday, 21 September</time><div class="msg msg--me">${secretCard('')}Your new site is ready! Open this picture at send.sgit.ai. I will call you with the words.</div><p class="call"><b>On the phone</b>"maple river candle orbit velvet stone"</p><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>A picture is still there.</b> Without the words, it does not show the login. After the end date, our page refuses to open it at all.</p></div>
 </div><p class="checked"><b>One habit to keep:</b> ask your client to change the password after the first login. Then the old one is worth nothing, wherever it is.</p></div></section>`,
@@ -115,20 +116,24 @@ ${g.case.map((s, i) => `| ${i + 1}. ${s.title} | ${s.text} | ${s.picture} |`).jo
 
 | Works today | Coming |
 |---|---|
-| ${now.map((f) => f.title + (f.state === 'trial' ? ' (trial)' : '')).join('<br>')} | ${next.map((f) => `${f.title} ([${f.issue}](${issue(f.issue)}))`).join('<br>')} |
+| ${now.map((f) => f.title + (f.status === 'trial' ? ' (trial)' : '')).join('<br>')} | ${next.map((f) => `${f.title} ([${f.issue}](${issue(f.issue)}))`).join('<br>')} |
 `; }).join('\n')}`;
 }
 // Checks on a page as it is, so that the same rules can hold for the real pages.
 function problems(g, html) {
   const bad = [], seen = new Map([...html.matchAll(/data-feature="([\w-]+)" data-state="(\w+)"/g)].map((m) => [m[1], m[2]]));
   for (const id of [...g.today, ...g.coming]) if (!seen.has(id)) bad.push(`does not show "${id}"`);
-  for (const [id, st] of seen) if (features[id]?.state !== st) bad.push(`says ${id} is "${st}", features.json says "${features[id]?.state}"`);
+  for (const [id, st] of seen) if (features[id]?.status !== st) bad.push(`says ${id} is "${st}", features.json says "${features[id]?.status}"`);
   const b = new Set([...html.matchAll(/<a class="btn" href="([^"]+)">([^<]+)/g)].map((m) => m[1] + m[2])); if (b.size !== 1) bad.push(`has ${b.size} different buttons, and not one`);
   if (/[£$€]\s?\d/.test(html)) bad.push('shows a price'); if (html.includes('\u2014')) bad.push('has an em dash');
   if (Buffer.byteLength(html) > 300 * 1024) bad.push('is over 300 KB (issue 218)');
   return bad;
 }
-const out = { 'plan.md': plan(), ...Object.fromEntries(drawn.map((g) => [`pages/${g.file}`, page(g)])) }, check = process.argv.includes('--check'); let bad = 0;
+// --site <file>: compare with the site's own list, website/data/features.json
+const at = process.argv.indexOf('--site'); let bad = 0;
+if (at > 0) { const list = JSON.parse(readFileSync(process.argv[at + 1], 'utf8')).sections.flatMap((x) => x.features || x.items);
+  for (const [id, f] of Object.entries(features)) if (f.site) { const e = list.find((x) => x.feature.startsWith(f.site)); if (e?.status !== f.status) { console.log(`${id}: "${f.status}" here, "${e ? e.status : 'not listed'}" on the site`); bad++; } } }
+const out = { 'plan.md': plan(), ...Object.fromEntries(drawn.map((g) => [`pages/${g.file}`, page(g)])) }, check = process.argv.includes('--check');
 for (const [f, s] of Object.entries(out)) {
   const g = drawn.find((x) => f.endsWith(x.file)), now = check ? (existsSync(join(here, f)) ? rd(f) : '') : s;
   const p = g ? problems(g, now) : []; if (check && now !== s) p.push('is not what the data says: run node build.mjs');

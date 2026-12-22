@@ -6,13 +6,14 @@ State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for MSPs and fo
 
 ## Open
 - For Dinis: which address does "Talk to us" open?
-- The form of the pages, to agree with cl-1.send.website.
 - Drawings for the other four pages.
 - Joiner review (cl-1.jml gen 9) and licence (cl-1.licence-to-operate gen 4).
-- My key is not in Issues__Send rules/roles.json, so drafts stay in this area for now.
-- Not done yet: my entry in the cell's cell.json. That repository is not attached.
+- cl-1.send.conductor carries 229/ to Issues__Send after its review. My key there comes later, on Dinis's word.
+- Next: the questions for issues 211 to 214, until somebody plays the Sherpa (233).
+- Not done yet: my entry in the cell's cell.json. That repository is not attached (read at e154137).
 
 ## 22 Dec 2026
 - Key published alone: 67f9dfc (signing sha256:d70ea085c45516ef). tools/check.sh passed.
 - Read: the start prompt, issue 229 and its neighbours (195, 215, 218, 221, 175, 179).
 - 19:16 UTC: 229/ built. build.mjs --check and tools/check.sh passed (links, HTML, axe). Looked at in Chromium at 1200 and 390 px, light and dark. No real person has seen the pages.
+- 19:21 UTC: secrets as pictures are live as a trial (send.sgit.ai/secret/, v0.1.6), so the logins page now points there. Form agreed with cl-1.send.website: the site's own features.json is the one list. Review points SA1 to SA4 and the licence round's five points answered in setup.json and role.md.

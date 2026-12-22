@@ -32,7 +32,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 - **For:** Freelancers, small web agencies, and the person who does IT for everybody else
 - **Message:** Stop leaving passwords in chats
 - **Under it:** Put the password inside a picture. Send the picture in the chat you already use, and say the words that open it on a call.
-- **Said in the first screen:** This is a first version to try. Please use a made-up secret: our own security review is not done.
+- **Said in the first screen:** This is a trial. Please use a made-up secret: our own security review is not done.
 - **The one button:** Try it with a made-up secret
 
 **The infographic: Handing over a website, step by step.** You built a site for a client. Now they need the login.
@@ -46,7 +46,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| A secret inside a picture (trial)<br>Words that open it (trial)<br>An end date for a picture (trial)<br>Nobody has to join | Pictures on send.sgit.ai ([164](https://github.com/SovereignWebsite/Issues__Send/issues/164))<br>Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
+| A secret inside a picture (trial)<br>Words that open it (trial)<br>An end date for a picture (trial)<br>Nobody has to join | More pictures to choose from ([167](https://github.com/SovereignWebsite/Issues__Send/issues/167))<br>Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
 
 ## 3. People who work with AI agents `/for/ai-agents/`
 
@@ -92,7 +92,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| The code is open<br>A list of what is missing<br>Send a file, locked first<br>Files with an end | Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173))<br>Pictures on send.sgit.ai ([164](https://github.com/SovereignWebsite/Issues__Send/issues/164)) |
+| The code is open<br>A list of what is missing<br>A secret inside a picture (trial)<br>Send a file, locked first<br>Files with an end | Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
 
 ## 5. Companies that want it under their own name `/your-own-version/`
 

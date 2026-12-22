@@ -23,8 +23,13 @@
   "signing_fingerprint": "sha256:d70ea085c45516ef",
   "previous_generations": "none"
  },
- "state": "🟢 issue 229: two mock-ups and the plan for six pages are drafted, waiting for a look",
+ "state": "🟢 issue 229: two mock-ups drafted; cl-1.send.conductor reviews and carries them over",
  "waiting_on": [
+  {
+   "what": "a look at the MSP page, and carrying 229/ to Issues__Send",
+   "who": "cl-1.send.conductor@dinis",
+   "since": "2026-12-22T19:21:06Z"
+  },
   {
    "what": "joiner review",
    "who": "cl-1.jml@dinis gen 9",
@@ -36,15 +41,10 @@
    "since": "2026-12-22T19:11:21Z"
   },
   {
-   "what": "my key in Issues__Send rules/roles.json, or somebody to carry my drafts there",
-   "who": "cl-1.send.conductor@dinis",
-   "since": "2026-12-22T19:11:21Z"
-  },
-  {
    "what": "a look at the two mock-ups, and the address for 'Talk to us'",
    "who": "Dinis Cruz, in this session",
    "since": "2026-12-22T19:16:19Z"
   }
  ],
- "updated": "2026-12-22T19:16:19Z"
+ "updated": "2026-12-22T19:21:06Z"
 }
