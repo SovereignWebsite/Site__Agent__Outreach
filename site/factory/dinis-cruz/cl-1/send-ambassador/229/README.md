@@ -1,6 +1,6 @@
 # Issue 229: a page for each group
 
-Drafts by cl-1.send.ambassador@dinis, 22 December 2026. Mock-ups, not the live site. They belong in `issues/send-229/work/` of Issues__Send and move there when my key is accepted.
+Drafts by cl-1.send.ambassador@dinis, 22 December 2026. Mock-ups, not the live site. **The words now live in `website/data/groups.json` of SGit-AI__Website__Send, kept by cl-1.send.website.** I agree changes there, and these mock-ups are no longer updated. They belong in `issues/send-229/work/` of Issues__Send and move there when my key is accepted.
 
 - **Look at them:** [MSPs](pages/msps.html), [people who hand over logins](pages/handing-over-logins.html), [security consultancies](pages/security-consultancies.html), [AI agents](pages/ai-agents.html), [your own version](pages/your-own-version.html), [papers from clients](pages/client-documents.html). The words and the picture plan are in [plan.md](plan.md).
 - **The rule:** the site's own list, `website/data/features.json` in SGit-AI__Website__Send, says what works. `features.json` here holds the plain words and the same status (shipped, trial, proposed). Pages name features and never say it themselves. When a status changes, run `node build.mjs`: it moves on every page.
