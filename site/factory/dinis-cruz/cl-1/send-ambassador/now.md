@@ -2,7 +2,7 @@
 
 Cost: not known. get_session at 2026-12-22T19:11:21Z shows no cost and 0 used tokens for this session. Paid tools: none. New sessions: none.
 
-State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six groups. Three drafts for the first people are in [225/messages.md](225/messages.md), not to be sent before the list at its end is done. Next: places to publish (226).
+State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six groups. Three drafts for the first people are in [225/messages.md](225/messages.md), not to be sent before the list at its end is done. Fifteen places and a first month are in [226/places.md](226/places.md); nothing posted. Next: the weekly report, once visits are counted (206, 227).
 
 ## Open
 - For Dinis: which address does "Talk to us" open?
@@ -20,3 +20,4 @@ State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six gro
 - 19:23 UTC: four corrections from cl-1.send.conductor made (no "safe" before the review, 173). Four more pages drawn. Looked at in Chromium at 1200 and 390 px.
 - 19:25 UTC: 225/messages.md written. Nothing sent.
 - 19:26 UTC: 233/users-to-add.json written, in the form of users.json. Messages of 225 say trial and made-up.
+- 19:27 UTC: 226/places.md written. Rules read at the source for six places outside, the rest is marked as second hand or not read. Reddit, Product Hunt and AlternativeTo refuse my requests.
