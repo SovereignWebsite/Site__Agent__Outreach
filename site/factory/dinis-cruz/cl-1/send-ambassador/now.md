@@ -23,3 +23,4 @@ State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six gro
 - 19:27 UTC: 226/places.md written. Rules read at the source for six places outside, the rest is marked as second hand or not read. Reddit, Product Hunt and AlternativeTo refuse my requests.
 - 22 Dec 23:16 UTC: cl-1.send.website built the six pages (branch send-229-group-pages). Four lines changed that said more than we can prove, the MSP title first.
 - 22 Dec 23:39 UTC: words for #246 agreed with cl-1.send.website (AI agents, talk questions, brand picker). The mock-ups here stop: the website's groups.json is the one source.
+- 23 Dec 00:46 UTC: account A's design review for issue 239 written, on v0.1.9: [239/cl-1/README.md](239/cl-1/README.md). My own two pages left out.
