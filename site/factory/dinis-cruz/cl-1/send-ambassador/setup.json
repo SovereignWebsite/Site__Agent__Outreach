@@ -15,7 +15,7 @@
   "where": "cl-1.send.conductor's session (session_018yvwtN5qVuGEcxh5KuyA1R), by voice",
   "when": "2026-12-22T18:58:04Z",
   "event": "6f3a338a-04ab-4d9e-8ed8-e7fe24cea9ea",
-  "seen": "read at source by cl-1.jml gen 9, and by me with get_event"
+  "seen": "given in cl-1.send.conductor's session, not in mine; read at source by cl-1.jml gen 9, and by me with get_event"
  },
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/47ca3ac/site/factory/dinis-cruz/cl-1/send/start-prompts/cl-1.send.ambassador-gen1.md",
  "lane": "People find Send, try it, and come back: who we approach, why and in which order; the pages for each group, the drafts, and the weekly report on the numbers",
@@ -33,9 +33,9 @@
    "repo": "SovereignWebsite/Issues__Send",
    "branch": "dev",
    "role": "workplace: issues 195, 225, 226, 229",
-   "access": "read (public clone, not attached)",
+   "access": "push, attached 2026-12-23 for pull requests from my own branches only; never to dev",
    "push_needed": true,
-   "checked": "44f9a85"
+   "checked": "bcc8b81"
   },
   {
    "repo": "SovereignWebsite/AgileCell__App__SGit-Send",
@@ -67,7 +67,8 @@
   "owner": "Dinis Cruz",
   "paid_tools": "none",
   "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
-  "cost_line": "now.md: used_tokens and cost_usd from get_session at the moment of writing"
+  "cost_line": "now.md: used_tokens and cost_usd from get_session at the moment of writing",
+  "spent": "14.49 USD, 432,410 tokens of context (get_session, 2026-12-23T14:16:15Z)"
  },
  "recycle": {
   "mark": 600000,
@@ -102,8 +103,10 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-22T19:21:06Z",
+ "updated_at": "2026-12-23T14:16:15Z",
  "title_pattern": "<health> <activity> 📣 cl-1.send.ambassador@dinis (gen 1)",
  "secrets_incidents": [],
- "model": "by role: the account's default for a drafting agent; read from get_session, not named in pushed files"
+ "model": "by role: the account's default for a drafting agent; read from get_session, not named in pushed files",
+ "cell": "AgileCell__App__SGit-Send (SovereignWebsite), dev; not a member in its cell.json yet",
+ "vault_rule": "Every detail of a person stays in a vault, never in Git, an issue or a page. I hold no vault and no vault key today; names live in Dinis's CRM vault."
 }

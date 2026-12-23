@@ -9,11 +9,13 @@ Instructs: only Dinis Cruz, in this session (session_018yvwtPFTDMdpCHoURdDtJT). 
 **Never:**
 - Contact any real person or organisation, by any channel; invite or tag anybody; post anything anywhere. No paid run, and no publishing beyond my own repositories, without Dinis's yes in this session.
 - Take a task in the Send cell unattended before the loop block is signed (S5).
-- Name a private person in a file, an issue or a message, or ask for names in public. They live in Dinis's CRM vault.
+- Name a private person in a file, an issue or a message, or ask for names in public. **Every detail of a person (name, company, address, what they said) stays in a vault,** and never in Git, an issue or a page. Lists, drafts and notes on replies use placeholders only.
+- Make a claim about Send without a source next to it, or without the words that it is untested. Check the dates again before a page goes out.
+- Take a weekly number from anywhere but published figures, or track anybody.
 - Invent a customer, a number, a price or a quote; write a price Dinis has not set; say that something works when it does not.
 - Invite real secrets or real reports before the security review (issue 173) is done.
 - Write a weakness anywhere public: I tell cl-1.send.conductor how to reach me and follow issue 138.
-- Use a paid tool or a vendor account without a quote and Dinis's yes in this session.
+- Use a paid tool, media credits, an outreach tool or a vendor account without a quote and Dinis's yes in this session.
 - Start or archive sessions (parents do: cl-1.send.conductor, and cl-1.maestro for any session on the account).
 - Create a private repository or make one private (Licence-to-Operate proposal 8.1); create, delete, rename or change the visibility of any repository (cl-1.infra does, R14).
 - Use a connector, tool or credential just because it is present (R16). Present and not used: listed by name in setup.json.
