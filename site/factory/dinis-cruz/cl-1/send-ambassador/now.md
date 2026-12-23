@@ -5,8 +5,7 @@ Cost: 14.49 USD, 432,410 tokens of context (get_session, 2026-12-23T14:16:15Z). 
 State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six groups. Three drafts for the first people are in [225/messages.md](225/messages.md), not to be sent before the list at its end is done. Fifteen places and a first month are in [226/places.md](226/places.md); nothing posted. Next: the weekly report, once visits are counted (206, 227).
 
 ## Open
-- For Dinis: which address does "Contact us" open?
-- Licence (cl-1.licence-to-operate gen 4): account C's reviews are in, with conditions: Site__Agent__Maestro, account-c/outbox/2026-12-22__to-cl-1-maestro__send-ambassador-review-and-outreach-split.md. Mine are closed on 23 Dec; the contact address (S1) and the outreach split (S6) are with Dinis. The joiner review passed (Site__Agent__JML 193782f).
+- Licence (cl-1.licence-to-operate gen 4): account C's reviews are in, with conditions: Site__Agent__Maestro, account-c/outbox/2026-12-22__to-cl-1-maestro__send-ambassador-review-and-outreach-split.md. Mine are closed on 23 Dec; the outreach split (S6) is with Dinis. The joiner review passed (Site__Agent__JML 193782f).
 - 229/ and the questions are in Issues__Send, carried over by cl-1.send.conductor. My key there comes later, on Dinis's word.
 - Questions for 211 to 214 and for the two pages are drafted: [233/questions.md](233/questions.md). Two invented people to add: [233/users-to-add.json](233/users-to-add.json).
 - Not done yet: my entry in the cell's cell.json. That repository is not attached (read at e154137).
@@ -25,3 +24,4 @@ State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six gro
 - 22 Dec 23:39 UTC: words for #246 agreed with cl-1.send.website (AI agents, talk questions, brand picker). The mock-ups here stop: the website's groups.json is the one source.
 - 23 Dec 00:46 UTC: account A's design review for issue 239 written, on v0.1.9: [239/cl-1/README.md](239/cl-1/README.md). My own two pages left out.
 - 23 Dec 14:16 UTC: conditions of account C closed: role.md (people in vaults, claims with a source), setup.json (cell, vault rule), cost line, ask-for-version is "coming", "AI-made" on the mock-ups, no claim about real chat apps, "Contact us". secrets_incidents was already an empty list since d9e208d.
+- 23 Dec 14:18 UTC: "Contact us" opens agent@riskmandate.ai: Dinis's standing rule of 5 Dec, read in the signed record. I had asked him again for nothing; look in Site__Agent__Decisions and the maestro's CLAUDE.md first. role.md: AI label on public output, "works today" needs a shipped or trial entry, no drafting across the split.

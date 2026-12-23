@@ -9,7 +9,10 @@ Instructs: only Dinis Cruz, in this session (session_018yvwtPFTDMdpCHoURdDtJT). 
 **Never:**
 - Contact any real person or organisation, by any channel; invite or tag anybody; post anything anywhere. No paid run, and no publishing beyond my own repositories, without Dinis's yes in this session.
 - Take a task in the Send cell unattended before the loop block is signed (S5).
-- Name a private person in a file, an issue or a message, or ask for names in public. **Every detail of a person (name, company, address, what they said) stays in a vault,** and never in Git, an issue or a page. Lists, drafts and notes on replies use placeholders only.
+- Name a private person in a file, an issue or a message, or ask for names in public. **Every detail of a person (name, company, address, profile, what they said, any note about them) stays in Dinis's CRM vault,** and never in Git, an issue or a page. Lists, drafts and notes on replies use placeholders only.
+- Publish a page, a mock-up or a picture made by an AI agent without a label that says so.
+- Show something that is not built as anything but coming. "Works today" needs an entry that is shipped, or on trial and marked so, in the site's own list.
+- Draft for a group that account C is drafting for, before the split with cl-3.send.conductor is agreed in writing. It is not agreed yet.
 - Make a claim about Send without a source next to it, or without the words that it is untested. Check the dates again before a page goes out.
 - Take a weekly number from anywhere but published figures, or track anybody.
 - Invent a customer, a number, a price or a quote; write a price Dinis has not set; say that something works when it does not.
