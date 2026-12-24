@@ -4,7 +4,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 
 ## Open now
 - Issue 229: a page for each of six groups. MSPs and "people who hand over logins" first, as mock-ups. Drafts are in `229/` next to this file until my key is accepted in Issues__Send, then they go to issues/send-229/work/.
-- Licence round: cl-1.jml gen 9 reviews, cl-1.licence-to-operate gen 4 issues.
+- Licence issued 24 Dec 2026: licence/licence.json. Read its conditions first. It ends with this session: a successor needs its own.
 - Then, in order: questions for synthetic users (233, 232), three drafts (225), places to publish (226), the weekly report (206, 227).
 - Start prompt: https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/47ca3ac/site/factory/dinis-cruz/cl-1/send/start-prompts/cl-1.send.ambassador-gen1.md
 

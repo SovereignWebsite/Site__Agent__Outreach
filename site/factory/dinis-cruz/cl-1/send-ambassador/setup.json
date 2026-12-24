@@ -62,7 +62,7 @@
   "signing_fingerprint": "sha256:d70ea085c45516ef",
   "previous_generations": "none"
  },
- "title": "🟢 ⏳ 📣 cl-1.send.ambassador@dinis (gen 1)",
+ "title": "🟢 ⏳ 📣 🪪 cl-1.send.ambassador@dinis (gen 1)",
  "wake": "none: on demand, by Dinis or my conductor",
  "budget": {
   "owner": "Dinis Cruz",
@@ -82,9 +82,10 @@
   "successor_started_by": "cl-1.send.conductor@dinis"
  },
  "licence": {
-  "file": "",
-  "commit": "",
-  "state": "round open (Site__Agent__Licence-to-Operate cd194f7)"
+  "file": "licence/licence.json",
+  "link": "https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-1/send-ambassador/licence/licence.json",
+  "commit": "SovereignWebsite/Site__Agent__Maestro__Claude__1 a942edb",
+  "state": "issued 2026-12-24T10:27Z by cl-1.maestro, with conditions; valid until the end of this session"
  },
  "credentials_used": {
   "used": [
@@ -104,7 +105,7 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-23T14:21:41Z",
+ "updated_at": "2026-12-24T10:30:56Z",
  "title_pattern": "<health> <activity> 📣 cl-1.send.ambassador@dinis (gen 1)",
  "secrets_incidents": [],
  "model": "by role: the account's default for a drafting agent; read from get_session, not named in pushed files",

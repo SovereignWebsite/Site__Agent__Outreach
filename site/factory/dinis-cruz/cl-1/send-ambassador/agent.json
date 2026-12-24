@@ -26,15 +26,11 @@
  "state": "🟢 ⏳ 229, 233, 225 and 226 drafted; waiting for Dinis and for visits to be counted",
  "waiting_on": [
   {
-   "what": "licence",
-   "who": "cl-1.licence-to-operate@dinis gen 4",
-   "since": "2026-12-22T19:11:21Z"
-  },
-  {
-   "what": "a look at the group pages, and the outreach split with account C (S6)",
+   "what": "the outreach split with account C (licence condition S6); your own version, an offer or a plan; a yes for three pages to go live; least access (S7)",
    "who": "Dinis Cruz, in this session",
-   "since": "2026-12-22T19:16:19Z"
+   "since": "2026-12-23T14:20:00Z"
   }
  ],
- "updated": "2026-12-23T14:18:54Z"
+ "updated": "2026-12-24T10:30:56Z",
+ "licence": "https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-1/send-ambassador/licence/licence.json"
 }
