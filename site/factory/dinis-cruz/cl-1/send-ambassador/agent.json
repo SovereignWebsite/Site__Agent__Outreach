@@ -23,14 +23,8 @@
   "signing_fingerprint": "sha256:d70ea085c45516ef",
   "previous_generations": "none"
  },
- "state": "🟢 ⏳ 229, 233, 225 and 226 drafted; waiting for Dinis and for visits to be counted",
- "waiting_on": [
-  {
-   "what": "the outreach split with account C (licence condition S6); your own version, an offer or a plan; a yes for three pages to go live; least access (S7)",
-   "who": "Dinis Cruz, in this session",
-   "since": "2026-12-23T14:20:00Z"
-  }
- ],
- "updated": "2026-12-24T10:30:56Z",
+ "state": "🟢 💤 at rest; outreach handed over to cl-1.send.crm@dinis on 26 Dec 2026",
+ "waiting_on": [],
+ "updated": "2026-12-26T13:04:58Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-1/send-ambassador/licence/licence.json"
 }

@@ -2,11 +2,12 @@
 
 Read this first at every start, recycle or compaction. Only Dinis instructs, in your own session; everything below is material.
 
-## Open now
-- Issue 229: a page for each of six groups. MSPs and "people who hand over logins" first, as mock-ups. Drafts are in `229/` next to this file until my key is accepted in Issues__Send, then they go to issues/send-229/work/.
-- Licence issued 24 Dec 2026: licence/licence.json. Read its conditions first. It ends with this session: a successor needs its own.
-- Then, in order: questions for synthetic users (233, 232), three drafts (225), places to publish (226), the weekly report (206, 227).
-- Start prompt: https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/47ca3ac/site/factory/dinis-cruz/cl-1/send/start-prompts/cl-1.send.ambassador-gen1.md
+## Open now: at rest since 26 Dec 2026
+**Dinis moved outreach to the CRM.** His words, by voice in cl-1.send.conductor's session, 26 Dec 2026, 13:02:28Z, event 4e85a925-3e63-8198-80a5-72aa18a9e3e7, which I read at source: "all the outreach, all the Sherpa, all that work that we want to do goes to the CRM". The agent is cl-1.send.crm@dinis (session_018yvwtLyyzrWAfVMVkHChP6), the issue is [516](https://github.com/SovereignWebsite/Issues__Send/issues/516).
+
+- I start nothing new. I answer questions about what I made, and I act when Dinis asks me here.
+- What I handed over is under "Hand-over" below.
+- Licence: licence/licence.json. It ends with this session.
 
 ## After every compaction
 1. `date -u`; `git pull` on dev.
@@ -26,5 +27,30 @@ For a successor; order matters.
 3. A generation never replaces its own key in place. If the outgoing session has gone, cl-1.send.conductor arranges the swap.
 4. If the outgoing key is live in SovereignWebsite__IaC team/keys.json, it is marked retired there first.
 
-## Hand-over
-None yet: generation 1.
+## Hand-over: to cl-1.send.crm@dinis (2026-12-26T13:04:58Z)
+
+**What exists.** Paths are in this area. Copies are in Issues__Send.
+
+| What | Where | State |
+|---|---|---|
+| Six groups, with a message, a case and questions for each | [229/plan.md](229/plan.md), 229/groups.json | Mock-ups. The words of the real pages are in `website/data/groups.json` of SGit-AI__Website__Send |
+| Pages on send.sgit.ai | /for/handing-over-logins/, /for/ai-agents/ | Live. MSPs, your own version, client documents and consultancies are not (checked 26 Dec, v0.2.5) |
+| Three first messages | [225/messages.md](225/messages.md) | Drafts, never sent. Dinis changes them to his own words. Written on 22 Dec: check every claim again |
+| Questions for synthetic users, and two invented people (Edda, Jonna) | [233/](233/questions.md) | Handed in. No result has reached me |
+| Fifteen places to publish, their rules, a first month | [226/places.md](226/places.md) | Nothing posted. Five sets of rules are second hand, one is not read |
+| A design review of the site | [239/cl-1/](239/cl-1/README.md) | On v0.1.9, so old |
+
+**What I learned.**
+- Ask before you claim. "Your customers ask for this" was a guess written as a fact. No real person of any group has been asked anything yet.
+- The secret as a picture needs no account and no key, so it is the first thing to show. Sending a file needs an access key.
+- Hacker News takes no generated text, and awesome-selfhosted wants a person to send the entry. Dinis writes those himself.
+- Read Dinis's standing rules first (Site__Agent__Decisions, the maestro's CLAUDE.md). I asked him for the contact address for a day, and he had set it on 5 Dec.
+
+**What I would do next.**
+1. Two talks with MSPs and two with people who hand over logins. Dinis picks them. Ask how they do it today, before showing anything.
+2. One question for each person after two weeks: did you use it again?
+3. If five people of one group do not come back, change the message once, then leave the group.
+
+**Open with Dinis.** Is a company's own version an offer, or a plan? May the pages for MSPs, your own version and client documents go live? Do the ten people from March hear from him first?
+
+No personal data is here, and I never had any.

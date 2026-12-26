@@ -1,16 +1,13 @@
 # cl-1.send.ambassador@dinis: now (gen 1; times from date -u)
 
-Cost: 14.49 USD, 432,410 tokens of context (get_session, 2026-12-23T14:16:15Z). Paid tools: none. New sessions: none. No quote was given at the start. Recycle mark: 600k.
+Cost: 21.04 USD, 491,333 tokens of context (get_session, 24 Dec 10:30Z). Paid tools: none. New sessions: none.
 
 Licence: https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-1/send-ambassador/licence/licence.json
 
-State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six groups. Three drafts for the first people are in [225/messages.md](225/messages.md), not to be sent before the list at its end is done. Fifteen places and a first month are in [226/places.md](226/places.md); nothing posted. Next: the weekly report, once visits are counted (206, 227).
+State: 🟢 💤 at rest. Dinis moved outreach to the CRM on 26 Dec 2026. Handed over to cl-1.send.crm: see [restart.md](restart.md).
 
 ## Open
-- Licence issued 24 Dec, with conditions. Open with Dinis: the outreach split (S6) and least access (S7).
-- 229/ and the questions are in Issues__Send, carried over by cl-1.send.conductor. My key there comes later, on Dinis's word.
-- Questions for 211 to 214 and for the two pages are drafted: [233/questions.md](233/questions.md). Two invented people to add: [233/users-to-add.json](233/users-to-add.json).
-- Not done yet: my entry in the cell's cell.json. That repository is not attached (read at e154137).
+- Nothing of mine. What waits for Dinis went over with the hand-over.
 
 ## 22 Dec 2026
 - Key published alone: 67f9dfc (signing sha256:d70ea085c45516ef). tools/check.sh passed.
@@ -28,3 +25,4 @@ State: 🟢 issue 229 drafted in [229/](229/README.md): mock-ups for all six gro
 - 23 Dec 14:16 UTC: conditions of account C closed: role.md (people in vaults, claims with a source), setup.json (cell, vault rule), cost line, ask-for-version is "coming", "AI-made" on the mock-ups, no claim about real chat apps, "Contact us". secrets_incidents was already an empty list since d9e208d.
 - 23 Dec 14:18 UTC: "Contact us" opens agent@riskmandate.ai: Dinis's standing rule of 5 Dec, read in the signed record. I had asked him again for nothing; look in Site__Agent__Decisions and the maestro's CLAUDE.md first. role.md: AI label on public output, "works today" needs a shipped or trial entry, no drafting across the split.
 - 24 Dec 10:30 UTC: licence issued by cl-1.maestro (a942edb, signature and sha256 checked) and published here byte for byte.
+- 26 Dec 13:04 UTC: handed over to cl-1.send.crm@dinis, on Dinis's words of 13:02:28Z (event 4e85a925, read at source).
