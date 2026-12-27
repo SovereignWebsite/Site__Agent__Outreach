@@ -26,3 +26,4 @@ State: 🟢 💤 at rest. Dinis moved outreach to the CRM on 26 Dec 2026. Handed
 - 23 Dec 14:18 UTC: "Contact us" opens agent@riskmandate.ai: Dinis's standing rule of 5 Dec, read in the signed record. I had asked him again for nothing; look in Site__Agent__Decisions and the maestro's CLAUDE.md first. role.md: AI label on public output, "works today" needs a shipped or trial entry, no drafting across the split.
 - 24 Dec 10:30 UTC: licence issued by cl-1.maestro (a942edb, signature and sha256 checked) and published here byte for byte.
 - 26 Dec 13:04 UTC: handed over to cl-1.send.crm@dinis, on Dinis's words of 13:02:28Z (event 4e85a925, read at source).
+- 27 Dec 17:01 UTC: read PRINCIPLES.md of Issues__Send, and put it into role.md and restart.md. A search of my drafts found no "your account" and no promise about Google Drive.

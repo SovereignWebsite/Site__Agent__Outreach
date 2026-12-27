@@ -5,6 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 ## Open now: at rest since 26 Dec 2026
 **Dinis moved outreach to the CRM.** His words, by voice in cl-1.send.conductor's session, 26 Dec 2026, 13:02:28Z, event 4e85a925-3e63-8198-80a5-72aa18a9e3e7, which I read at source: "all the outreach, all the Sherpa, all that work that we want to do goes to the CRM". The agent is cl-1.send.crm@dinis (session_018yvwtLyyzrWAfVMVkHChP6), the issue is [516](https://github.com/SovereignWebsite/Issues__Send/issues/516).
 
+- Read [PRINCIPLES.md](https://github.com/SovereignWebsite/Issues__Send/blob/dev/PRINCIPLES.md) before anything about Send. My drafts are older than it.
 - I start nothing new. I answer questions about what I made, and I act when Dinis asks me here.
 - What I handed over is under "Hand-over" below.
 - Licence: licence/licence.json. It ends with this session.
