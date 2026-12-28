@@ -100,7 +100,7 @@ index 4137f13..63b2085 100644
    'security-report': (l) => step(l, `${report(76, 34, -4, .98)}${cells(196, 46, 9, 10, 12, 9, SQ, .1)}${lock(228, 82, 1.2)}`),
    'give-access': (l) => step(l, `<g transform="rotate(-4 130 100)"><path fill="#0B2836" d="M62 34h136a10 10 0 0 1 10 10v22a9 9 0 0 0 0 18v62a10 10 0 0 1-10 10H62a10 10 0 0 1-10-10V84a9 9 0 0 0 0-18V44a10 10 0 0 1 10-10z"/><path d="M66 75h128" stroke="${P}" stroke-width="2" stroke-dasharray="5 6" opacity=".6"/><text x="68" y="60" font-size="15" font-weight="800" fill="${P}">Access key</text>${key(72, 98, 1.75)}</g>${arrow(224, 104, 24)}${person(300, 180, P, 2.2)}`),
 diff --git a/website/assets/product.css b/website/assets/product.css
-index 7f0a7bc..1208a99 100644
+index 7f0a7bc..87ca709 100644
 --- a/website/assets/product.css
 +++ b/website/assets/product.css
 @@ -125,7 +125,7 @@
@@ -112,6 +112,15 @@ index 7f0a7bc..1208a99 100644
  .h-steps{counter-reset:s}@media(min-width:620px){.h-steps:has(>li:nth-child(4)){grid-template-columns:1fr 1fr}}@media(min-width:1040px){.h-steps:has(>li:nth-child(4)){grid-template-columns:repeat(4,1fr);gap:22px}}
  .h-steps li{position:relative}.h-steps h3{display:flex;gap:10px;align-items:baseline}
  .g-pair{display:grid;gap:40px;align-items:center}.g-pair>svg{max-width:440px;margin:0 auto}.g-pair__w{display:grid;gap:18px}
+@@ -134,7 +134,7 @@
+ .g-chats{display:grid;gap:28px;align-items:start}@media(min-width:820px){.g-chats{grid-template-columns:1fr 1fr}}
+ .g-chat{border-radius:26px;padding:22px;background:var(--sg-panel);border:1px solid var(--sg-border);box-shadow:var(--sg-lift);display:grid;gap:12px;align-content:start}
+ .g-chat h3{margin-bottom:4px}.g-chat time{color:var(--sg-text-muted);font-size:.92rem;text-align:center;display:block}
+-.g-msg{background:var(--sg-tint);color:var(--sg-text-heading);border-radius:18px 18px 18px 4px;padding:12px 16px;max-width:88%}.g-msg--me{justify-self:end;border-radius:18px 18px 4px 18px}
++.g-msg{overflow-wrap:anywhere;background:var(--sg-tint);color:var(--sg-text-heading);border-radius:18px 18px 18px 4px;padding:12px 16px;max-width:88%}.g-msg--me{justify-self:end;border-radius:18px 18px 4px 18px}
+ .g-msg code{font:700 1.02rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;display:block}.g-msg--open{background:#FBE3DC;color:#4A1410}
+ .g-msg svg{max-width:190px;margin-bottom:10px}
+ .g-after{border-top:2px dashed var(--sg-border);padding-top:14px;margin-top:4px;color:var(--sg-text)}.g-after b{color:var(--sg-text-heading)}
 diff --git a/website/data/groups.json b/website/data/groups.json
 index 936d407..7287fdd 100644
 --- a/website/data/groups.json

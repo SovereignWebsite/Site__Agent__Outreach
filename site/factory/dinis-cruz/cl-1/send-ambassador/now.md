@@ -37,3 +37,4 @@ State: 🟢 💤 at rest. Dinis moved outreach to the CRM on 26 Dec 2026. Handed
 - 28 Dec 16:20 UTC: this session compacted. Reread restart.md, now.md, setup.json, role.md.
 - 28 Dec 16:24 UTC: MSP patch: the browser tests lang:list, lang:way, home:look, home:home, home:size and lang_home:all pass, one at a time. The one failure of lang:way came while several ran at once.
 - 28 Dec 16:24 UTC: 229/logins-live.patch made on send-241-join 29a2d9b: the logins page in clear text, two halves, new drawings, Portuguese. Gate passed, axe clean at 390 and 1280 px in both languages. The pages of /use-cases/ keep their drawings: "Send a password to somebody" there, and the home page, still speak of words on a call.
+- 28 Dec 16:36 UTC: logins patch corrected: with doubled text at 390 px the address in the chat was too wide (home:size found it); it wraps now, and home:size passes. lang:list fails on send-241-join 29a2d9b without the patch too, in the same three tests.
