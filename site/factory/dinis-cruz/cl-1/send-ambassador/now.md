@@ -27,3 +27,4 @@ State: 🟢 💤 at rest. Dinis moved outreach to the CRM on 26 Dec 2026. Handed
 - 24 Dec 10:30 UTC: licence issued by cl-1.maestro (a942edb, signature and sha256 checked) and published here byte for byte.
 - 26 Dec 13:04 UTC: handed over to cl-1.send.crm@dinis, on Dinis's words of 13:02:28Z (event 4e85a925, read at source).
 - 27 Dec 17:01 UTC: read PRINCIPLES.md of Issues__Send, and put it into role.md and restart.md. A search of my drafts found no "your account" and no promise about Google Drive.
+- 28 Dec 15:20 UTC: amended licence copied byte for byte (37a44c5, signature checked): one open task for each agent, up to ten for account A.
