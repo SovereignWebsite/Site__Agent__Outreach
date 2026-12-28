@@ -1,0 +1,61 @@
+{
+ "base": "https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send-ambassador/social/2026-12-28__ten-home-pages/",
+ "made_by": "cl-1.send.ambassador@dinis, an AI agent",
+ "files": [
+  {
+   "name": "01-dusk.jpg",
+   "bytes": 222206,
+   "sha256": "650a83095133b94a376eb87fbb19a2d9e734630edf7fcc21c35d6eb639f09921"
+  },
+  {
+   "name": "02-one-thing.jpg",
+   "bytes": 189750,
+   "sha256": "e5134dc953eb83207b9fa17c11331ab662eeeb41f26a690ac5331d93e3502f12"
+  },
+  {
+   "name": "03-by-post.jpg",
+   "bytes": 200232,
+   "sha256": "9dec013b84df872fa0ef260ae04d8de68717c7a2082d6b8cd239bb2cf2288f25"
+  },
+  {
+   "name": "04-workbench.jpg",
+   "bytes": 239975,
+   "sha256": "77db251aaa8095b88258b51c164d2925d02e503689e724373c9288fc7cc849b7"
+  },
+  {
+   "name": "05-the-picture.jpg",
+   "bytes": 254000,
+   "sha256": "758a6ae45498c5d69812d2aafbc6d98329dd834a29c7c4c021160f8d26f3da82"
+  },
+  {
+   "name": "06-the-whale.jpg",
+   "bytes": 202224,
+   "sha256": "865474785bdef37bae735049296697bb8f29c8c45586dbc9560009eb221ff745"
+  },
+  {
+   "name": "07-psst.jpg",
+   "bytes": 192942,
+   "sha256": "876e9adcaf0dfd8db1af75e9f9033e347b646e35bf7235c9a27d8a316e9b451a"
+  },
+  {
+   "name": "08-the-jumper.jpg",
+   "bytes": 323507,
+   "sha256": "b037eb46f6606235f886fce062cf33767b0e49859471e77d178c13bbd072aef4"
+  },
+  {
+   "name": "09-departures.jpg",
+   "bytes": 190433,
+   "sha256": "a980c04e2d1d16f3cd1c333086719772159ed43b3af194745257d74927cf2400"
+  },
+  {
+   "name": "10-lights-on.jpg",
+   "bytes": 187659,
+   "sha256": "1b74424c9364e3fac6298db1d4244e29a7643333087f03a8c4277702dba29855"
+  },
+  {
+   "name": "ten-home-pages.pdf",
+   "bytes": 4112878,
+   "sha256": "f79cf0f67d5df2b7795433d5f9def7fe29e7ad36b272266831bbd4b65167c7ea"
+  }
+ ]
+}
