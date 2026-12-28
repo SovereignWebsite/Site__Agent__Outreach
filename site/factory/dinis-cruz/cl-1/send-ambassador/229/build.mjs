@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { STEPS, BRANDS, tree, brandCard, secretCard, reportCard, handOver, trayCard } from './parts/draw.mjs';
+import { STEPS, BRANDS, tree, brandCard, secretCard, halfCard, reportCard, handOver, trayCard } from './parts/draw.mjs';
 const here = dirname(fileURLToPath(import.meta.url)), rd = (f) => readFileSync(join(here, f), 'utf8');
 const { features, states, checked } = JSON.parse(rd('features.json')), { groups, contact } = JSON.parse(rd('groups.json'));
 const BASE = 'https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send-ambassador/229/pages/';
@@ -25,7 +25,7 @@ function side(g, col) {
   });
 }
 function split(g) { const all = [...side(g, 'today'), ...side(g, 'coming')]; return { now: all.filter((f) => f.status !== 'proposed'), next: all.filter((f) => f.status === 'proposed') }; }
-const item = (f) => `<li data-feature="${f.id}" data-state="${f.status}"><b>${esc(f.title)}</b>${f.status === 'trial' ? '<span class="tag">trial: made-up secrets only</span>' : ''}<p>${esc(f.text)}</p>${f.status === 'proposed' ? (f.issue ? `<a class="link" href="${issue(f.issue)}">Follow the work<span class="vh"> on: ${esc(f.title)}</span></a>` : '') : (f.see ? `<a class="link" href="${f.see}">See it<span class="vh">: ${esc(f.title)}</span></a>` : '')}</li>`;
+const item = (f) => `<li data-feature="${f.id}" data-state="${f.status}"><b>${esc(f.title)}</b>${f.status === 'trial' ? '<span class="tag">trial</span>' : ''}<p>${esc(f.text)}</p>${f.status === 'proposed' ? (f.issue ? `<a class="link" href="${issue(f.issue)}">Follow the work<span class="vh"> on: ${esc(f.title)}</span></a>` : '') : (f.see ? `<a class="link" href="${f.see}">See it<span class="vh">: ${esc(f.title)}</span></a>` : '')}</li>`;
 const href = (g) => g.button.to === 'talk' ? (contact.talk ? `mailto:${contact.talk}?subject=${encodeURIComponent('Send: ' + g.name)}` : '#talk') : g.button.to;
 const btn = (g) => `<a class="btn" href="${href(g)}">${esc(g.button.text)}</a>`;
 
@@ -37,15 +37,15 @@ const HERO = {
   msps: () => brandbox('marram'),
   'own-version': () => brandbox('ferncombe'),
   consultancies: reportCard, agents: handOver, professionals: trayCard,
-  logins: () => `<div>${secretCard()}<div class="say">And say this on a call: <b>maple river candle orbit velvet stone</b></div></div>`,
+  logins: () => `<div class="halves">${halfCard('data')}${halfCard('key')}</div>`,
 };
 const section = (block, title, lead, body) => `<section class="sec sec--soft" data-block="${block}"><div class="wrap"><div class="sec__head"><h2>${title}</h2><p class="lead">${lead}</p></div>${body}</div></section>`;
 const EXTRA = {
   msps: () => `<section class="sec sec--soft" data-block="send-pair"><div class="wrap pair">${tree()}<div class="pair__w"><h2>You look after the customers. This goes with it</h2><p class="lead">You put it in place once. Each customer uses it with its own clients, and everybody sees your name.</p>
 <h3>Who looks after it? You choose</h3><ul class="fork"><li><b>You do</b>You have the code, and you run it. You owe us nothing, not even a message.</li><li><b>We do it with you</b>Not on offer yet. We plan to make the changes you ask for, and to keep your version up to date.</li></ul></div></div></section>`,
-  logins: () => `<section class="sec sec--soft" data-block="send-chats"><div class="wrap"><div class="sec__head"><h2>The same login, twice</h2><p class="lead">A made-up client, a made-up login. This is how it works on send.sgit.ai, as a trial. Look at what is still there three months later.</p></div><div class="chats">
+  logins: () => `<section class="sec sec--soft" data-block="send-chats"><div class="wrap"><div class="sec__head"><h2>The same login, twice</h2><p class="lead">A made-up client, a made-up login. This is how it works on send.sgit.ai. Look at what is still there three months later.</p></div><div class="chats">
 <div class="chat"><h3>In clear text</h3><time datetime="2026-09-21">Monday, 21 September</time><p class="msg msg--me msg--open">Your new site is ready! Here is the login: <code>maren</code><code>Harbour-Blue-42</code></p><p class="msg">Lovely, thank you</p><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>It is still there, in clear text.</b> Anyone who opens this chat can read it: on a lost phone, on a shared computer, in a backup.</p></div>
-<div class="chat"><h3>Encrypted, in a picture</h3><time datetime="2026-09-21">Monday, 21 September</time><div class="msg msg--me">${secretCard('')}Your new site is ready! Open this picture at send.sgit.ai. I will call you with the words.</div><p class="call"><b>On the phone</b>"maple river candle orbit velvet stone"</p><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>A picture is still there.</b> Without the words, it does not show the login. After the end date, our page refuses to open it at all.</p></div>
+<div class="chat"><h3>Encrypted, in two halves</h3><time datetime="2026-09-21">Monday, 21 September</time><div class="msg msg--me">${halfCard('data')}Your new site is ready! Here is one half of the login. The other half is in your email. Open both at send.sgit.ai/open/</div><div class="call"><b>In an email, the key</b>${halfCard('key')}</div><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>One half is still there.</b> Alone, it opens nothing. After the end date, our page refuses to open the pair at all.</p></div>
 </div><p class="checked"><b>One habit to keep:</b> ask your client to change the password after the first login. Then the old one is worth nothing, wherever it is.</p></div></section>`,
   consultancies: () => section('send-check', 'What we say, and where you can check it', 'Do not take our word for it. Here is where to look.', `<ul class="claims">${[
     ['The server never gets the key', 'It is in the part of the link after the #, or it goes by another road. The server stores what your browser locked.', 'What the server sees', 'https://send.sgit.ai/learn/security/'],

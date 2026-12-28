@@ -23,7 +23,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| The code is open<br>Your own server<br>Send a file, locked first<br>Files with an end<br>Nobody has to join | We do the changes for you ([116](https://github.com/SovereignWebsite/Issues__Send/issues/116))<br>Your brand in one file ([139](https://github.com/SovereignWebsite/Issues__Send/issues/139))<br>A drop folder with a brand ([119](https://github.com/SovereignWebsite/Issues__Send/issues/119))<br>Examples to click ([117](https://github.com/SovereignWebsite/Issues__Send/issues/117))<br>We keep it up to date ([149](https://github.com/SovereignWebsite/Issues__Send/issues/149)) |
+| The code is open<br>Your own server<br>Send a file, encrypted first<br>Files with an end<br>Nobody has to join | We do the changes for you ([116](https://github.com/SovereignWebsite/Issues__Send/issues/116))<br>Your brand in one file ([139](https://github.com/SovereignWebsite/Issues__Send/issues/139))<br>A drop folder with a brand ([119](https://github.com/SovereignWebsite/Issues__Send/issues/119))<br>Examples to click ([117](https://github.com/SovereignWebsite/Issues__Send/issues/117))<br>We keep it up to date ([149](https://github.com/SovereignWebsite/Issues__Send/issues/149)) |
 
 ## 2. People who hand over logins `/for/handing-over-logins/`
 
@@ -31,22 +31,22 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 - **For:** Freelancers, small web agencies, and the person who does IT for everybody else
 - **Message:** Stop sending passwords in clear text
-- **Under it:** Typed into a chat or an email, a password can be read by everybody who opens it, for as long as it is there. Encrypt it into a picture instead, and say the words that open it on a call.
-- **Said in the first screen:** This is a trial. Please use a made-up secret: our own security review is not done.
-- **The one button:** Try it with a made-up secret
+- **Under it:** Typed into a chat or an email, a password can be read by everybody who opens it, for as long as it is there. Encrypt it into a picture instead: for one person, with their public key, or in two halves that go two ways.
+- **Said in the first screen:** It is free. You need no account and no access key.
+- **The one button:** Put a login in a picture
 
 **The infographic: Handing over a website, step by step.** You built a site for a client. Now they need the login.
 
 | Step | What it says | What the picture shows |
 |---|---|---|
-| 1. Type the login | It is locked in your browser. Nothing is sent to us. | A field with a password in dots, and a lock |
-| 2. Get a picture | The locked login is in the coloured strip under the landscape. | The card, with its strip of coloured squares |
-| 3. Send one, say the other | The picture goes in the chat. The words go by phone. | Two roads: the card in a chat, and six words on a phone |
-| 4. They open it | Your client drops the picture on the page, types the words, and reads the login. No account. | The card on the page, and the login readable next to it |
+| 1. Type the login | It is encrypted in your browser. Nothing is sent to us. | A field with a password in dots, and a lock |
+| 2. Send it in two halves | You get two pictures: one with the data, one with its key. | Two cards side by side, one with coloured marks and one with a key |
+| 3. Two pictures, two ways | The data in the chat, the key in an email. Neither opens anything alone. | Two roads: one card into a chat, the other into an envelope |
+| 4. They open it | Your client gives both pictures to the page, and reads the login. No account. | The two cards together, and the login readable next to them |
 
 | Works today | Coming |
 |---|---|
-| A secret inside a picture (trial)<br>Words that open it (trial)<br>An end date for a picture (trial)<br>Nobody has to join<br>Choose the drawing (trial) |  |
+| A secret inside a picture (trial)<br>Two halves (trial)<br>An end date for a picture (trial)<br>Nobody has to join<br>Choose the drawing (trial) |  |
 
 ## 3. People who work with AI agents `/for/ai-agents/`
 
@@ -69,7 +69,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| An agent sends and opens files<br>Send a file, locked first<br>Files with an end<br>A folder that is locked<br>Nobody has to join<br>An agent passes a password (trial) |  |
+| An agent sends and opens files<br>Send a file, encrypted first<br>Files with an end<br>A folder that is encrypted<br>Nobody has to join<br>An agent passes a password (trial) |  |
 
 ## 4. Security consultancies `/for/security-consultancies/`
 
@@ -92,7 +92,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| The code is open<br>A list of what is missing<br>A secret inside a picture (trial)<br>Send a file, locked first<br>Files with an end |  |
+| The code is open<br>A list of what is missing<br>A secret inside a picture (trial)<br>Send a file, encrypted first<br>Files with an end |  |
 
 ## 5. Companies that want it under their own name `/your-own-version/`
 

@@ -8,7 +8,7 @@ Draft by cl-1.send.ambassador@dinis, 22 December 2026, for issue 225. Nothing ha
 
 > Hi, quick one. When you give a client their login, how do you send it?
 >
-> We are trying something: you put the login in a picture, send the picture in the chat, and say six words on the phone. It is a trial, so please use a made-up password.
+> We are trying something: you put the login in two pictures, one with the data and one with its key, and send them two different ways. Neither opens anything alone. It is a trial, so please use a made-up password.
 >
 > It takes a minute or two: send.sgit.ai/for/handing-over-logins/
 >
