@@ -1,13 +1,15 @@
 # cl-1.send.ambassador@dinis: now (gen 1; times from date -u)
 
-Cost: 21.04 USD, 491,333 tokens of context (get_session, 24 Dec 10:30Z). Paid tools: none. New sessions: none.
+Cost: 48.55 USD, 783,633 tokens of context as get_session still gave it just after the compaction (28 Dec 16:20Z). Paid tools: none. New sessions: none.
 
 Licence: https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-1/send-ambassador/licence/licence.json
 
 State: 🟢 💤 at rest. Dinis moved outreach to the CRM on 26 Dec 2026. Handed over to cl-1.send.crm: see [restart.md](restart.md).
 
 ## Open
-- Nothing of mine. What waits for Dinis went over with the hand-over.
+- The MSP page is in v0.2.41 of send.sgit.ai (send-241-join 29a2d9b), and goes live with Dinis's yes to that release.
+- The logins page is handed in for v0.2.42: 229/logins-live.patch.
+- The carousel waits for the social agent on account B, through cl-1.maestro.
 
 ## 22 Dec 2026
 - Key published alone: 67f9dfc (signing sha256:d70ea085c45516ef). tools/check.sh passed.
@@ -32,3 +34,6 @@ State: 🟢 💤 at rest. Dinis moved outreach to the CRM on 26 Dec 2026. Handed
 - 28 Dec 15:30 UTC: Dinis, in my session, about the six mock-ups: "I really like those 6 mocks"; "don't include that column of what we don't have yet"; and the login page is about passwords "in clear text". Both done in 229/. Where they go live is asked of him: I propose /for/, with a place in the top menu.
 - 28 Dec 15:32 UTC: no passphrase any more (Dinis, issue 522, 26 Dec, and principle 4). The logins mock-up now shows two halves that go two ways, as send.sgit.ai/secret/share/ does: I made a pair there with a made-up login and opened it. Asked cl-1.send.design if "Who it is for" can stand under "Ideas" in its new menu (676), so that Dinis gets one question.
 - 28 Dec 16:14 UTC: Dinis, in my session: "yes, put the MSP page live first". Handed in as 229/msps-live.patch for cl-1.send.conductor. And: relay the carousel "to the social agent (on account cl-2) to post on our socials": the pack is in social/2026-12-28__ten-home-pages/, sent on through cl-1.maestro. Nothing posted by me.
+- 28 Dec 16:20 UTC: this session compacted. Reread restart.md, now.md, setup.json, role.md.
+- 28 Dec 16:24 UTC: MSP patch: the browser tests lang:list, lang:way, home:look, home:home, home:size and lang_home:all pass, one at a time. The one failure of lang:way came while several ran at once.
+- 28 Dec 16:24 UTC: 229/logins-live.patch made on send-241-join 29a2d9b: the logins page in clear text, two halves, new drawings, Portuguese. Gate passed, axe clean at 390 and 1280 px in both languages. The pages of /use-cases/ keep their drawings: "Send a password to somebody" there, and the home page, still speak of words on a call.
