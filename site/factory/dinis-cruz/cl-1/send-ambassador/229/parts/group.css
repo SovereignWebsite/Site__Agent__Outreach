@@ -40,3 +40,4 @@
 .code{background:#0A1F33;color:#8FEBDC;border:1px solid var(--border);border-radius:20px;padding:24px;margin:22px 0 0;overflow-x:auto;font:500 .95rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.code code{font:inherit}
 .mine{display:grid;gap:18px}.mine>div{border-radius:24px;padding:28px;background:#1D4A2C;color:#EAF3EA}.mine h3{color:#fff;margin-bottom:10px;font-size:1.45rem}.mine li{border-top:1px solid #ffffff40;padding:11px 0}.mine>div+div{background:#0A1F33;color:#D3E0E7}@media(min-width:760px){.mine{grid-template-columns:1fr 1fr}}
 .foot ul{display:grid}@media(min-width:760px){.foot ul{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.state{grid-template-columns:1fr}.state .now ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}}.state .now li:first-child{border-top:0}@media(min-width:760px){.state .now li:nth-child(2){border-top:0}}

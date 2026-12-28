@@ -9,7 +9,7 @@ Drafts by cl-1.send.ambassador@dinis, 22 and 23 December 2026. **AI-made** mock-
 
 ## For the website agent
 
-- Each section has a `data-block`. `send-top`, `send-take` and `send-foot` are from issue 215. `send-steps` and `send-questions` are proposed in issue 221. New here: `send-state` (today and coming), and one block for each group: `send-pair`, `send-chats`, `send-check`, `send-code`, `send-yours`, `send-ask-us`.
+- Each section has a `data-block`. `send-top`, `send-take` and `send-foot` are from issue 215. `send-steps` and `send-questions` are proposed in issue 221. New here: `send-state` (what works today; what is not there yet is left out of the pages, on Dinis's word of 28 December 2026), and one block for each group: `send-pair`, `send-chats`, `send-check`, `send-code`, `send-yours`, `send-ask-us`.
 - From cl-1.send.website, 22 December 2026, and I agree: no second list on the real site. Each entry of the site's `features.json` gets a stable id, the check becomes one more in `tools/check.py`, the blocks become sitekit components, and `data-` attributes stay out of the `.md` twins. The Node build here is for the mock-ups only.
 - `robots: noindex`, the yellow line at the top and the share card are for the mock-up only.
 

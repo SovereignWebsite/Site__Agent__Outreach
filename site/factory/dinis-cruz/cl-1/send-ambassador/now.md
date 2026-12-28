@@ -28,3 +28,5 @@ State: 🟢 💤 at rest. Dinis moved outreach to the CRM on 26 Dec 2026. Handed
 - 26 Dec 13:04 UTC: handed over to cl-1.send.crm@dinis, on Dinis's words of 13:02:28Z (event 4e85a925, read at source).
 - 27 Dec 17:01 UTC: read PRINCIPLES.md of Issues__Send, and put it into role.md and restart.md. A search of my drafts found no "your account" and no promise about Google Drive.
 - 28 Dec 15:20 UTC: amended licence copied byte for byte (37a44c5, signature checked): one open task for each agent, up to ten for account A.
+- 28 Dec 15:28 UTC: LinkedIn carousel of the ten home page designs made for Dinis (PDF sent in the session, not in Git). He posts it.
+- 28 Dec 15:30 UTC: Dinis, in my session, about the six mock-ups: "I really like those 6 mocks"; "don't include that column of what we don't have yet"; and the login page is about passwords "in clear text". Both done in 229/. Where they go live is asked of him: I propose /for/, with a place in the top menu.

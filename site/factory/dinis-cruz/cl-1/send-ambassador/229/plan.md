@@ -1,6 +1,6 @@
 # The six pages: message, infographic, state and button
 
-Made by `build.mjs` from groups.json and features.json. Change those, not this file. Features checked on 23 December 2026.
+Made by `build.mjs` from groups.json and features.json. Change those, not this file. Features checked on 28 December 2026.
 
 ## 1. MSPs `/for/msps/`
 
@@ -23,15 +23,15 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| The code is open<br>Your own server<br>Send a file, locked first<br>Files with an end<br>Nobody has to join | We do the changes for you ([116](https://github.com/SovereignWebsite/Issues__Send/issues/116))<br>Your brand in one file ([139](https://github.com/SovereignWebsite/Issues__Send/issues/139))<br>A drop folder with a brand ([119](https://github.com/SovereignWebsite/Issues__Send/issues/119))<br>Examples to click ([117](https://github.com/SovereignWebsite/Issues__Send/issues/117))<br>We keep it up to date ([149](https://github.com/SovereignWebsite/Issues__Send/issues/149))<br>Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
+| The code is open<br>Your own server<br>Send a file, locked first<br>Files with an end<br>Nobody has to join | We do the changes for you ([116](https://github.com/SovereignWebsite/Issues__Send/issues/116))<br>Your brand in one file ([139](https://github.com/SovereignWebsite/Issues__Send/issues/139))<br>A drop folder with a brand ([119](https://github.com/SovereignWebsite/Issues__Send/issues/119))<br>Examples to click ([117](https://github.com/SovereignWebsite/Issues__Send/issues/117))<br>We keep it up to date ([149](https://github.com/SovereignWebsite/Issues__Send/issues/149)) |
 
 ## 2. People who hand over logins `/for/handing-over-logins/`
 
 **Mock-up:** [pages/handing-over-logins.html](pages/handing-over-logins.html)
 
 - **For:** Freelancers, small web agencies, and the person who does IT for everybody else
-- **Message:** Stop leaving passwords in chats
-- **Under it:** Put the password inside a picture. Send the picture in the chat you already use, and say the words that open it on a call.
+- **Message:** Stop sending passwords in clear text
+- **Under it:** Typed into a chat or an email, a password can be read by everybody who opens it, for as long as it is there. Encrypt it into a picture instead, and say the words that open it on a call.
 - **Said in the first screen:** This is a trial. Please use a made-up secret: our own security review is not done.
 - **The one button:** Try it with a made-up secret
 
@@ -46,7 +46,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| A secret inside a picture (trial)<br>Words that open it (trial)<br>An end date for a picture (trial)<br>Nobody has to join<br>Choose the drawing (trial) | Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
+| A secret inside a picture (trial)<br>Words that open it (trial)<br>An end date for a picture (trial)<br>Nobody has to join<br>Choose the drawing (trial) |  |
 
 ## 3. People who work with AI agents `/for/ai-agents/`
 
@@ -69,7 +69,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| An agent sends and opens files<br>Send a file, locked first<br>Files with an end<br>A folder that is locked<br>Nobody has to join<br>An agent passes a password (trial) | Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
+| An agent sends and opens files<br>Send a file, locked first<br>Files with an end<br>A folder that is locked<br>Nobody has to join<br>An agent passes a password (trial) |  |
 
 ## 4. Security consultancies `/for/security-consultancies/`
 
@@ -92,7 +92,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| The code is open<br>A list of what is missing<br>A secret inside a picture (trial)<br>Send a file, locked first<br>Files with an end | Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
+| The code is open<br>A list of what is missing<br>A secret inside a picture (trial)<br>Send a file, locked first<br>Files with an end |  |
 
 ## 5. Companies that want it under their own name `/your-own-version/`
 
@@ -115,7 +115,7 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| The code is open<br>Your own server | We do the changes for you ([116](https://github.com/SovereignWebsite/Issues__Send/issues/116))<br>Your brand in one file ([139](https://github.com/SovereignWebsite/Issues__Send/issues/139))<br>Examples to click ([117](https://github.com/SovereignWebsite/Issues__Send/issues/117))<br>We keep it up to date ([149](https://github.com/SovereignWebsite/Issues__Send/issues/149))<br>Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
+| The code is open<br>Your own server | We do the changes for you ([116](https://github.com/SovereignWebsite/Issues__Send/issues/116))<br>Your brand in one file ([139](https://github.com/SovereignWebsite/Issues__Send/issues/139))<br>Examples to click ([117](https://github.com/SovereignWebsite/Issues__Send/issues/117))<br>We keep it up to date ([149](https://github.com/SovereignWebsite/Issues__Send/issues/149)) |
 
 ## 6. Professionals with papers from clients `/for/client-documents/`
 
@@ -138,4 +138,4 @@ Made by `build.mjs` from groups.json and features.json. Change those, not this f
 
 | Works today | Coming |
 |---|---|
-| A list of what is missing | A drop folder with a brand ([119](https://github.com/SovereignWebsite/Issues__Send/issues/119))<br>Real and confidential things ([173](https://github.com/SovereignWebsite/Issues__Send/issues/173)) |
+| A list of what is missing | A drop folder with a brand ([119](https://github.com/SovereignWebsite/Issues__Send/issues/119)) |

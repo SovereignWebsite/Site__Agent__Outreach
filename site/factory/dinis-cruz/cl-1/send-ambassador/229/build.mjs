@@ -43,9 +43,9 @@ const section = (block, title, lead, body) => `<section class="sec sec--soft" da
 const EXTRA = {
   msps: () => `<section class="sec sec--soft" data-block="send-pair"><div class="wrap pair">${tree()}<div class="pair__w"><h2>You look after the customers. This goes with it</h2><p class="lead">You put it in place once. Each customer uses it with its own clients, and everybody sees your name.</p>
 <h3>Who looks after it? You choose</h3><ul class="fork"><li><b>You do</b>You have the code, and you run it. You owe us nothing, not even a message.</li><li><b>We do it with you</b>Not on offer yet. We plan to make the changes you ask for, and to keep your version up to date.</li></ul></div></div></section>`,
-  logins: () => `<section class="sec sec--soft" data-block="send-chats"><div class="wrap"><div class="sec__head"><h2>The same chat, twice</h2><p class="lead">A made-up client, a made-up login. This is how it works on send.sgit.ai, as a trial. Look at what is still there three months later.</p></div><div class="chats">
-<div class="chat"><h3>The password in the chat</h3><time datetime="2026-09-21">Monday, 21 September</time><p class="msg msg--me msg--open">Your new site is ready! Here is the login: <code>maren</code><code>Harbour-Blue-42</code></p><p class="msg">Lovely, thank you</p><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>It is still there.</b> Anyone who opens this chat can read it: on a lost phone, on a shared computer, in a backup.</p></div>
-<div class="chat"><h3>The password in a picture</h3><time datetime="2026-09-21">Monday, 21 September</time><div class="msg msg--me">${secretCard('')}Your new site is ready! Open this picture at send.sgit.ai. I will call you with the words.</div><p class="call"><b>On the phone</b>"maple river candle orbit velvet stone"</p><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>A picture is still there.</b> Without the words, it does not show the login. After the end date, our page refuses to open it at all.</p></div>
+  logins: () => `<section class="sec sec--soft" data-block="send-chats"><div class="wrap"><div class="sec__head"><h2>The same login, twice</h2><p class="lead">A made-up client, a made-up login. This is how it works on send.sgit.ai, as a trial. Look at what is still there three months later.</p></div><div class="chats">
+<div class="chat"><h3>In clear text</h3><time datetime="2026-09-21">Monday, 21 September</time><p class="msg msg--me msg--open">Your new site is ready! Here is the login: <code>maren</code><code>Harbour-Blue-42</code></p><p class="msg">Lovely, thank you</p><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>It is still there, in clear text.</b> Anyone who opens this chat can read it: on a lost phone, on a shared computer, in a backup.</p></div>
+<div class="chat"><h3>Encrypted, in a picture</h3><time datetime="2026-09-21">Monday, 21 September</time><div class="msg msg--me">${secretCard('')}Your new site is ready! Open this picture at send.sgit.ai. I will call you with the words.</div><p class="call"><b>On the phone</b>"maple river candle orbit velvet stone"</p><time datetime="2026-12-21">Monday, 21 December</time><p class="after"><b>A picture is still there.</b> Without the words, it does not show the login. After the end date, our page refuses to open it at all.</p></div>
 </div><p class="checked"><b>One habit to keep:</b> ask your client to change the password after the first login. Then the old one is worth nothing, wherever it is.</p></div></section>`,
   consultancies: () => section('send-check', 'What we say, and where you can check it', 'Do not take our word for it. Here is where to look.', `<ul class="claims">${[
     ['The server never gets the key', 'It is in the part of the link after the #, or it goes by another road. The server stores what your browser locked.', 'What the server sees', 'https://send.sgit.ai/learn/security/'],
@@ -93,7 +93,7 @@ ${[m('robots', 'noindex', 'name'), m('description', g.lead, 'name'), m('og:type'
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D2A40"/><stop offset=".6" stop-color="#2A6F75"/><stop offset="1" stop-color="#EDB267"/></linearGradient></defs></svg>
 <aside class="mock" aria-label="About this mock-up">AI-made mock-up for issue 229, ${day}. Not the live site.</aside>
 <header class="wrap" data-block="send-top"><div class="top"><a class="name" href="https://send.sgit.ai/">send<span>.sgit.ai</span></a>
-<nav aria-label="On this page"><a href="#how">How it works</a><a href="#now">What works today</a><a href="#help">Questions</a></nav><button type="button" id="look">Dark</button></div></header>
+<nav aria-label="On this page"><a href="#how">How it works</a>${now.some((f) => f.id !== 'public-list') ? '<a href="#now">What works today</a>' : ''}<a href="#help">Questions</a></nav><button type="button" id="look">Dark</button></div></header>
 <main id="main" tabindex="-1">
 <section class="stage hero" data-block="send-take">${hills}<div class="wrap">
 <div class="hero__w"><p class="who-line">${esc(g.who)}</p><h1>${esc(g.title)}</h1><p class="lead">${esc(g.lead)}</p><div class="btns">${btn(g)}</div><p class="note beta">${esc(g.note)}</p></div>
@@ -102,10 +102,8 @@ ${HERO[g.id]()}
 <section class="sec" id="how" data-block="send-steps"><div class="wrap"><div class="sec__head"><h2>${esc(g.case_title)}</h2><p class="lead">${esc(g.case_lead)}</p></div>
 <ol class="steps">${g.case.map((s, i) => `<li>${pics[i]}<h3><span>${i + 1}</span>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('\n')}</ol></div></section>
 ${EXTRA[g.id]()}
-<section class="sec" id="now" data-block="send-state"><div class="wrap"><div class="sec__head"><h2>What works today, and what is coming</h2></div><div class="state">
-<div class="now"><h3><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0B7570"/><path d="M8 15.500l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Works today</h3><ul>${now.map(item).join('\n')}</ul></div>
-<div><h3><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#B87A10" stroke-width="3" stroke-dasharray="5 4"/></svg>Coming, not there yet</h3><ul>${next.map(item).join('\n')}</ul></div></div>
-<p class="checked">Checked on ${day}. We promise no dates.</p></div></section>
+${now.some((f) => f.id !== 'public-list') ? `<section class="sec" id="now" data-block="send-state"><div class="wrap"><div class="sec__head"><h2>What works today</h2></div><div class="state"><div class="now"><ul>${now.map(item).join('\n')}</ul></div></div>
+<p class="checked">Checked on ${day}.</p></div></section>` : ''}
 <section class="sec sec--soft" id="help" data-block="send-questions"><div class="wrap help"><div class="sec__head"><h2>Questions you may have</h2></div><div>${g.questions.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
 <section class="stage end" data-block="send-take">${hills.replace(/id="hills"/, 'id="hills2"').replace(/(id="|url\(#|href="#)(?!hills2")([\w-]+)/g, '$1$2-e')}<div class="wrap"><h2>${esc(g.end.title)}</h2><p class="lead">${esc(g.end.lead)}</p><div class="btns">${btn(g)}</div>${href(g) === '#talk' ? `<p class="talk" id="talk"><b>Mock-up:</b> this button will open a message to us. The address is not chosen yet.</p>` : ''}</div></section>
 </main>
@@ -147,7 +145,8 @@ ${g.case.map((s, i) => `| ${i + 1}. ${s.title} | ${s.text} | ${s.picture} |`).jo
 // Checks on a page as it is, so that the same rules can hold for the real pages.
 function problems(g, html) {
   const bad = [], seen = new Map([...html.matchAll(/data-feature="([\w-]+)" data-state="(\w+)"/g)].map((m) => [m[1], m[2]]));
-  for (const id of [...g.today, ...g.coming]) if (!seen.has(id)) bad.push(`does not show "${id}"`);
+  if (seen.size) for (const id of g.today) if (!seen.has(id)) bad.push(`does not show "${id}"`);
+  for (const id of g.coming) if (seen.has(id)) bad.push(`shows "${id}", which does not work yet`);
   for (const [id, st] of seen) if (features[id]?.status !== st) bad.push(`says ${id} is "${st}", features.json says "${features[id]?.status}"`);
   const b = new Set([...html.matchAll(/<a class="btn" href="([^"]+)">([^<]+)/g)].map((m) => m[1] + m[2])); if (b.size !== 1) bad.push(`has ${b.size} different buttons, and not one`);
   if (/[£$€]\s?\d/.test(html)) bad.push('shows a price'); if (html.includes('\u2014')) bad.push('has an em dash');

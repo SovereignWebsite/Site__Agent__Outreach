@@ -1,6 +1,6 @@
 {
  "about": "The features that the pages of 'Who it is for' name (issue 229), in plain words. The status comes from the site's own list, website/data/features.json in SGit-AI/SGit-AI__Website__Send, with its words: shipped, trial, proposed. 'entry' is the id of the entry there, when it is not the same as here. On the real site this file goes away: each entry of the site's list gets a stable id and these plain words.",
- "checked": "2026-12-23",
+ "checked": "2026-12-28",
  "states": {
   "shipped": "Shown as: works today",
   "trial": "Shown under 'works today' with a mark: made-up secrets only",
@@ -92,12 +92,6 @@
    "evidence": "send.sgit.ai/secret/ and send.sgit.ai/about/reality/, trial, seen 23 December 2026 (v0.1.18)",
    "status": "trial",
    "entry": "secret"
-  },
-  "real-secrets": {
-   "title": "Real and confidential things",
-   "text": "Our own security review comes first. Until then, use made-up secrets and nothing confidential.",
-   "issue": 173,
-   "status": "proposed"
   },
   "brand-settings": {
    "title": "Your brand in one file",
