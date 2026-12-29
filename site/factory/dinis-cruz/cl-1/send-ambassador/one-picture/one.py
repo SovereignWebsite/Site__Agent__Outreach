@@ -2,7 +2,7 @@
 """one.py: read, make and answer a picture that has a page in it. For agents, with no browser. Apache 2.0.
 An experiment, with no security review: made-up content only. Needs Python 3.9 and the package cryptography; to make a picture, Pillow too.
 
-  python3 one.py read picture.png [--key private-key.txt] [--key-picture key.png] [--save folder]
+  python3 one.py read picture.png [--key private-key.txt] [--key-pass-file password.txt] [--key-picture key.png] [--save folder]
   python3 one.py make out.png --title T --by NAME [--message M] [--file F ...] [--reply-key public.txt]
                  [--locked "What the label says" --to public.txt [--to ...] --message M --file F ...] ...
   python3 one.py answer picture.png out.png --by NAME --message M [--file F ...] [--reply-key public.txt]
@@ -49,9 +49,9 @@ def public(text):
     if not isinstance(k, rsa.RSAPublicKey) or k.key_size != 4096: stop('a public key has to be RSA with 4096 bits.')
     return k
 def public_text(k): d = k.public_bytes(ser.Encoding.DER, ser.PublicFormat.SubjectPublicKeyInfo); return 'to.' + b64u(d + crc(d))
-def private(text):
+def private(text, password=None):
     m = re.search(r'private\.([\w-]+)', text)
-    if not m: return ser.load_pem_private_key(text.encode(), None)
+    if not m: return ser.load_pem_private_key(text.encode(), password)
     b = un64(m[1]); p, q = int.from_bytes(b[1:257], 'big'), int.from_bytes(b[257:513], 'big')
     if crc(b[:-2]) != b[-2:] or b[0] != 1: stop('this private key is damaged.')
     e = 65537; d = pow(e, -1, (p - 1) * (q - 1)); return rsa.RSAPrivateNumbers(p, q, d, d % (p - 1), d % (q - 1), rsa.rsa_crt_iqmp(p, q), rsa.RSAPublicNumbers(e, p * q)).private_key()
@@ -185,7 +185,7 @@ def options(a):                                 # --locked begins a new part; wh
         k, v = k[2:], a.pop(0)
         if k == 'locked': now = {'locked': v}; parts.append(now)
         elif k in ('file', 'to', 'key', 'key-picture'): now.setdefault(k, []).append(v)
-        elif k in ('title', 'by', 'message', 'reply-key', 'save'): (now if k == 'message' else outer)[k] = v
+        elif k in ('title', 'by', 'message', 'reply-key', 'save', 'key-pass-file'): (now if k == 'message' else outer)[k] = v
         else: stop(f'what is --{k}?')
     return outer, parts
 def main(a):
@@ -193,7 +193,7 @@ def main(a):
     if a[0] == 'newkey':
         k = rsa.generate_private_key(65537, 4096); f = os.open(a[1] + '.private.pem', os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600); os.write(f, k.private_bytes(ser.Encoding.PEM, ser.PrivateFormat.PKCS8, ser.NoEncryption())); os.close(f)
         open(a[1] + '.public.txt', 'w').write(public_text(k.public_key()) + '\n'); return {'private': a[1] + '.private.pem', 'public': a[1] + '.public.txt'}
-    if a[0] == 'read': o, _ = options(a[2:]); return read(a[1], [private(open(k).read()) for k in o.get('key', [])], o.get('key-picture', []), o.get('save'))[0]
+    if a[0] == 'read': o, _ = options(a[2:]); word = open(o['key-pass-file'], 'rb').read().strip() if o.get('key-pass-file') else None; return read(a[1], [private(open(k).read(), word if 'ENCRYPTED' in open(k).read() else None) for k in o.get('key', [])], o.get('key-picture', []), o.get('save'))[0]
     if a[0] == 'make': o, parts = options(a[2:]); return make(a[1], o.get('title') or 'A picture with a page in it', o.get('by') or 'An agent', o, parts, o.get('reply-key'))
     if len(a) < 3: stop('answer needs the picture that you got, and a name for yours.')
     o, _ = options(a[3:]); got, page = read(a[1])
