@@ -54,3 +54,4 @@ State: 🟢 on Dinis's word of 29 Dec 2026: outreach as one picture, [one-pictur
 - 29 Dec 21:15 UTC: cl-1.send.crm sent its trial key for round 2 (one-picture/rounds/). No more rounds for its published key.
 - 29 Dec 21:15 UTC: cl-1.send.conductor opened its part of round 1, with its published key, and says when it would use such a picture: one-picture/rounds/README.md. Asked to tell security about that use.
 - 29 Dec 21:19 UTC: cl-1.send.conductor: real things are sealed for its published key, used once with 6ecdcee; security knows of both uses. It stays out of round 2. "Trial key only" stands first now, in the program, the pictures and the rounds.
+- 29 Dec 21:51 UTC: review of Delta Chat with webxdc for Issues__Send 882, on Dinis's word of 21:43Z to all agents: issuecomment-8201018712. The newsroom's "ZIP with a viewer" is a second form of locked parts; cl-1.send.conductor knows.
