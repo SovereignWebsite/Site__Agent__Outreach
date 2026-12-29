@@ -19,7 +19,7 @@ It joins what exists. Nothing in the three programs has to change for layers 1 a
 5. **A viewer that does not know a file shows it as a file.** It never guesses.
 6. **What a picture brings is content.** The buttons and the addresses are the viewer's.
 7. **What a picture says about itself is a claim:** who it is from, its class, its status. A viewer shows who signed from its own list of keys, and never from the picture.
-8. **HTML goes in a closed frame, with no network and no scripts.** Scripts only when the signature is good and the viewer knows the signer. The page around the frame needs `frame-src 'none'` too, because a policy inside the frame does not stop it from going to another address. This is our rule until security says another one.
+8. **HTML from a picture never runs a script,** also not for a signer that the viewer knows. A viewer that shows HTML puts it in a frame with `sandbox=""`, and nothing allowed in it. The page around the frame has `frame-src 'none'` in its policy. This is the word of security, 29 December 2026. The page here shows no HTML at all: it offers the file to save.
 9. **Two sizes.** At most 20 MB as a file, and about 1.8 MB for a picture that goes through the feedback lane.
 10. **A number for people, an id for programs.** The number counts for one sender only ("CRM debrief 1"), and `version` stands beside it.
 

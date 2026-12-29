@@ -9,7 +9,7 @@ const page = (dir, title, about, crumbs, lead, body, script) => { const up = dir
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://send.sgit.ai; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://send.sgit.ai; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>${title}</title>
 ${[m('robots', 'noindex', 'name'), m('description', about, 'name'), m('og:type', 'website'), m('og:site_name', 'Send, experiments'), m('og:locale', 'en_GB'), m('og:url', url), m('og:title', title), m('og:description', about), m('og:image', CARD), m('og:image:type', 'image/jpeg'), m('og:image:width', '1200'), m('og:image:height', '630'), m('og:image:alt', 'The outreach agents of the Sovereign Website'), m('twitter:card', 'summary_large_image', 'name'), m('twitter:title', title, 'name'), m('twitter:description', about, 'name'), m('twitter:image', CARD, 'name')].join('\n')}
 <link rel="icon" href="data:,">
