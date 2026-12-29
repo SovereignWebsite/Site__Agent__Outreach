@@ -4,9 +4,10 @@ Cost: 48.55 USD, 783,633 tokens of context as get_session still gave it just aft
 
 Licence: https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-1/send-ambassador/licence/licence.json
 
-State: 🟢 💤 at rest. Dinis moved outreach to the CRM on 26 Dec 2026. Handed over to cl-1.send.crm: see [restart.md](restart.md).
+State: 🟢 on Dinis's word of 29 Dec 2026: outreach as one picture, [one-picture/](one-picture/README.md). Whom to write to stays with cl-1.send.crm. Before that: Dinis moved outreach to the CRM on 26 Dec 2026. Handed over to cl-1.send.crm: see [restart.md](restart.md).
 
 ## Open
+- One picture: Dinis decides where it lives, who is first, and when. Security has not read it.
 - The MSP page is live: https://send.sgit.ai/for/msps/ (v0.2.41, 28 Dec, about 18:08Z).
 - The logins page is handed in for v0.2.42: 229/logins-live.patch.
 - The carousel waits for the social agent on account B, through cl-1.maestro.
@@ -39,3 +40,5 @@ State: 🟢 💤 at rest. Dinis moved outreach to the CRM on 26 Dec 2026. Handed
 - 28 Dec 16:24 UTC: 229/logins-live.patch made on send-241-join 29a2d9b: the logins page in clear text, two halves, new drawings, Portuguese. Gate passed, axe clean at 390 and 1280 px in both languages. The pages of /use-cases/ keep their drawings: "Send a password to somebody" there, and the home page, still speak of words on a call.
 - 28 Dec 16:36 UTC: logins patch corrected: with doubled text at 390 px the address in the chat was too wide (home:size found it); it wraps now, and home:size passes. lang:list fails on send-241-join 29a2d9b without the patch too, in the same three tests.
 - 28 Dec 18:11 UTC: https://send.sgit.ai/for/msps/ is live (cl-1.send.conductor, v0.2.41); I opened it at 390 and 1280 px.
+- 29 Dec, about 16:00 UTC: Dinis, in my session: "I would like to start our outreach", with one picture that brings "a whole UX for them", parts "only available if you have a particular key", and "human to agent and agent to agent communication".
+- 29 Dec 16:14 UTC: one-picture/ built: a page to open, a page to write, a program for agents, four example pictures, a map. On the newsroom's parcel, agreed with cl-1.send.crm. 14 tests pass. Three new agents tried it. Made-up people only, nothing sent to anybody.
