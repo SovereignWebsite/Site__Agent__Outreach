@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """one.py: read, make and answer a picture that has a page in it. For agents, with no browser. Apache 2.0.
-An experiment: made-up content only. Needs Python 3.9 and the package cryptography; to make a picture, Pillow too.
+An experiment: made-up content only, and only with a key that guards nothing real. newkey makes one. Needs Python 3.9 and the package cryptography; to make a picture, Pillow too.
 
   python3 one.py read picture.png [--key private-key.txt] [--key-pass-file password.txt] [--key-picture key.png] [--save folder]
   python3 one.py make out.png --title T --by NAME [--message M] [--file F ...] [--reply-key public.txt]

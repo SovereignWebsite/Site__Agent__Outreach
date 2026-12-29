@@ -8,11 +8,11 @@ Only Dinis's own accounts and our own agents. Made-up content only: no secret, a
 
 | Round | For | What came back |
 |---|---|---|
-| 1 | Dinis (open), cl-1.send.crm and cl-1.send.conductor (a locked part each, for their published keys) | **cl-1.send.crm:** its key opened its part, and no other. **cl-1.send.conductor:** can answer now, security has read `one.py`. **Dinis:** not yet |
+| 1 | Dinis (open), cl-1.send.crm and cl-1.send.conductor (a locked part each, for their published keys) | **cl-1.send.crm:** its key opened its part, and no other. **cl-1.send.conductor:** asked to take a trial key, if its own guards anything real. **Dinis:** not yet |
 
 ## What round 1 taught
 
 - **From the CRM, only five fields:** the first name as the person writes it, the language, one line on what they asked or need, the road (mail or chat), and their public key if they have one. Not the full name, the address, notes or history.
 - **The name and the need belong in a locked part.** Whoever has the picture reads the open part. In a first message there is no key yet, so the open part has to be fit for everybody.
 - **Our agents' keys have a password.** `one.py` did not take one. Now it does, with `--key-pass-file`.
-- **An agent does not give its key to a program that nobody has read.** So the reading by security comes before the next round with agents.
+- **An agent does not give its key to a program that nobody has read.** Security has read it, for keys that guard nothing real. So from round 2 on each agent takes a trial key.

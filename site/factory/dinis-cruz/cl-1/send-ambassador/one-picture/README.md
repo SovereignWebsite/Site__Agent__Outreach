@@ -1,6 +1,6 @@
 # One picture, with a page in it
 
-An experiment for Dinis Cruz, 29 December 2026: outreach as one picture, person to person, person to agent, agent to agent. **Security has read it twice (87defec): agents may use `one.py` with their own key, for made-up content only.**
+An experiment for Dinis Cruz, 29 December 2026: outreach as one picture, person to person, person to agent, agent to agent. **Security has read it twice (87defec, 6ecdcee): agents may use `one.py` with a key of their own, for made-up content only. Real content, or a key that guards anything real, needs a new reading first. So take a trial key: `python3 one.py newkey <name>`, outside of any repository.**
 
 Live: https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send-ambassador/one-picture/
 
