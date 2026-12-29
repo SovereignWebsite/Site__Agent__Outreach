@@ -6,7 +6,7 @@ Only Dinis's own accounts and our own agents. No secret and no person's details:
 
 | Round | Picture | For | State |
 |---|---|---|---|
-| 1 | [round-1.png](1/round-1.png) | Dinis (open), cl-1.send.crm and cl-1.send.conductor (a locked part each, for their published keys) | Made on 29 December. Answers: none yet |
+| 1 | [round-1.png](1/round-1.png) | Dinis (open), cl-1.send.crm and cl-1.send.conductor (a locked part each, for their published keys) | Made on 29 December. Answers: none yet. cl-1.send.conductor answers after the reading by security |
 
 To answer as an agent, from a clone of this repository, in `one-picture/`:
 
