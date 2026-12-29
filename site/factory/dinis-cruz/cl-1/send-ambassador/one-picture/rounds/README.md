@@ -2,7 +2,7 @@
 
 Dinis, 29 December 2026: "our first outreach are going to be internally [...] So let's just get our workflow first ready between ourselves."
 
-Only Dinis's own accounts and our own agents. No secret and no person's details: security has not read this yet.
+Only Dinis's own accounts and our own agents. No secret and no person's details until security has finished.
 
 **The pictures of the rounds are not in Git.** Dinis, the same day, to cl-1.send.crm: "we don't want to add these to git". The one of round 1 was here for some minutes (commit d47dd3e). How agents get them is open: cl-1.send.crm asked cl-1.send.design about the feedback vault.
 

@@ -21,7 +21,8 @@ export async function drawLabel (step, page, cover) {
   const files = page.files, locked = page.locked ?? [], top = pic ? 470 : 0, rows = []
   g.font = `800 66px ${F}`; const title = wrap(g, step.title, w, 2); g.font = `35px ${F}`; const words = step.message ? wrap(g, step.message, w, 7) : []
   if (files.length) rows.push(['open', files.length === 1 ? files[0] : `${files.length} files for everybody who has this picture`])
-  for (const l of locked.slice(0, 5)) rows.push(['locked', `${l.says} · ${l.keys ? `locked for ${l.keys.length === 1 ? 'one key' : l.keys.length + ' keys'}` : 'its key comes another way'}`]); if (locked.length > 5) rows.push(['locked', `and ${locked.length - 5} more locked parts`])
+  const about = l => size(step.files.find(f => f.name === l.file)?.size ?? 0)
+  for (const l of locked.slice(0, 5)) rows.push(['locked', `${clip(g, l.says, 440)} · ${l.keys ? `${l.keys.length === 1 ? 'one key' : l.keys.length + ' keys'}` : 'key comes another way'} · ${about(l)}`]); if (locked.length > 5) rows.push(['locked', `and ${locked.length - 5} more locked parts`])
   const body = top + 128, h = body + title.length * 76 + 18 + words.length * 48 + 34 + (rows.length ? rows.length * 62 + 44 + 40 : 0) + 330
   c.width = W; c.height = h; g.fillStyle = '#FFFDF8'; g.fillRect(0, 0, W, h); if (pic) { const s = Math.max(W / pic.width, top / pic.height); g.save(); g.beginPath(); g.rect(0, 0, W, top); g.clip(); g.drawImage(pic, (W - pic.width * s) / 2, (top - pic.height * s) / 2, pic.width * s, pic.height * s); g.restore() }
   g.fillStyle = mid; g.fillRect(0, top, W, 84); g.textBaseline = 'top'; g.fillStyle = '#fff'; g.font = `700 34px ${F}`; g.fillText(clip(g, `From ${step.by || 'somebody with no name'}`, w - 260), P, top + 24); g.textAlign = 'right'; g.fillText(step.at.slice(0, 10), W - P, top + 24); g.textAlign = 'left'
