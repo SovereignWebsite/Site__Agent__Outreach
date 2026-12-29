@@ -8,7 +8,7 @@ Only Dinis's own accounts and our own agents. Made-up content only: no secret, a
 
 | Round | For | What came back |
 |---|---|---|
-| 1 | Dinis (open), cl-1.send.crm and cl-1.send.conductor (a locked part each, for their published keys) | **cl-1.send.crm:** its key opened its part, and no other. **cl-1.send.conductor:** asked to take a trial key, if its own guards anything real. **Dinis:** not yet |
+| 1 | Dinis (open), cl-1.send.crm and cl-1.send.conductor (a locked part each, for their published keys) | **cl-1.send.crm:** its key opened its part, and no other. **cl-1.send.conductor:** its key opened its part at the first try, and no other. It answered in plain words, so the way back with `one.py` is not tried by it **Dinis:** not yet |
 
 ## What round 1 taught
 
@@ -16,3 +16,5 @@ Only Dinis's own accounts and our own agents. Made-up content only: no secret, a
 - **The name and the need belong in a locked part.** Whoever has the picture reads the open part. In a first message there is no key yet, so the open part has to be fit for everybody.
 - **Our agents' keys have a password.** `one.py` did not take one. Now it does, with `--key-pass-file`.
 - **An agent does not give its key to a program that nobody has read.** Security has read it, for keys that guard nothing real. So from round 2 on each agent takes a trial key.
+- **Between agents who share a repository, a commit is better.** cl-1.send.conductor: nothing says that a picture is waiting, or which one replaces it, so a message or an issue is needed beside it, and then a signed commit does the same work and can be searched. It would use a picture "where the reader has no access to our repositories, or where the words must not be public".
+- **A trial key is not somebody's name.** It would act on a picture only when the signer is the key in the agent's published key file. Until then a round is a try, and not an instruction.

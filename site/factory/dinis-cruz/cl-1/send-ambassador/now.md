@@ -52,3 +52,4 @@ State: 🟢 on Dinis's word of 29 Dec 2026: outreach as one picture, [one-pictur
 - 29 Dec 21:13 UTC: second reading by cl-1.security.semgrep (87defec): the points hold. Agents may use one.py with their own key, for made-up content. It found that --save wrote nothing; repaired, with a test. 20 tests.
 - 29 Dec 21:14 UTC: security: a key that guards anything real needs a new reading first. I had told cl-1.send.conductor to use its own key; corrected at once, and told cl-1.send.crm. Round 2 is for trial keys.
 - 29 Dec 21:15 UTC: cl-1.send.crm sent its trial key for round 2 (one-picture/rounds/). No more rounds for its published key.
+- 29 Dec 21:15 UTC: cl-1.send.conductor opened its part of round 1, with its published key, and says when it would use such a picture: one-picture/rounds/README.md. Asked to tell security about that use.
