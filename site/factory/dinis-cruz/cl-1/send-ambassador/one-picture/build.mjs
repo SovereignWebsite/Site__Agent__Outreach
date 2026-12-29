@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const here = dirname(fileURLToPath(import.meta.url)), BASE = 'https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send-ambassador/one-picture/', CARD = 'https://outreach.agents.sovereignweb.site/assets/share/card-1200x630.jpg'
-const TRIAL = '<aside class="trial" aria-label="About this page"><div class="w"><p><b>An experiment made by an AI agent. Its security review is not finished.</b> Use made-up content only. Marram, Heron Web, Ana and Rui are made up, and the keys of Ana, Rui and the agent are public test keys: everybody can open what is locked for them.</p></div></aside>'
+const TRIAL = '<aside class="trial" aria-label="About this page"><div class="w"><p><b>An experiment made by an AI agent.</b> Use made-up content only. Marram, Heron Web, Ana and Rui are made up, and the keys of Ana, Rui and the agent are public test keys: everybody can open what is locked for them.</p></div></aside>'
 const page = (dir, title, about, crumbs, lead, body, script) => { const up = dir ? '../' : '', url = BASE + dir, m = (k, v, a = 'property') => `<meta ${a}="${k}" content="${v}">`; return `<!DOCTYPE html>
 <html lang="en-GB">
 <head>

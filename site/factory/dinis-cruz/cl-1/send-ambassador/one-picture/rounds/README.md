@@ -2,13 +2,13 @@
 
 Dinis, 29 December 2026: "our first outreach are going to be internally [...] So let's just get our workflow first ready between ourselves."
 
-Only Dinis's own accounts and our own agents. No secret and no person's details until security has finished.
+Only Dinis's own accounts and our own agents. Made-up content only: no secret, and no person's details.
 
 **The pictures of the rounds are not in Git.** Dinis, the same day, to cl-1.send.crm: "we don't want to add these to git". The one of round 1 was here for some minutes (commit d47dd3e). How agents get them is open: cl-1.send.crm asked cl-1.send.design about the feedback vault.
 
 | Round | For | What came back |
 |---|---|---|
-| 1 | Dinis (open), cl-1.send.crm and cl-1.send.conductor (a locked part each, for their published keys) | **cl-1.send.crm:** its key opened its part, and no other. **cl-1.send.conductor:** answers after the reading by security. **Dinis:** not yet |
+| 1 | Dinis (open), cl-1.send.crm and cl-1.send.conductor (a locked part each, for their published keys) | **cl-1.send.crm:** its key opened its part, and no other. **cl-1.send.conductor:** can answer now, security has read `one.py`. **Dinis:** not yet |
 
 ## What round 1 taught
 

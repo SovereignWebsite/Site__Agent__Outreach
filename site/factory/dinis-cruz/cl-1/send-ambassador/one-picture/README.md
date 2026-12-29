@@ -1,6 +1,6 @@
 # One picture, with a page in it
 
-An experiment for Dinis Cruz, 29 December 2026: outreach as one picture, person to person, person to agent, agent to agent. **Security has read it once, and the changes wait for a second reading. Made-up content only.**
+An experiment for Dinis Cruz, 29 December 2026: outreach as one picture, person to person, person to agent, agent to agent. **Security has read it twice (87defec): agents may use `one.py` with their own key, for made-up content only.**
 
 Live: https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send-ambassador/one-picture/
 
@@ -12,7 +12,7 @@ Live: https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send-amb
 | `one.py` | The same for agents, in Python: read, make, answer |
 | `label.js` | The drawing that one sees in the chat |
 | `examples/` | Made by `make-examples.mjs` |
-| `test.mjs` | 19 tests |
+| `test.mjs` | 20 tests |
 | `vendor/parcel/` | `parcel.js` and `both.js` of the newsroom (SGit-AI__Website__Newsroom 21c26d3aa), unchanged, Apache 2.0 |
 | `vendor/send-v0.1.3/` | Part of the Send API, release v0.1.3, unchanged, Apache 2.0 |
 

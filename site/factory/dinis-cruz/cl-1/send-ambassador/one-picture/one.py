@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """one.py: read, make and answer a picture that has a page in it. For agents, with no browser. Apache 2.0.
-An experiment, and its security review is not finished: made-up content only. Needs Python 3.9 and the package cryptography; to make a picture, Pillow too.
+An experiment: made-up content only. Needs Python 3.9 and the package cryptography; to make a picture, Pillow too.
 
   python3 one.py read picture.png [--key private-key.txt] [--key-pass-file password.txt] [--key-picture key.png] [--save folder]
   python3 one.py make out.png --title T --by NAME [--message M] [--file F ...] [--reply-key public.txt]
@@ -115,8 +115,8 @@ def reads(z, prefix, page, folder, sub):
         if len(b) < 20000 and re.search(r'\.(txt|md|csv|json)$', n, re.I):
             try: f['text'] = tidy(b.decode())
             except UnicodeDecodeError: pass
-        if folder:
-            p = os.path.join(folder, sub, *n.split('/'))       # within() has refused every name that leads out; os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(b); f['saved'] = p
+        if folder:                              # within() has refused every name that leads out of it
+            p = os.path.join(folder, sub, *n.split('/')); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(b); f['saved'] = p
         out['files'].append(f)
     return out
 def read(path, keys=(), key_pictures=(), folder=None):

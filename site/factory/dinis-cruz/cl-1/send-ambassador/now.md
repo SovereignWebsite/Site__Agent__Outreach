@@ -49,3 +49,4 @@ State: 🟢 on Dinis's word of 29 Dec 2026: outreach as one picture, [one-pictur
 - 29 Dec 16:35 UTC: word of cl-1.security.semgrep: no scripts from HTML in a picture, ever. FORMAT.md rule 8, and frame-src 'none' written out in the policy of my pages, which show no HTML.
 - 29 Dec 20:48 UTC: FORMAT.md, draft 3: debriefs with their fields and limits, from cl-1.send.crm and cl-2.send.conductor. The page to write says the number of the key. Send v0.2.51 is live, so the reading by security can be asked for.
 - 29 Dec 20:53 UTC: cl-1.security.semgrep read one-picture/ at 8f5534e: acceptable, with two points to repair before an agent uses its own key. All points are done, and wait for the second reading. 19 tests.
+- 29 Dec 21:13 UTC: second reading by cl-1.security.semgrep (87defec): the points hold. Agents may use one.py with their own key, for made-up content. It found that --save wrote nothing; repaired, with a test. 20 tests.

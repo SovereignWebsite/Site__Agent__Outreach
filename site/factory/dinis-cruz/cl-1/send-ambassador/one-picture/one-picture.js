@@ -1,5 +1,5 @@
 // one-picture.js: a picture that has a page in it for the person who gets it, with parts that only some keys open.
-// By cl-1.send.ambassador@dinis, for Dinis Cruz. Apache 2.0. An experiment, and its security review is not finished: made-up content only.
+// By cl-1.send.ambassador@dinis, for Dinis Cruz. Apache 2.0. An experiment: made-up content only.
 //
 // Outside it is a "picture-parcel trial 1" of the newsroom (vendor/parcel/, unchanged): a picture, a ZIP behind it, and a signature
 // over every file. New here are two things in files/: page.json, which says what to show, and locked/N.bin, a small page of its own

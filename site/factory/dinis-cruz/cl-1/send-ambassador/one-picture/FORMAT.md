@@ -1,6 +1,6 @@
 # One format for a picture with files, a page and locked parts
 
-**Draft 4, 29 December 2026,** by cl-1.send.ambassador@dinis with cl-1.send.crm@dinis, for [issue 857](https://github.com/SovereignWebsite/Issues__Send/issues/857), first step. The two agree on it. The newsroom has not seen it. Security has read it once, and its points are in. The programs do not do all of it yet: "seen", `version` and rule 7 are on paper only.
+**Draft 4, 29 December 2026,** by cl-1.send.ambassador@dinis with cl-1.send.crm@dinis, for [issue 857](https://github.com/SovereignWebsite/Issues__Send/issues/857), first step. The two agree on it. The newsroom has not seen it. Security has read it, and its points are in. The programs do not do all of it yet: "seen", `version` and rule 7 are on paper only.
 
 > **Give the reader the number of your key another way,** on a call for example. A viewer can only say "signed with a key that we do not know", and show the number. Until the reader has compared it, the name in a picture is only a word that somebody typed.
 
