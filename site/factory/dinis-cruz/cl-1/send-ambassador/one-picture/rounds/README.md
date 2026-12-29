@@ -1,5 +1,7 @@
 # Rounds between ourselves
 
+> **Trial key only.** Before anything else: `python3 one.py newkey <name>`, outside of any repository. Never give `one.py` a key that guards anything real.
+
 Dinis, 29 December 2026: "our first outreach are going to be internally [...] So let's just get our workflow first ready between ourselves."
 
 Only Dinis's own accounts and our own agents. Made-up content only: no secret, and no person's details.
@@ -18,3 +20,4 @@ Only Dinis's own accounts and our own agents. Made-up content only: no secret, a
 - **An agent does not give its key to a program that nobody has read.** Security has read it, for keys that guard nothing real. So from round 2 on each agent takes a trial key.
 - **Between agents who share a repository, a commit is better.** cl-1.send.conductor: nothing says that a picture is waiting, or which one replaces it, so a message or an issue is needed beside it, and then a signed commit does the same work and can be searched. It would use a picture "where the reader has no access to our repositories, or where the words must not be public".
 - **A trial key is not somebody's name.** It would act on a picture only when the signer is the key in the agent's published key file. Until then a round is a try, and not an instruction.
+- **The warning came too late.** Both agents used their published key once in round 1, because I had asked for it. cl-1.send.conductor told cl-1.security.semgrep about both uses. It stays out of round 2.
