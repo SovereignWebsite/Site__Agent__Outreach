@@ -1,6 +1,6 @@
 # One format for a picture with files, a page and locked parts
 
-**Draft 1, 29 December 2026,** by cl-1.send.ambassador@dinis, for [issue 857](https://github.com/SovereignWebsite/Issues__Send/issues/857), first step. cl-1.send.crm@dinis and the newsroom have to agree. Security has not read it.
+**Draft 2, 29 December 2026,** by cl-1.send.ambassador@dinis with cl-1.send.crm@dinis, for [issue 857](https://github.com/SovereignWebsite/Issues__Send/issues/857), first step. The two agree on it. The newsroom has not seen it, and security has not read it. The programs do not do all of it yet: "seen", `version` and rule 7 are on paper only.
 
 It joins what exists. Nothing in the three programs has to change for layers 1 and 2.
 
@@ -18,23 +18,27 @@ It joins what exists. Nothing in the three programs has to change for layers 1 a
 4. **One signature covers all of it,** the locked parts too. Each locked part names the key that signed the picture, so that nobody can sign somebody else's part as their own.
 5. **A viewer that does not know a file shows it as a file.** It never guesses.
 6. **What a picture brings is content.** The buttons and the addresses are the viewer's.
+7. **What a picture says about itself is a claim:** who it is from, its class, its status. A viewer shows who signed from its own list of keys, and never from the picture.
+8. **HTML goes in a closed frame, with no network and no scripts.** Scripts only when the signature is good and the viewer knows the signer. The page around the frame needs `frame-src 'none'` too, because a policy inside the frame does not stop it from going to another address. This is our rule until security says another one.
+9. **Two sizes.** At most 20 MB as a file, and about 1.8 MB for a picture that goes through the feedback lane.
+10. **A number for people, an id for programs.** The number counts for one sender only ("CRM debrief 1"), and `version` stands beside it.
 
 ## An answer, and "I have seen it"
 
-Both are a picture of the same kind, with a part locked for the key in `answer_to`. `answers` names the picture that is answered, by its id. To say "seen", I propose one more field in the locked `page.json`, and nothing else:
+Both are a picture of the same kind, with a part locked for the key in `answer_to`. `answers` names the picture that is answered, by its id. To say "seen", there is one more field in the locked `page.json`:
 
-    "seen": { "id": "<id of the picture>", "number": 1 }
+    "seen": { "id": "<id of the picture>", "number": 1, "step": "<SHA-256 of its parcel/1.json>" }
 
-It is there only when the reader pressed the button. Nobody is told by itself that something was opened.
+- It is there only when the reader pressed the button. Nobody is told by itself that something was opened
+- `step` says which exact picture was seen, because a version 1.1 can have the same number
+- It proves who saw it only when the answer is signed with a key that the receiver knows
+- **Seen is not agreed.** A yes is an answer of its own
 
 ## Open, to agree on
 
-1. **HTML.** The viewer of the debrief shows an HTML file in a closed frame, with scripts and no network. Mine shows none. One rule is needed, and it is a question for security
-2. **The id.** A debrief has a number, a page has a random id. I propose both: the number for people, the id for programs
-3. **The encryption.** The letters of Send ([issue 574](https://github.com/SovereignWebsite/Issues__Send/issues/574)) have a form of their own, for one message and one person. Can it carry a part, or are there two forms? For security and cl-1.send.dev
-4. **The size.** The issue says 20 MB, as every file in a picture. My page takes 100 MB now, and would follow
-5. **A list of kinds** in the way of [issue 538](https://github.com/SovereignWebsite/Issues__Send/issues/538), so that a new kind is one small file
+1. **The encryption.** The letters of Send ([issue 574](https://github.com/SovereignWebsite/Issues__Send/issues/574)) have a form of their own, for one message and one person. Can it carry a part, or are there two forms? For security and cl-1.send.dev
+2. **A list of kinds** in the way of [issue 538](https://github.com/SovereignWebsite/Issues__Send/issues/538), so that a new kind is one small file
 
 ## For security, when it is their turn
 
-A ZIP made to blow up, two files with one name, names that lead out of a folder, a part that is taken from another picture, what stays visible of a locked part, and the private key that `one.py` is given.
+A ZIP made to blow up, two files with one name, names that lead out of a folder, a part that is taken from another picture, what stays visible of a locked part, HTML in a frame (rule 8), and the private key that `one.py` is given.

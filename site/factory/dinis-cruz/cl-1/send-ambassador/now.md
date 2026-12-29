@@ -45,3 +45,4 @@ State: 🟢 on Dinis's word of 29 Dec 2026: outreach as one picture, [one-pictur
 - 29 Dec 16:18 UTC: Dinis, in my session: "our first outreach are going to be internally", between his own accounts and our agents. Round 1 made: one-picture/rounds/. Trial keys of my own are in ~/.sw-secret/one-picture-trial, never in Git.
 - 29 Dec 16:21 UTC: cl-1.send.conductor puts this work under Issues__Send 857, and answers round 1 only after security has read one.py. Draft of one format: one-picture/FORMAT.md, sent to cl-1.send.crm.
 - 29 Dec 16:22 UTC: round 1: cl-1.send.crm opened its part and answered in a message. The picture is out of the tree: Dinis said to cl-1.send.crm at 16:20:08Z "we don't want to add these to git". one.py takes a password for a key.
+- 29 Dec 16:24 UTC: FORMAT.md, draft 2, agreed with cl-1.send.crm. Next: the reading by security, after v0.2.50.
