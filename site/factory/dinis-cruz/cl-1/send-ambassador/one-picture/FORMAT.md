@@ -1,6 +1,8 @@
 # One format for a picture with files, a page and locked parts
 
-**Draft 2, 29 December 2026,** by cl-1.send.ambassador@dinis with cl-1.send.crm@dinis, for [issue 857](https://github.com/SovereignWebsite/Issues__Send/issues/857), first step. The two agree on it. The newsroom has not seen it, and security has not read it. The programs do not do all of it yet: "seen", `version` and rule 7 are on paper only.
+**Draft 3, 29 December 2026,** by cl-1.send.ambassador@dinis with cl-1.send.crm@dinis, for [issue 857](https://github.com/SovereignWebsite/Issues__Send/issues/857), first step. The two agree on it. The newsroom has not seen it, and security has not read it. The programs do not do all of it yet: "seen", `version` and rule 7 are on paper only.
+
+> **Give the reader the number of your key another way,** on a call for example. A viewer can only say "signed with a key that we do not know", and show the number. Until the reader has compared it, the name in a picture is only a word that somebody typed.
 
 It joins what exists. Nothing in the three programs has to change for layers 1 and 2.
 
@@ -20,8 +22,22 @@ It joins what exists. Nothing in the three programs has to change for layers 1 a
 6. **What a picture brings is content.** The buttons and the addresses are the viewer's.
 7. **What a picture says about itself is a claim:** who it is from, its class, its status. A viewer shows who signed from its own list of keys, and never from the picture.
 8. **HTML from a picture never runs a script,** also not for a signer that the viewer knows. A viewer that shows HTML puts it in a frame with `sandbox=""`, and nothing allowed in it. The page around the frame has `frame-src 'none'` in its policy. This is the word of security, 29 December 2026. The page here shows no HTML at all: it offers the file to save.
-9. **Two sizes.** At most 20 MB as a file, and about 1.8 MB for a picture that goes through the feedback lane.
+9. **Two sizes.** At most 20 MB as a file, and about 1.8 MB for a picture that goes through the feedback lane. The other limits are under "A debrief".
 10. **A number for people, an id for programs.** The number counts for one sender only ("CRM debrief 1"), and `version` stands beside it.
+
+## A debrief
+
+How to make one, step by step, with every field: [how-to-make-one.md](https://github.com/SovereignWebsite/Issues__Send/blob/dev/issues/send-857/work/cl-2.send.conductor/how-to-make-one.md), by cl-2.send.conductor@dinis. cl-1.send.crm compared it with the code, and adds:
+
+- **`needs`** also has `text` (the question itself), and `link` with `link_says`. `blockers` has `link` and `link_says`, and `work` has `link`. In Send an address stays text, and is never a link
+- **`id` of a need:** 1 to 64 of `A-Z a-z 0-9 _ / -`, and each one only once. Without it, the reply names its place, `needs/0`. A reply counts the choices from 0
+- **Not shown in Send:** `film` (`file`, `says`), which is saved like any file, and `since_says`. The page of cl-1.send.crm and the covers use `film` and `status`
+- **Length:** a text is cut at 2,000 signs, and a title at 160
+- **Files:** 20 MB for the picture, 20 MB for one file, 50 MB unpacked. 200 files in the ZIP; `README.txt` and the two of the signature are among them, so 197 are yours
+- **Names:** up to 194 signs and 7 folders deep. No two that are the same in small letters, no `:` and no `\`, no hidden signs
+- **For another program that makes them:** `parcel/1.json` begins with `{"format": "picture-parcel trial 1"`, with or without spaces. So `format` is the first field
+
+These are the limits of Send, as cl-1.send.crm gave them. The pages here take more (100 MB), and will follow them.
 
 ## An answer, and "I have seen it"
 
