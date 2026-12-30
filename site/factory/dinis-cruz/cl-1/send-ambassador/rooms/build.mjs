@@ -27,7 +27,7 @@ ${body}
 </body>
 </html>
 `
-export const room = (id, { url, up = '../', more = '' }) => { const r = ROOMS[id]; return page({ title: r.title, about: r.about, url, css: up + 'lib/room.css', cls: id, script: 'main.mjs', body: `<aside class="demo" aria-label="This is a demo"><div class="w"><p>${r.warn}</p></div></aside>
+export const room = (id, { url, up = '../', more = '', card = `${HOME}${id}/card.jpg` }) => { const r = ROOMS[id]; return page({ card, title: r.title, about: r.about, url, css: up + 'lib/room.css', cls: id, script: 'main.mjs', body: `<aside class="demo" aria-label="This is a demo"><div class="w"><p>${r.warn}</p></div></aside>
 <header class="top"><div class="w"><h1>${r.h1}</h1><p class="lead">${r.lead}</p>${more}<div id="room"></div></div></header>
 <main><div class="w"><nav aria-label="Scenes"><ol id="steps"></ol></nav><section id="scene" aria-label="The scene"><p>The room opens in a moment. It needs JavaScript, because it makes real keys in your browser.</p></section>
 <section class="task"><h2>The papers of this room</h2><p>All of them are made up. Look at them, or save them, and try the same on <a href="https://send.sgit.ai/send/">SGit Send</a>.</p><ul id="papers"></ul></section></div></main>` }) }
@@ -42,5 +42,5 @@ const arg = process.argv.slice(2)
 if (arg[0] === '--export') {
   const [, id, out, url = `https://${id}.demo.sovereignweb.site/`, card = url + 'assets/share/card-1200x630.jpg'] = arg; mkdirSync(join(out, 'lib'), { recursive: true }); for (const f of ['room.mjs', 'people.mjs', 'draw.mjs', 'room.css']) cpSync(join(here, 'lib', f), join(out, 'lib', f))
   writeFileSync(join(out, 'lib/picture.mjs'), readFileSync(join(here, 'lib/picture.mjs'), 'utf8').replaceAll('../../one-picture/', '../one-picture/').replace('export.mjs', 'build.mjs --export')); for (const f of ['story.mjs', 'main.mjs']) writeFileSync(join(out, f), readFileSync(join(here, id, f), 'utf8').replaceAll('../lib/', './lib/'))
-  for (const f of ['one-picture.js', 'label.js', 'vendor']) cpSync(join(here, '../one-picture', f), join(out, 'one-picture', f), { recursive: true }); writeFileSync(join(out, 'index.html'), room(id, { url, up: '' }).replaceAll(CARD, card)); console.log(`${id} is in ${out}`)
+  for (const f of ['one-picture.js', 'label.js', 'vendor']) cpSync(join(here, '../one-picture', f), join(out, 'one-picture', f), { recursive: true }); writeFileSync(join(out, 'index.html'), room(id, { url, up: '', card })); mkdirSync(join(out, 'assets/share'), { recursive: true }); cpSync(join(here, id, 'card.jpg'), join(out, 'assets/share/card-1200x630.jpg')); console.log(`${id} is in ${out}`)
 } else { let bad = 0; for (const [f, s] of Object.entries(files)) { const p = join(here, f); if (arg[0] === '--check') { if (!existsSync(p) || readFileSync(p, 'utf8') !== s) { console.error('not what build.mjs says: ' + f); bad++ } } else writeFileSync(p, s) } process.exit(bad ? 1 : 0) }
