@@ -27,9 +27,9 @@ ${['send/themes.css', 'send/site.css', 'send/product.css', 'room.css'].map(f => 
 </head>
 <body>
 <a class="sg-skip" href="#main">Skip to the page</a>
+<div class="room"><aside class="demo" aria-label="This is a demo"><div class="h-wrap"><p>${warn}</p></div></aside></div>
 ${S.top}
 <main id="main" class="h room" tabindex="-1">
-<aside class="demo" aria-label="This is a demo"><div class="h-wrap"><p>${warn}</p></div></aside>
 <section class="h-stage top">${S.scene}<div class="h-wrap"><div>${hero}</div>${art}</div></section>
 <div class="h-wrap in">
 ${body}
