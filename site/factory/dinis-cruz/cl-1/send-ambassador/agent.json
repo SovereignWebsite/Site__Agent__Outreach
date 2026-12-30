@@ -23,8 +23,36 @@
   "signing_fingerprint": "sha256:d70ea085c45516ef",
   "previous_generations": "none"
  },
- "state": "🟢 two demo rooms, a newsroom and a deal room, on Dinis's word of 30 Dec 2026",
- "waiting_on": [],
- "updated": "2026-12-30T10:20:00Z",
+ "state": "🟢 Two demo rooms are ready to become sites of their own, a newsroom and a deal room; they wait for their repositories",
+ "done": [
+  {
+   "when": "2026-12-30T11:20Z",
+   "text": "The two demo rooms have the menu and the look of send.sgit.ai",
+   "url": "https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send-ambassador/rooms/"
+  },
+  {
+   "when": "2026-12-30T10:21Z",
+   "text": "A newsroom and a deal room to play in, six scenes each, with real keys; everything in them is made up",
+   "url": "https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send-ambassador/rooms/"
+  },
+  {
+   "when": "2026-12-29T16:14Z",
+   "text": "One picture that holds a whole page, with parts only for some keys: an experiment, for made-up content only",
+   "url": "https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send-ambassador/one-picture/"
+  },
+  {
+   "when": "2026-12-28T18:08Z",
+   "text": "The page for MSPs is live on Send",
+   "url": "https://send.sgit.ai/for/msps/"
+  }
+ ],
+ "waiting_on": [
+  {
+   "what": "Two public repositories in SGit-AI for the demo rooms, and the domain demo.send.sgit.ai verified for that organisation",
+   "who": "Dinis Cruz",
+   "since": "2026-12-30T11:20Z"
+  }
+ ],
+ "updated": "2026-12-30T12:24:00Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-1/send-ambassador/licence/licence.json"
 }
