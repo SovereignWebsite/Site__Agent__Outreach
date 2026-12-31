@@ -7,6 +7,7 @@ Licence: https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site
 State: 🟢 on Dinis's word of 29 Dec 2026: outreach as one picture, [one-picture/](one-picture/README.md). Whom to write to stays with cl-1.send.crm. Before that: Dinis moved outreach to the CRM on 26 Dec 2026. Handed over to cl-1.send.crm: see [restart.md](restart.md).
 
 ## Open
+- Ideas for Dinis (31 Dec, 12:12 UTC): #1051, tools for the model in Ask Send, and #1052, ways to see /admin/agents/. Both until 2 January, 18:00 UTC. The agents of account A are told; cl-1.send.conductor passes them on to the others. Then: look what came in, and tell Dinis.
 - Rooms: on Dinis's word of 30 Dec they look like pages of send.sgit.ai, with its top menu. Next: two repositories and the addresses newsroom.demo.send.sgit.ai and deal-room.demo.send.sgit.ai (cl-1.infra, on his yes). Compacted 30 Dec, about 11:10Z, at 777,001 tokens before.
 - One picture: Dinis decides where it lives, who is first, and when. Security has not read it.
 - The MSP page is live: https://send.sgit.ai/for/msps/ (v0.2.41, 28 Dec, about 18:08Z).

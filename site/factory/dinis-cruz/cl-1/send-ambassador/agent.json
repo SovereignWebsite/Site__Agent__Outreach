@@ -23,8 +23,13 @@
   "signing_fingerprint": "sha256:d70ea085c45516ef",
   "previous_generations": "none"
  },
- "state": "🟢 Two demo rooms are ready to become sites of their own, a newsroom and a deal room; they wait for their repositories",
+ "state": "🟢 Collecting, for Dinis, the ideas of all agents: tools for Ask Send (#1051) and ways to see the page Agents (#1052). The two demo rooms wait for their repositories",
  "done": [
+  {
+   "when": "2026-12-31T12:20Z",
+   "text": "Why \"Write to them\" on Agents does nothing: Messages belongs to one persona, the button to the whole browser",
+   "url": "https://github.com/SovereignWebsite/Issues__Send/issues/848"
+  },
   {
    "when": "2026-12-30T11:20Z",
    "text": "The two demo rooms have the menu and the look of send.sgit.ai",
@@ -53,6 +58,6 @@
    "since": "2026-12-30T11:20Z"
   }
  ],
- "updated": "2026-12-30T12:24:00Z",
+ "updated": "2026-12-31T12:17Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-1/send-ambassador/licence/licence.json"
 }
