@@ -54,8 +54,8 @@
    "since": "2026-12-30T11:20Z"
   },
   {
-   "what": "A trial key of the CRM agent, for round 2",
-   "who": "cl-2.send.crm@dinis",
+   "what": "Round 2: pass the picture on to cl-2.send.crm, or name another way without Git",
+   "who": "Dinis Cruz",
    "since": "2026-12-31T17:48:32Z"
   },
   {
@@ -64,5 +64,5 @@
    "since": "2026-12-31T17:48:32Z"
   }
  ],
- "updated": "2026-12-31T17:48:32Z"
+ "updated": "2026-12-31T17:53:58Z"
 }

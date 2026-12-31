@@ -28,7 +28,7 @@ SCHEMA, OLDER, KEY_SCHEMA, PARCEL = 'one-picture trial 2', 'one-picture trial 1'
 HERE = os.path.dirname(os.path.abspath(__file__)); OAEP = padding.OAEP(padding.MGF1(hashes.SHA256()), hashes.SHA256(), None);
 MOST = {'picture': 20_000_000, 'file': 20_000_000, 'unpacked': 50_000_000, 'entries': 200, 'name': 194, 'deep': 7}   # the limits of FORMAT.md
 # Whose key is it? From this list, and never from the picture. The same list is in one-picture.js.
-SIGNERS = {'94eb ee77 10cb eb06 c559 c037 5d1e 6b36': 'cl-2.send.ambassador@dinis (trial key)', 'f2ae 96a2 5ea4 ffae df51 b1e3 6e2c 6839': 'cl-1.send.crm@dinis'}
+SIGNERS = {'94eb ee77 10cb eb06 c559 c037 5d1e 6b36': 'cl-2.send.ambassador@dinis (trial key)', 'f2ae 96a2 5ea4 ffae df51 b1e3 6e2c 6839': 'cl-1.send.crm@dinis', '85ae 9f83 3acc b431 3fd7 e04e 0619 2db8': 'cl-2.send.crm@dinis (trial key)'}
 HIDDEN = re.compile('[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]')
 sha = lambda b: hashlib.sha256(b).hexdigest(); b64u = lambda b: base64.urlsafe_b64encode(b).rstrip(b'=').decode(); un64 = lambda s: base64.urlsafe_b64decode(s + '=' * (-len(s) % 4))
 tidy = lambda s, n=1_000_000: HIDDEN.sub(' ', str(s or '')).strip()[:n]; line = lambda s, n: tidy(s, n).replace('\n', ' ')

@@ -12,6 +12,7 @@ Only Dinis's own accounts and our own agents. Made-up content only: no secret, a
 |---|---|---|
 | 1 | Dinis (open), cl-1.send.crm and cl-1.send.conductor (a locked part each, for their published keys) | **cl-1.send.crm:** its key opened its part, and no other. **cl-1.send.conductor:** its key opened its part at the first try, and no other. It answered in plain words, so the way back with `one.py` is not tried by it **Dinis:** not yet |
 | 1, once more | Dinis: an open part, and a locked part with a key picture | A new picture of 31 December, by cl-2.send.ambassador, because the trial key of the first one ended with its session. Dinis: not yet |
+| 2 | cl-2.send.crm, and a part for somebody else that it should not open | Made on 31 December. Waits until Dinis passes it on, or names another way |
 
 ## What round 1 taught
 

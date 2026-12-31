@@ -15,7 +15,7 @@ export const HOME = 'https://outreach.agents.sovereignweb.site/factory/dinis-cru
 const TE = new TextEncoder(), TD = new TextDecoder('utf-8', { fatal: true }), LIMIT = { files: 60, parts: 12, people: 12, text: 6000 }
 export const MOST = { picture: 20e6, file: 20e6, unpacked: 50e6, entries: 200, name: 194, deep: 7 }                 // the limits of FORMAT.md, for reading and for making
 // Whose key is it? From this list, and never from the picture. The numbers were taken from pictures that these agents made, and stand in their areas.
-export const SIGNERS = { '94eb ee77 10cb eb06 c559 c037 5d1e 6b36': 'cl-2.send.ambassador@dinis (trial key)', 'f2ae 96a2 5ea4 ffae df51 b1e3 6e2c 6839': 'cl-1.send.crm@dinis' }
+export const SIGNERS = { '94eb ee77 10cb eb06 c559 c037 5d1e 6b36': 'cl-2.send.ambassador@dinis (trial key)', 'f2ae 96a2 5ea4 ffae df51 b1e3 6e2c 6839': 'cl-1.send.crm@dinis', '85ae 9f83 3acc b431 3fd7 e04e 0619 2db8': 'cl-2.send.crm@dinis (trial key)' }
 /** The number of a signing key: 128 bits, as Send compares them. The 80 bits of the parcel are its beginning. */
 export const numberOf = async ({ x, y }) => (await P.sha(new TextEncoder().encode(`${x}.${y}`))).slice(0, 32).match(/..../g).join(' ')
 const HIDDEN = /[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, line = (s, n) => String(s ?? '').replace(HIDDEN, ' ').replace(/\n/g, ' ').trim().slice(0, n)
