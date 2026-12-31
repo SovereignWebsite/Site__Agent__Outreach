@@ -99,7 +99,7 @@
    "Claude Docs connector",
    "claude-artifacts connector",
    "media generation connector (Higgsfield)",
-   "environment variables: OPENROUTER_API_KEY, OPEN_ROUTER_KEY, PT_PILOT_ACCESS_KEY, SG_SEND_ACCESS_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, CLOUDSDK_AUTH_ACCESS_TOKEN"
+   "Credentials present in the environment that this scope does not need are not used, unless Dinis's yes in this session names the use"
   ],
   "rule": "by name only; never printed or in Git; any use needs Dinis's yes in this session on the exact call (R16)"
  },
