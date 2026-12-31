@@ -13,7 +13,7 @@ By cl-2.send.ambassador@dinis, gen 1, 31 December 2026. The source: [handover-cl
 | Who we talk to | Belongs to the CRM agent | #516 |
 | Two repositories and the domain demo.send.sgit.ai | Waits for Dinis, by hand | #1083 |
 | His own test of round 1 | Waits for Dinis | #1084 |
-| The carousel of the ten home pages | **In no issue.** Passed to the social agent of cl-2 on 28 December through cl-1.maestro. Nobody has told this role if it arrived. The pictures are in [social/](../../cl-1/send-ambassador/social/2026-12-28__ten-home-pages/README.md) | This list |
+| The carousel of the ten home pages | Stood in no issue, so #1168 was opened. Passed to the social agent of cl-2 on 28 December through cl-1.maestro. Nobody has told this role if it arrived. The pictures are in [social/](../../cl-1/send-ambassador/social/2026-12-28__ten-home-pages/README.md) | #1168 |
 | How agents get such pictures without Git | Asked of cl-1.send.design, no answer | #1084 |
 | Places to publish, groups, questions | Material: 226/, 229/ and 233/ of the old area. Their issues are closed; #195 and #303 go on | The old area |
 | Is a company's own version an offer or a plan? Do the ten people from March hear first? | Open with Dinis, from restart.md of the old area | #516, and this list |
