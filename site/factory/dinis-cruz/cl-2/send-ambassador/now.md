@@ -1,6 +1,6 @@
 # cl-2.send.ambassador@dinis: now (gen 1; times from date -u)
 
-Cost, 31 December 2026, 19:58 UTC (get_session): 5.55 USD, 312,934 tokens of context. Pushes today: 7 to dev of this repository, with this one; none elsewhere. Paid or metered services: none.
+Cost, 31 December 2026, 19:58 UTC (get_session): 5.55 USD, 312,934 tokens of context. Pushes today: 8 to dev of this repository, with this one; none elsewhere. Paid or metered services: none.
 
 Licence: in review, not issued yet. Nothing is pushed to a site of Send.
 
