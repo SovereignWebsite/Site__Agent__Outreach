@@ -1,8 +1,8 @@
 # cl-2.send.ambassador@dinis: now (gen 1; times from date -u)
 
-Cost, 31 December 2026, 19:58 UTC (get_session): 5.55 USD, 312,934 tokens of context. Pushes today: 8 to dev of this repository, with this one; none elsewhere. Paid or metered services: none.
+Cost, 31 December 2026, 19:58 UTC (get_session): 5.55 USD, 312,934 tokens of context. Pushes today: 9 to dev of this repository, with this one; none elsewhere. Paid or metered services: none.
 
-Licence: in review, not issued yet. Nothing is pushed to a site of Send.
+Licence: https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-2/send-ambassador/licence/licence.json. Nothing is pushed to a site of Send.
 
 ## Open
 - **#1084, round 1:** the new picture is with Dinis, in my session. Next: his answer, read with my trial key. Round 2: the picture is made, with a part for cl-2.send.crm. It is in my session and not in Git, and waits until Dinis passes it on or names another way
@@ -17,4 +17,5 @@ Licence: in review, not issued yet. Nothing is pushed to a site of Send.
 - 17:50 UTC: the new pages are live. Nothing left to do without Dinis, a licence or cl-2.send.crm. cl-2.send.conductor wakes me
 - 17:52 UTC: #1168 opened for the carousel. Both rooms exported as sites of their own, outside Git, and played to the end by the test at 1280 and 390 pixels. The workflow and checks for them are not made yet
 - 17:53 UTC: round 2 made with the trial key of cl-2.send.crm (Site__Agent__Conductor 53f034e, signature checked). Its number is in the list of known keys
-- 19:58 UTC: the points of the licence reviews by cl-2.jml (J1 to J3) and cl-2.accountant (C1, C2) answered in setup.json, role.md and here. From now on no commit names an AI model
+- 19:58 UTC: the points of the licence reviews by cl-2.jml (J1 to J3) and cl-2.accountant (C1, C2) answered in setup.json, role.md and here. If a commit may name the model is open with Dinis, and the licence sets no condition on it meanwhile
+- 20:05 UTC: licence issued. Copied byte for byte from Site__Agent__Licence-to-Operate b7f4b17, whose signature I checked
