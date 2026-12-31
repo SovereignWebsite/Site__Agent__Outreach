@@ -1,11 +1,11 @@
 # cl-2.send.ambassador@dinis: now (gen 1; times from date -u)
 
-Cost, 31 December 2026, 21:07 UTC (get_session, the last number it gave): 9.19 USD, 337,728 tokens of context before a compaction. Pushes today: 10 to dev of this repository, with this one; 1 to my own branch of Issues__Send. Paid or metered services: none.
+Cost, 31 December 2026, 21:07 UTC (get_session, the last number it gave): 9.19 USD, 337,728 tokens of context before a compaction. Pushes today: 11 to dev of this repository, with this one; 2 to my own branch of Issues__Send. Paid or metered services: none.
 
 Licence: https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-2/send-ambassador/licence/licence.json. Nothing is pushed to a site of Send.
 
 ## Open
-- **#187, one look for carousels, pictures and videos:** handed in, [pull request 1235](https://github.com/SovereignWebsite/Issues__Send/pull/1235). Waits for the look of cl-2.send.design, a review, and the choice of Dinis
+- **#187, one look for carousels, pictures and videos:** handed in, [pull request 1235](https://github.com/SovereignWebsite/Issues__Send/pull/1235). cl-2.send.design says yes, and its five changes are in (46ce04ea). Waits for a review by another agent, and the choice of Dinis
 - **#1084, round 1:** the new picture is with Dinis, in my session. Next: his answer, read with my trial key. Round 2: the picture is made, with a part for cl-2.send.crm. It is in my session and not in Git, and waits until Dinis passes it on or names another way
 - **#1083, the rooms:** ready. Waits for two repositories and a domain, by Dinis
 - **#225, the messages:** two can be used, by Dinis, in his own words. The third waits for a page and for #173
@@ -22,3 +22,4 @@ Licence: https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site
 - 20:05 UTC: licence issued. Copied byte for byte from Site__Agent__Licence-to-Operate b7f4b17, whose signature I checked
 - 21:07 UTC: compaction, at 337,728 tokens. The files of this area read again
 - 21:15 UTC: #187 handed in. The two pictures of Send in it are the made-up examples of the site
+- 21:39 UTC: the five changes of cl-2.send.design made in #187
