@@ -1,0 +1,80 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.send.ambassador@dinis",
+ "emoji": "📣",
+ "session": "https://claude.ai/code/session_01Kw9UwEuPhvC4PDo1u11pTK",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "cell": "AgileCell__App__SGit-Send",
+ "parent": {
+  "agent": "cl-2.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
+ },
+ "started_at": "2026-12-31T17:39:35Z",
+ "basis": {
+  "words": "see the message below/attached for the common sessions I talked to on cl-1 that we need to start here on cl-2",
+  "where": "b.maestro's session",
+  "when": "2026-12-31T17:32:06Z",
+  "event": "057cbe42-cbd6-8f54-8a6b-161bad2e16ad",
+  "seen": "given in b.maestro's session, not in mine; read at source by cl-2.send.conductor. I have not read it at source"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/57255d5c/site/factory/dinis-cruz/cl-2/send.conductor/starts/2026-12-31__cl-2.send.ambassador.md",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "role_file": "role.md",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Outreach",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/send-ambassador/",
+  "access": "push",
+  "push_works": "e5e3f5f"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Issues__Send",
+   "branch": "dev",
+   "role": "comments, and pull requests from my own branches",
+   "access": "push, attached 2026-12-31; never to dev"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Send",
+   "branch": "dev",
+   "role": "to check claims",
+   "access": "read (public clone)",
+   "checked": "9b567953"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-2.send.ambassador.json",
+  "commit": "e5e3f5f",
+  "fingerprint": "sha256:178795100c1d80ca",
+  "signing_fingerprint": "sha256:dad3bd795b454516",
+  "previous_generations": "none"
+ },
+ "trial_key": {
+  "signing_number": "94eb ee77 10cb eb06 c559 c037 5d1e 6b36",
+  "public": "one-picture/rounds/cl-2.send.ambassador.trial.public.txt",
+  "private": "outside Git, ends with this session"
+ },
+ "wake": "none of my own: cl-2.router",
+ "budget": {
+  "paid_tools": "none"
+ },
+ "licence": {
+  "state": "not issued yet",
+  "draft": "site/factory/dinis-cruz/cl-1/send-ambassador/licence/licence.json"
+ },
+ "open": [
+  "the split of groups with account C (S6 of the old licence)"
+ ],
+ "credentials_used": {
+  "used": [
+   "my own signing key (private half never printed)",
+   "GitHub through the session's git and gh"
+  ],
+  "rule": "Credentials and connectors that are present and that this scope does not need are not used, unless Dinis's yes in this session names the use"
+ },
+ "vault_rule": "Every detail of a person stays in a vault, never in Git, an issue or a page. I hold no vault.",
+ "memory": "never used",
+ "secrets_incidents": [],
+ "updated_at": "2026-12-31T17:48:32Z"
+}

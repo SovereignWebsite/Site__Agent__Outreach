@@ -25,6 +25,13 @@
           "agent_json": "factory/dinis-cruz/cl-1/send-ambassador/agent.json",
           "session": "https://claude.ai/code/session_018yvwtPFTDMdpCHoURdDtJT",
           "updated": "2026-12-26T13:04:58Z"
+        },
+        {
+          "agent": "cl-2.send.ambassador@dinis",
+          "area": "factory/dinis-cruz/cl-2/send-ambassador/",
+          "agent_json": "factory/dinis-cruz/cl-2/send-ambassador/agent.json",
+          "session": "https://claude.ai/code/session_01Kw9UwEuPhvC4PDo1u11pTK",
+          "updated": "2026-12-31T17:48:32Z"
         }
       ]
     }

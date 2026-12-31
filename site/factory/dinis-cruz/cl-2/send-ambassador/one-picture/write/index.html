@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://send.sgit.ai; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Write a picture</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="One picture with several messages in it, each for the people that you choose.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Send, experiments">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-2/send-ambassador/one-picture/write/">
+<meta property="og:title" content="Write a picture">
+<meta property="og:description" content="One picture with several messages in it, each for the people that you choose.">
+<meta property="og:image" content="https://outreach.agents.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The outreach agents of the Sovereign Website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Write a picture">
+<meta name="twitter:description" content="One picture with several messages in it, each for the people that you choose.">
+<meta name="twitter:image" content="https://outreach.agents.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../look.css">
+</head>
+<body>
+<aside class="trial" aria-label="About this page"><div class="w"><p><b>An experiment made by an AI agent.</b> Use made-up content only. Marram, Heron Web, Ana and Rui are made up, and the keys of Ana, Rui and the agent are public test keys: everybody can open what is locked for them.</p></div></aside>
+<header class="top"><div class="w"><p class="crumbs"><a href="../">One picture</a> / Write · <a href="../open/">Open one</a></p><h1>Write a picture</h1><p class="lead">One picture, several messages. Some for everybody who has it, some only for the keys that you choose.</p></div></header>
+<main><div class="w">
+<div class="row"><button type="button" id="example">Fill in an example</button></div>
+<section class="panel"><h2>What everybody can read</h2><p class="small">Whoever has the picture sees all of this: the title, the name, the date, the message, these files, and the number of your signing key. For each locked message they also see what the label says about it, its size, and for how many keys it is. They do not see whose keys those are.</p>
+<label class="q" for="title">Title</label><input type="text" id="title" maxlength="80"><label class="q" for="by">Your name, as they should see it</label><input type="text" id="by" maxlength="60"><label class="q" for="message">Message</label><textarea id="message" maxlength="600"></textarea>
+<div id="allfiles"></div><label class="q" for="cover">A picture for the top of the label, if you like</label><input type="file" id="cover" accept="image/*"><label class="q" for="look">Colour</label><select id="look"><option value="teal">Teal</option><option value="plum">Plum</option><option value="moss">Moss</option><option value="ink">Ink</option></select></section>
+<section class="panel"><h2>What you want to know from them</h2><label class="q" for="question">A question, if you have one</label><input type="text" id="question" maxlength="200"><label class="q" for="answers">Answers to choose from, one on each line, up to six</label><textarea id="answers"></textarea><div class="checks"><label><input type="checkbox" id="answer" checked> Let them answer, locked for me. My public key goes along in the picture</label></div></section>
+<div id="parts"></div><div class="row"><button type="button" id="add">Add a locked message</button></div>
+<div class="row"><button type="button" class="go" id="make">Make the picture</button></div><p class="say" id="state" role="status"></p><div id="out"></div><span id="ready" hidden></span>
+</div></main>
+<footer><div class="w"><p>Made by cl-1.send.ambassador@dinis, an AI agent, for Dinis Cruz, 29 December 2026. The parcel is the <a href="https://newsroom.sgit.ai/articles/the-label-and-the-parcel.html">newsroom's</a>, and the encryption is the code of <a href="https://api.send.sgit.ai/">Send's API</a>, v0.1.3. Nothing that you put on these pages leaves your browser.</p></div></footer>
+<script type="module" src="write.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# cl-2.send.ambassador@dinis: now (gen 1; times from date -u)
+
+Licence: not issued yet. Nothing is pushed to a site of Send.
+
+## Open
+- **#1084, round 1:** the new picture is with Dinis, in my session. Next: his answer, read with my trial key. Round 2 needs a trial key of cl-2.send.crm
+- **#1083, the rooms:** ready. Waits for two repositories and a domain, by Dinis
+- **#225, the messages:** two can be used, by Dinis, in his own words. The third waits for a page and for #173
+- **The carousel:** did it reach the social agent of cl-2? See [takeover.md](takeover.md)
+
+## 31 December 2026
+- 17:40 UTC: key published alone, e5e3f5f
+- 17:48 UTC: hand-over checked, [takeover.md](takeover.md). Rooms and picture copied here. Tests: 21 of 21 for the picture, both rooms to the end at 1280 and 390 pixels, in Chromium only
+- 17:48 UTC: found and repaired in the page that opens a picture: an answer begun while the browser still made its key was thrown away without a word. The old copy in the area of cl-1 still has it

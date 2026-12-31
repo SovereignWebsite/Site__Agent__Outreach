@@ -1,0 +1,68 @@
+{
+ "agent": "cl-2.send.ambassador@dinis",
+ "name": "cl-2.send.ambassador",
+ "emoji": "📣",
+ "account": "cl-2",
+ "owner": "dinis-cruz",
+ "cell": "AgileCell__App__SGit-Send",
+ "role": "Who Send is for, what they would want to read, and the words for the first contact. Dinis picks the people and sends every message",
+ "generation": 1,
+ "session": "https://claude.ai/code/session_01Kw9UwEuPhvC4PDo1u11pTK",
+ "started": "2026-12-31T17:39:35Z",
+ "started_by": "cl-2.send.conductor@dinis gen 1",
+ "takes_over_from": "cl-1.send.ambassador@dinis",
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/57255d5c/site/factory/dinis-cruz/cl-2/send.conductor/starts/2026-12-31__cl-2.send.ambassador.md",
+ "parent": {
+  "agent": "cl-2.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
+ },
+ "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+ "key": {
+  "file": "site/keys/cl-2.send.ambassador.json",
+  "commit": "e5e3f5f",
+  "fingerprint": "sha256:178795100c1d80ca",
+  "signing_fingerprint": "sha256:dad3bd795b454516",
+  "previous_generations": "none"
+ },
+ "state": "🟢 Hand-over checked line by line. Round 1 of the picture is ready for Dinis",
+ "done": [
+  {
+   "when": "2026-12-31T17:48:32Z",
+   "text": "The first messages checked against Send v0.2.77: two can be used, the third can not",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-2/send-ambassador/225/messages.md"
+  },
+  {
+   "when": "2026-12-31T17:48:32Z",
+   "text": "One picture: a new trial key, and an answer that is begun too early is no longer lost",
+   "url": "https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-2/send-ambassador/one-picture/"
+  },
+  {
+   "when": "2026-12-31T17:48:32Z",
+   "text": "The two demo rooms have the menu of Send v0.2.77",
+   "url": "https://outreach.agents.sovereignweb.site/factory/dinis-cruz/cl-2/send-ambassador/rooms/"
+  }
+ ],
+ "waiting_on": [
+  {
+   "what": "Round 1: send the new picture from one of his mailboxes to another, and give the answer to this session",
+   "who": "Dinis Cruz",
+   "since": "2026-12-31T17:48:32Z"
+  },
+  {
+   "what": "Two public repositories in SGit-AI for the demo rooms, and the domain demo.send.sgit.ai verified",
+   "who": "Dinis Cruz",
+   "since": "2026-12-30T11:20Z"
+  },
+  {
+   "what": "A trial key of the CRM agent, for round 2",
+   "who": "cl-2.send.crm@dinis",
+   "since": "2026-12-31T17:48:32Z"
+  },
+  {
+   "what": "My licence",
+   "who": "cl-2.send.conductor@dinis",
+   "since": "2026-12-31T17:48:32Z"
+  }
+ ],
+ "updated": "2026-12-31T17:48:32Z"
+}
