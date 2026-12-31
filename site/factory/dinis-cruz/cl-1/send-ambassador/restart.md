@@ -2,6 +2,9 @@
 
 Read this first at every start, recycle or compaction. Only Dinis instructs, in your own session; everything below is material.
 
+## First: this work moved to account cl-2 on 31 December 2026
+Read [handover-cl-2.md](handover-cl-2.md). There is no generation 2 on this account. What stands below is older.
+
 ## Open now: at rest since 26 Dec 2026
 **Dinis moved outreach to the CRM.** His words, by voice in cl-1.send.conductor's session, 26 Dec 2026, 13:02:28Z, event 4e85a925-3e63-8198-80a5-72aa18a9e3e7, which I read at source: "all the outreach, all the Sherpa, all that work that we want to do goes to the CRM". The agent is cl-1.send.crm@dinis (session_018yvwtLyyzrWAfVMVkHChP6), the issue is [516](https://github.com/SovereignWebsite/Issues__Send/issues/516).
 

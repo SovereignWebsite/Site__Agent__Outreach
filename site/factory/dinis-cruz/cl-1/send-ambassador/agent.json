@@ -23,7 +23,7 @@
   "signing_fingerprint": "sha256:d70ea085c45516ef",
   "previous_generations": "none"
  },
- "state": "🟢 Collecting, for Dinis, the ideas of all agents: tools for Ask Send (#1051) and ways to see the page Agents (#1052). The two demo rooms wait for their repositories",
+ "state": "⚪ Handed over to account cl-2, for cl-2.send.ambassador (Dinis, 31 December 2026). Takes no new work",
  "done": [
   {
    "when": "2026-12-31T12:20Z",
@@ -58,6 +58,6 @@
    "since": "2026-12-30T11:20Z"
   }
  ],
- "updated": "2026-12-31T12:17Z",
+ "updated": "2026-12-31T13:43Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Outreach/blob/dev/site/factory/dinis-cruz/cl-1/send-ambassador/licence/licence.json"
 }
