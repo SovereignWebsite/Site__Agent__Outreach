@@ -6,7 +6,7 @@ Licence: not issued yet. Nothing is pushed to a site of Send.
 - **#1084, round 1:** the new picture is with Dinis, in my session. Next: his answer, read with my trial key. Round 2 needs a trial key of cl-2.send.crm
 - **#1083, the rooms:** ready. Waits for two repositories and a domain, by Dinis
 - **#225, the messages:** two can be used, by Dinis, in his own words. The third waits for a page and for #173
-- **The carousel:** did it reach the social agent of cl-2? #1168. The post waits for the yes of Dinis there
+- **The carousel:** it is with the social agent of cl-2, drafts ready. #1168. The post waits for the yes of Dinis there
 
 ## 31 December 2026
 - 17:40 UTC: key published alone, e5e3f5f
