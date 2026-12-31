@@ -12,3 +12,4 @@ Licence: not issued yet. Nothing is pushed to a site of Send.
 - 17:40 UTC: key published alone, e5e3f5f
 - 17:48 UTC: hand-over checked, [takeover.md](takeover.md). Rooms and picture copied here. Tests: 21 of 21 for the picture, both rooms to the end at 1280 and 390 pixels, in Chromium only
 - 17:48 UTC: found and repaired in the page that opens a picture: an answer begun while the browser still made its key was thrown away without a word. The old copy in the area of cl-1 still has it
+- 17:50 UTC: the new pages are live. Nothing left to do without Dinis, a licence or cl-2.send.crm. cl-2.send.conductor wakes me

@@ -55,7 +55,7 @@
   "public": "one-picture/rounds/cl-2.send.ambassador.trial.public.txt",
   "private": "outside Git, ends with this session"
  },
- "wake": "none of my own: cl-2.router",
+ "wake": "none of my own: cl-2.send.conductor wakes me when there is a task or an answer",
  "budget": {
   "paid_tools": "none"
  },
