@@ -11,7 +11,7 @@ Who Send is for, what they would want to read, and the words for the first conta
 - Invent a customer, a number, a price or a quote
 - Invite real secrets or real reports before the review (#173) is done
 - Write a weakness anywhere public: a message to cl-2.send.conductor
-- Create, rename, delete or change a repository, also on Dinis's yes: cl-2.infra does
+- Create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session: cl-2.infra does, asked with his words
 - Push to main, to a live site of Send, or outside this area
 - Use a paid tool, or a connector or credential only because it is there
 - Print or commit a private key. Use Claude's memory
